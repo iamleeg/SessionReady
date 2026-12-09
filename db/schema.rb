@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_151200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_163500) do
   create_table "musicians", force: :cascade do |t|
     t.string "username", null: false
     t.string "credential_digest", null: false
@@ -24,6 +24,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_151200) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["musician_id"], name: "index_sign_ins_on_musician_id"
+  end
+
+  create_table "the_session_settings", force: :cascade do |t|
+    t.integer "setting_id", null: false
+    t.integer "tune_id", null: false
+    t.string "key"
+    t.string "meter"
+    t.text "abc", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["setting_id"], name: "index_the_session_settings_on_setting_id", unique: true
+    t.index ["tune_id"], name: "index_the_session_settings_on_tune_id"
+  end
+
+  create_table "the_session_tunes", force: :cascade do |t|
+    t.integer "tune_id", null: false
+    t.string "name", null: false
+    t.string "tune_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tune_id"], name: "index_the_session_tunes_on_tune_id", unique: true
   end
 
   create_table "tunebooks", force: :cascade do |t|

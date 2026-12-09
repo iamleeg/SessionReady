@@ -5,6 +5,20 @@
 <% end %>
 
 <section>
+  <h2>Import from thesession.org</h2>
+  <%= form_with url: tunes_path, method: :post, local: true do %>
+    <%= hidden_field_tag :source, "thesession" %>
+    <div>
+      <%= label_tag :thesession_url, "thesession.org URL" %>
+      <%= url_field_tag :thesession_url, @thesession_url, placeholder: "https://thesession.org/tunes/10935" %>
+    </div>
+    <div>
+      <%= submit_tag "Import from thesession.org" %>
+    </div>
+  <% end %>
+</section>
+
+<section>
   <h2>Add from ABC Notation</h2>
   <%= form_with url: tunes_path, method: :post, local: true do %>
     <%= hidden_field_tag :source, "abc" %>

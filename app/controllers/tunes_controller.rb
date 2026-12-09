@@ -16,14 +16,37 @@ class TunesController < ApplicationController
       return
     end
 
-    if params[:source] == "abc"
+    case params[:source]
+    when "abc"
       handle_abc_submission
+    when "thesession"
+      handle_thesession_submission
     else
       handle_manual_submission
     end
   end
 
   private
+
+  def handle_thesession_submission
+    @thesession_url = params[:thesession_url]
+    result = Web::Container.import_tune_from_the_session(session: session).call(
+      url: @thesession_url.to_s,
+      setting_id: params[:setting_id]
+    )
+
+    if result.success?
+      redirect_to tunebook_path
+    elsif result.choose_setting?
+      @tune_entry = result.tune_entry
+      @source_url = result.source_url
+      render :select_setting
+    else
+      @error_message = result.error_message
+      @form = form_from_derived(result.derived_attributes)
+      render :new, status: :unprocessable_entity
+    end
+  end
 
   def handle_abc_submission
     @abc_notation = params[:abc_notation]

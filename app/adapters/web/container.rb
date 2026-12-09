@@ -1,5 +1,7 @@
 module Web
   class Container
+    cattr_accessor :the_session_http_client_override
+
     def self.musician_repository
       Persistence::ActiveRecordMusicianRepository.new
     end
@@ -67,10 +69,34 @@ module Web
       Abc::SubprocessAbcParser.new
     end
 
+    def self.the_session_cache_store
+      TheSession::LocalCacheStore.new
+    end
+
+    def self.the_session_http_client
+      the_session_http_client_override || TheSession::HttpClient.new
+    end
+
+    def self.the_session_catalog
+      TheSession::CachedCatalog.new(
+        cache_store: the_session_cache_store,
+        http_client: the_session_http_client
+      )
+    end
+
     def self.add_tune_to_tunebook(session: nil)
       Music::Contexts::AddTuneToTunebookContext.new(
         sign_in_repository: sign_in_repository(session: session),
         tunebook_repository: tunebook_repository,
+        abc_parser: abc_parser
+      )
+    end
+
+    def self.import_tune_from_the_session(session: nil)
+      Music::Contexts::ImportTuneFromTheSessionContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        tunebook_repository: tunebook_repository,
+        catalog: the_session_catalog,
         abc_parser: abc_parser
       )
     end
