@@ -1,0 +1,130 @@
+module Music
+  module Contexts
+    # DCI Context for UC03 — Add Tune to Tunebook (Basic flow, A3 Duplicate Title, A5 Cancel).
+    # Binds the signed-in Musician's Tunebook Data object to the TunebookCollection Role.
+    class AddTuneToTunebookContext
+      Result = Data.define(:success, :tune, :error_code, :error_message) do
+        def success?
+          success
+        end
+
+        def self.success(tune:)
+          new(success: true, tune: tune, error_code: nil, error_message: nil)
+        end
+
+        def self.failure(error_code:, error_message:)
+          new(success: false, tune: nil, error_code: error_code, error_message: error_message)
+        end
+      end
+
+      def initialize(sign_in_repository:, tunebook_repository:)
+        @sign_in_repository = sign_in_repository
+        @tunebook_repository = tunebook_repository
+      end
+
+      def call(
+        title:,
+        key_tonic: nil,
+        key_mode: nil,
+        tune_type: nil,
+        beats_per_bar: nil,
+        beat_unit: nil,
+        length: nil,
+        dots: nil
+      )
+        current_sign_in = @sign_in_repository.current
+        unless current_sign_in.is_a?(Authentication::SignIn) && !current_sign_in.id.nil?
+          raise ContractError, "Precondition violated: SignIn.allInstances()->notEmpty() (Musician must be signed in)"
+        end
+
+        normalized_title = title.to_s.strip
+        if normalized_title.empty?
+          return Result.failure(error_code: :missing_title, error_message: "Title is required.")
+        end
+
+        tonic = present_or_nil(key_tonic)
+        mode = present_or_nil(key_mode)
+        if tonic.nil? != mode.nil? || (tonic && !Music::TonicNote.valid?(tonic)) || (mode && !Music::Mode.valid?(mode))
+          return Result.failure(
+            error_code: :invalid_key_signature,
+            error_message: "Key Signature requires both a valid Tonic Note and Mode."
+          )
+        end
+
+        type = present_or_nil(tune_type)
+        if type && !Music::TuneType.valid?(type)
+          return Result.failure(error_code: :invalid_tune_type, error_message: "Type is not valid.")
+        end
+
+        parsed_beats = parse_optional_positive_int(beats_per_bar)
+        parsed_unit = parse_optional_positive_int(beat_unit)
+        if parsed_beats.nil? && parsed_unit.nil? && type
+          default_ts = Music::TuneType.default_time_signature(type)
+          parsed_beats, parsed_unit = default_ts if default_ts
+        end
+
+        if parsed_beats == :invalid || parsed_unit == :invalid || parsed_beats.nil? != parsed_unit.nil?
+          return Result.failure(
+            error_code: :invalid_time_signature,
+            error_message: "Time Signature requires both positive Beats per Bar and Beat Unit."
+          )
+        end
+
+        parsed_length = parse_optional_positive_int(length)
+        if parsed_length == :invalid
+          return Result.failure(
+            error_code: :invalid_length,
+            error_message: "Length must be a positive integer."
+          )
+        end
+
+        tunebook_collection = Music::Roles::TunebookCollection.new(
+          current_sign_in.musician.tunebook,
+          tunebook_repository: @tunebook_repository
+        )
+
+        if tunebook_collection.duplicate_title?(normalized_title)
+          return Result.failure(
+            error_code: :duplicate_title,
+            error_message: "A Tune with that Title already exists in your Tunebook. Please disambiguate the Title."
+          )
+        end
+
+        tune = Music::Tune.new(
+          title: normalized_title,
+          key_tonic: tonic,
+          key_mode: mode,
+          tune_type: type,
+          beats_per_bar: parsed_beats,
+          beat_unit: parsed_unit,
+          length: parsed_length,
+          dots: present_or_nil(dots),
+          last_practiced: nil,
+          confidence: nil
+        )
+
+        saved_tune = tunebook_collection.add_tune(tune)
+        Result.success(tune: saved_tune)
+      end
+
+      private
+
+      def present_or_nil(value)
+        str = value.to_s.strip
+        str.empty? ? nil : str
+      end
+
+      def parse_optional_positive_int(value)
+        return nil if value.nil?
+        return value > 0 ? value : :invalid if value.is_a?(Integer)
+
+        str = value.to_s.strip
+        return nil if str.empty?
+        return :invalid unless /\A\d+\z/.match?(str)
+
+        int = str.to_i
+        int > 0 ? int : :invalid
+      end
+    end
+  end
+end

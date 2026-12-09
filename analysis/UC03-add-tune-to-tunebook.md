@@ -20,8 +20,10 @@ are derived), or by giving the URL of the Tune on thesession.org.
 2. The system offers ways to add the Tune: entering the details manually,
    providing ABC Notation, or giving a thesession.org URL.
 3. The Musician chooses to enter the details manually and provides the Title
-   (required), and optionally the Key Signature, Time signature or Type, Length,
-   and the Dots.
+   (required), and optionally the Key Signature (tonic note and mode), Type
+   (which prepopulates the Time signature and is remembered), Time signature
+   (beats per bar and beat unit), Length (16, 32, 48, 64, or a custom bar
+   count), and the Dots.
 4. The system validates the entry: the Title is non-empty and does not duplicate
    an existing Title in the Tunebook.
 5. The system adds the Tune to the Tunebook with no Last Practiced and no

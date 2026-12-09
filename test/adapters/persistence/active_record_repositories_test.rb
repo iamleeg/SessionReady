@@ -52,13 +52,35 @@ module Persistence
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved_musician = @musician_repo.save(Authentication::Musician.new(username: "fluter", credentials: "digest"))
 
-      saved_tune = tunebook_repo.add_tune(saved_musician.tunebook.id, Music::Tune.new(title: "The Kesh Jig"))
+      saved_tune = tunebook_repo.add_tune(
+        saved_musician.tunebook.id,
+        Music::Tune.new(
+          title: "The Kesh Jig",
+          key_tonic: "G",
+          key_mode: "major",
+          tune_type: "jig",
+          beats_per_bar: 6,
+          beat_unit: 8,
+          length: 32,
+          dots: "G3 GAB|ABA ABd|"
+        )
+      )
       assert_not_nil saved_tune.id
       assert_equal "The Kesh Jig", saved_tune.title
+      assert_equal "G", saved_tune.key_tonic
+      assert_equal "major", saved_tune.key_mode
+      assert_equal "jig", saved_tune.tune_type
+      assert_equal 6, saved_tune.beats_per_bar
+      assert_equal 8, saved_tune.beat_unit
+      assert_equal 32, saved_tune.length
 
       reloaded = @musician_repo.find_by_username("fluter")
       assert_not reloaded.tunebook.empty?
       assert_equal [ "The Kesh Jig" ], reloaded.tunebook.tunes.map(&:title)
+
+      assert_raises(Music::ContractError) do
+        tunebook_repo.add_tune(saved_musician.tunebook.id, Music::Tune.new(title: "The Kesh Jig"))
+      end
     end
 
     test "updates a Musician's stored credentials and enforces non-empty contract" do

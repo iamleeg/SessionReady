@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_144500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_151200) do
   create_table "musicians", force: :cascade do |t|
     t.string "username", null: false
     t.string "credential_digest", null: false
@@ -38,6 +38,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_144500) do
     t.string "title", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "length"
+    t.text "dots"
+    t.string "last_practiced"
+    t.integer "confidence"
+    t.integer "key_tonic"
+    t.integer "key_mode"
+    t.integer "tune_type"
+    t.integer "beats_per_bar"
+    t.integer "beat_unit"
+    t.index ["tunebook_id", "title"], name: "index_tunes_on_tunebook_id_and_title", unique: true
     t.index ["tunebook_id"], name: "index_tunes_on_tunebook_id"
   end
 

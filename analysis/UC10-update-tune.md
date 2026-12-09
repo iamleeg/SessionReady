@@ -15,8 +15,9 @@ it.
 
 ## Basic flow
 1. The Musician selects a Tune from the Tunebook (UC09) and asks to update it.
-2. The system shows the Tune's current details: Title, Key Signature, Time
-   signature or Type, Length, Dots, and ABC Notation if present.
+2. The system shows the Tune's current details: Title, Key Signature (tonic
+   note and mode), Type and Time signature (beats per bar and beat unit),
+   Length (16, 32, 48, 64, or custom), Dots, and ABC Notation if present.
 3. The Musician changes any of these details and submits.
 4. If the Tune has ABC Notation (either retained or newly provided), the system
    re-derives the Key Signature, Time signature or Type, Length, and Dots

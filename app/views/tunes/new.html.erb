@@ -1,0 +1,77 @@
+<h1>Add Tune to Tunebook</h1>
+
+<% if @error_message.present? %>
+  <p role="alert"><%= @error_message %></p>
+<% end %>
+
+<%= form_with url: tunes_path, method: :post, local: true,
+              data: {
+                controller: "tune-form",
+                tune_form_time_signatures_value: Music::TuneType::DEFAULT_TIME_SIGNATURES.to_json
+              } do %>
+  <div>
+    <%= label_tag :title, "Title" %>
+    <%= text_field_tag :title, @form[:title] %>
+  </div>
+
+  <fieldset>
+    <legend>Key Signature</legend>
+    <div>
+      <%= label_tag :key_tonic, "Tonic Note" %>
+      <%= select_tag :key_tonic,
+                     options_for_select(Music::TonicNote.options_for_select, @form[:key_tonic]),
+                     include_blank: "— Select tonic —" %>
+    </div>
+    <div>
+      <%= label_tag :key_mode, "Mode" %>
+      <%= select_tag :key_mode,
+                     options_for_select(Music::Mode.options_for_select, @form[:key_mode]),
+                     include_blank: "— Select mode —" %>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Type &amp; Time Signature</legend>
+    <div>
+      <%= label_tag :tune_type, "Type" %>
+      <%= select_tag :tune_type,
+                     options_for_select(Music::TuneType.options_for_select, @form[:tune_type]),
+                     include_blank: "— Select type —",
+                     data: { action: "change->tune-form#typeChanged" } %>
+    </div>
+    <div>
+      <%= label_tag :beats_per_bar, "Beats per Bar" %>
+      <%= number_field_tag :beats_per_bar, @form[:beats_per_bar], min: 1,
+                           data: { tune_form_target: "beatsPerBar" } %>
+      /
+      <%= label_tag :beat_unit, "Beat Unit" %>
+      <%= number_field_tag :beat_unit, @form[:beat_unit], min: 1,
+                           data: { tune_form_target: "beatUnit" } %>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Length</legend>
+    <div>
+      <%= label_tag :length_preset, "Length" %>
+      <%= select_tag :length_preset,
+                     options_for_select([ [ "16", "16" ], [ "32", "32" ], [ "48", "48" ], [ "64", "64" ], [ "Custom", "custom" ] ], @form[:length_preset]),
+                     include_blank: "— Select length —",
+                     data: { tune_form_target: "lengthPreset", action: "change->tune-form#lengthChanged" } %>
+    </div>
+    <div data-tune-form-target="customLengthWrapper">
+      <%= label_tag :custom_length, "Custom Length" %>
+      <%= number_field_tag :custom_length, @form[:custom_length], min: 1 %>
+    </div>
+  </fieldset>
+
+  <div>
+    <%= label_tag :dots, "Dots" %>
+    <%= text_area_tag :dots, @form[:dots] %>
+  </div>
+
+  <div>
+    <%= submit_tag "Add Tune" %>
+    <%= link_to "Cancel", tunebook_path %>
+  </div>
+<% end %>

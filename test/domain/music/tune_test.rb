@@ -1,0 +1,59 @@
+require "test_helper"
+
+module Music
+  class TuneTest < ActiveSupport::TestCase
+    test "constructs a valid Tune with enum key signature, type, integer time signature, and length" do
+      tune = Music::Tune.new(
+        title: "The Kesh Jig",
+        key_tonic: "G",
+        key_mode: "major",
+        tune_type: "jig",
+        beats_per_bar: 6,
+        beat_unit: 8,
+        length: 32,
+        dots: "G3 GAB|ABA ABd|"
+      )
+
+      assert_equal "The Kesh Jig", tune.title
+      assert_equal "G", tune.key_tonic
+      assert_equal "major", tune.key_mode
+      assert_equal "jig", tune.tune_type
+      assert_equal 6, tune.beats_per_bar
+      assert_equal 8, tune.beat_unit
+      assert_equal 32, tune.length
+      assert_equal "G3 GAB|ABA ABd|", tune.dots
+      assert_nil tune.last_practiced
+      assert_nil tune.confidence
+    end
+
+    test "enforces OCL invariant title.size() > 0" do
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "") }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "   ") }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: nil) }
+    end
+
+    test "enforces OCL invariant length.oclIsUndefined() or length > 0" do
+      assert_nil Music::Tune.new(title: "The Kesh Jig", length: nil).length
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", length: 0) }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", length: -8) }
+    end
+
+    test "enforces OCL invariant keyTonic and keyMode must be both present or both absent, and valid enums" do
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", key_tonic: "G", key_mode: nil) }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", key_tonic: nil, key_mode: "major") }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", key_tonic: "H", key_mode: "major") }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", key_tonic: "G", key_mode: "blues") }
+    end
+
+    test "enforces valid TuneType enum" do
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", tune_type: "disco") }
+    end
+
+    test "enforces OCL invariants on beatsPerBar and beatUnit" do
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", beats_per_bar: 6, beat_unit: nil) }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", beats_per_bar: nil, beat_unit: 8) }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", beats_per_bar: 0, beat_unit: 8) }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", beats_per_bar: 6, beat_unit: 0) }
+    end
+  end
+end

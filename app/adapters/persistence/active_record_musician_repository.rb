@@ -49,7 +49,21 @@ module Persistence
     private
 
     def to_domain(record)
-      tunes = (record.tunebook&.tunes || []).map { |t| Music::Tune.new(id: t.id, title: t.title) }
+      tunes = (record.tunebook&.tunes || []).map do |t|
+        Music::Tune.new(
+          id: t.id,
+          title: t.title,
+          key_tonic: t.key_tonic,
+          key_mode: t.key_mode,
+          tune_type: t.tune_type,
+          beats_per_bar: t.beats_per_bar,
+          beat_unit: t.beat_unit,
+          length: t.length,
+          dots: t.dots,
+          last_practiced: t.last_practiced,
+          confidence: t.confidence
+        )
+      end
       tunebook = Music::Tunebook.new(id: record.tunebook&.id, tunes: tunes)
       Authentication::Musician.new(
         id: record.id,
