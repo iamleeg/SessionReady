@@ -4,6 +4,22 @@
   <p role="alert"><%= @error_message %></p>
 <% end %>
 
+<section>
+  <h2>Add from ABC Notation</h2>
+  <%= form_with url: tunes_path, method: :post, local: true do %>
+    <%= hidden_field_tag :source, "abc" %>
+    <div>
+      <%= label_tag :abc_notation, "ABC Notation" %>
+      <%= text_area_tag :abc_notation, @abc_notation, rows: 8 %>
+    </div>
+    <div>
+      <%= submit_tag "Add from ABC" %>
+    </div>
+  <% end %>
+</section>
+
+<section>
+  <h2>Enter Details Manually</h2>
 <%= form_with url: tunes_path, method: :post, local: true,
               data: {
                 controller: "tune-form",
@@ -75,3 +91,4 @@
     <%= link_to "Cancel", tunebook_path %>
   </div>
 <% end %>
+</section>

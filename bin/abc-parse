@@ -1,0 +1,21 @@
+#!/usr/bin/env ruby
+# Isolated subprocess worker for parsing untrusted ABC Notation.
+# Boots plain Ruby (no Rails), applies OS resource limits, reads raw ABC from STDIN,
+# and writes a strict JSON result to STDOUT.
+
+require "json"
+require_relative "../lib/abc_parser/parser"
+
+begin
+  Process.setrlimit(Process::RLIMIT_CPU, 2, 2) if defined?(Process::RLIMIT_CPU)
+  Process.setrlimit(Process::RLIMIT_NOFILE, 32, 32) if defined?(Process::RLIMIT_NOFILE)
+rescue Errno::EPERM, Errno::EINVAL, NotImplementedError
+  # Continue if host/sandbox disallows lowering rlimits
+end
+
+STDIN.binmode
+raw = STDIN.read(AbcParser::MAX_INPUT_BYTES + 1) || ""
+raw.force_encoding("UTF-8")
+
+result = AbcParser::Parser.parse(raw)
+STDOUT.write(JSON.generate(result))

@@ -1,0 +1,377 @@
+# Standalone, zero-Rails, linear-time ABC 2.1 parser.
+# Safe to run inside an isolated subprocess and to fuzz directly at high throughput.
+module AbcParser
+  MAX_INPUT_BYTES = 65_536
+
+  TONIC_MAP = {
+    "A" => "A",
+    "A#" => "Bb", "Bb" => "Bb",
+    "B" => "B", "Cb" => "B",
+    "B#" => "C", "C" => "C",
+    "C#" => "CSharp", "Db" => "CSharp",
+    "D" => "D",
+    "D#" => "Eb", "Eb" => "Eb",
+    "E" => "E", "Fb" => "E",
+    "E#" => "F", "F" => "F",
+    "F#" => "FSharp", "Gb" => "FSharp",
+    "G" => "G",
+    "G#" => "Ab", "Ab" => "Ab"
+  }.freeze
+
+  MODE_MAP = {
+    "" => "major", "maj" => "major", "major" => "major", "ion" => "major", "ionian" => "major",
+    "m" => "minor", "min" => "minor", "minor" => "minor", "aeo" => "minor", "aeolian" => "minor",
+    "dor" => "dorian", "dorian" => "dorian",
+    "mix" => "mixolydian", "mixolydian" => "mixolydian",
+    "lyd" => "lydian", "lydian" => "lydian",
+    "phr" => "phrygian", "phrygian" => "phrygian",
+    "loc" => "locrian", "locrian" => "locrian"
+  }.freeze
+
+  RHYTHM_MAP = {
+    "jig" => "jig", "double jig" => "jig", "single jig" => "jig",
+    "reel" => "reel",
+    "slip jig" => "slip_jig", "slipjig" => "slip_jig",
+    "hornpipe" => "hornpipe",
+    "polka" => "polka",
+    "slide" => "slide",
+    "waltz" => "waltz",
+    "march" => "march",
+    "barndance" => "barndance", "barn dance" => "barndance",
+    "strathspey" => "strathspey",
+    "three-two" => "three_two", "3/2" => "three_two", "3/2 hornpipe" => "three_two",
+    "mazurka" => "mazurka",
+    "air" => "air", "slow air" => "air"
+  }.freeze
+
+  DEFAULT_TIME_SIGNATURES = {
+    "jig" => [ 6, 8 ],
+    "reel" => [ 4, 4 ],
+    "slip_jig" => [ 9, 8 ],
+    "hornpipe" => [ 4, 4 ],
+    "polka" => [ 4, 4 ],
+    "slide" => [ 12, 8 ],
+    "waltz" => [ 3, 4 ],
+    "march" => [ 4, 4 ],
+    "barndance" => [ 4, 4 ],
+    "strathspey" => [ 4, 4 ],
+    "three_two" => [ 3, 2 ],
+    "mazurka" => [ 3, 4 ]
+  }.freeze
+
+  module Parser
+    module_function
+
+    def parse(raw_input)
+      unless raw_input.is_a?(String)
+        return failure(:invalid_input, "ABC Notation must be text.")
+      end
+
+      if raw_input.bytesize == 0
+        return failure(:empty_input, "ABC Notation is empty.")
+      end
+
+      if raw_input.bytesize > MAX_INPUT_BYTES
+        return failure(:input_too_large, "ABC Notation exceeds maximum allowed size.")
+      end
+
+      if raw_input.include?("\0")
+        return failure(:invalid_encoding, "ABC Notation contains invalid NUL bytes.")
+      end
+
+      unless raw_input.valid_encoding?
+        return failure(:invalid_encoding, "ABC Notation is not valid UTF-8.")
+      end
+
+      text = raw_input.encode("UTF-8", invalid: :replace, undef: :replace, replace: "")
+      title = nil
+      key_tonic = nil
+      key_mode = nil
+      tune_type = nil
+      beats_per_bar = nil
+      beat_unit = nil
+      seen_key = false
+      body_lines = []
+
+      text.each_line do |raw_line|
+        line = strip_comment(raw_line).strip
+        next if line.empty?
+
+        if !seen_key && header_line?(line)
+          field = line[0]
+          value = line[2..].to_s.strip
+
+          case field
+          when "T"
+            title = value if title.nil? && !value.empty?
+          when "M"
+            meter_result = parse_meter(value)
+            return meter_result if meter_result.is_a?(Hash) && meter_result[:ok] == false
+            beats_per_bar, beat_unit = meter_result if meter_result
+          when "R"
+            tune_type = parse_rhythm(value) if tune_type.nil? && !value.empty?
+          when "K"
+            key_result = parse_key(value)
+            return key_result if key_result.is_a?(Hash) && key_result[:ok] == false
+            key_tonic, key_mode = key_result
+            seen_key = true
+          end
+        elsif seen_key
+          next if header_line?(line)
+          body_lines << line
+        end
+      end
+
+      return failure(:missing_title, "ABC Notation could not be parsed: missing T: (Title) header.") if title.nil?
+      return failure(:missing_key, "ABC Notation could not be parsed: missing K: (Key) header.") unless seen_key
+
+      body = body_lines.join("\n")
+      unless body.match?(/[A-Ga-gzZ]/)
+        return failure(:missing_body, "ABC Notation could not be parsed: missing tune body.")
+      end
+
+      if beats_per_bar.nil? && beat_unit.nil? && tune_type
+        default_ts = DEFAULT_TIME_SIGNATURES[tune_type]
+        beats_per_bar, beat_unit = default_ts if default_ts
+      end
+
+      length = count_bars(body)
+
+      {
+        ok: true,
+        attributes: {
+          title: title,
+          key_tonic: key_tonic,
+          key_mode: key_mode,
+          tune_type: tune_type,
+          beats_per_bar: beats_per_bar,
+          beat_unit: beat_unit,
+          length: length,
+          dots: text.strip
+        }
+      }
+    end
+
+    def header_line?(line)
+      line.length >= 2 && line[1] == ":" && line[0] >= "A" && line[0] <= "Z"
+    end
+
+    def strip_comment(line)
+      idx = line.index("%")
+      idx ? line[0...idx] : line
+    end
+
+    def parse_meter(value)
+      v = value.strip
+      return nil if v.empty? || v.casecmp?("none")
+      return [ 4, 4 ] if v == "C"
+      return [ 2, 2 ] if v == "C|"
+
+      parts = v.split("/", -1)
+      if parts.length == 2 && /\A\d+\z/.match?(parts[0].strip) && /\A\d+\z/.match?(parts[1].strip)
+        beats = parts[0].strip.to_i
+        unit = parts[1].strip.to_i
+        if beats > 0 && beats <= 64 && unit > 0 && unit <= 64
+          return [ beats, unit ]
+        end
+      end
+
+      failure(:invalid_meter, "ABC Notation could not be parsed: invalid M: (Time Signature) '#{v}'.")
+    end
+
+    def parse_rhythm(value)
+      normalized = value.downcase.gsub(/\s+/, " ").strip
+      RHYTHM_MAP[normalized] || "other"
+    end
+
+    def parse_key(value)
+      token = value.split(/\s+/).first.to_s
+      if token.empty?
+        return failure(:invalid_key, "ABC Notation could not be parsed: empty K: (Key) header.")
+      end
+
+      # Linear parse: note letter (A-G) + optional accidental (#/b) + optional mode suffix
+      note = token[0]
+      unless note >= "A" && note <= "G"
+        return failure(:invalid_key, "ABC Notation could not be parsed: invalid K: (Key) '#{token}'.")
+      end
+
+      idx = 1
+      accidental = ""
+      if idx < token.length && (token[idx] == "#" || token[idx] == "b")
+        accidental = token[idx]
+        idx += 1
+      end
+
+      tonic = TONIC_MAP["#{note}#{accidental}"]
+      mode_str = token[idx..].to_s.downcase
+      mode = MODE_MAP[mode_str]
+
+      if tonic.nil? || mode.nil?
+        return failure(:invalid_key, "ABC Notation could not be parsed: unrecognized K: (Key) '#{token}'.")
+      end
+
+      [ tonic, mode ]
+    end
+
+    # Counts bars in the ABC tune body, expanding repeated sections (|: ... :|) x2.
+    def count_bars(body)
+      cleaned = strip_inline_markup(body)
+      tokens = tokenize_body(cleaned)
+
+      total_bars = 0
+      current_bars = []
+      in_repeat = false
+      in_second_ending = false
+
+      flush_section = lambda do |repeated|
+        count = adjusted_bar_count(current_bars)
+        total_bars += repeated ? (count * 2) : count
+        current_bars = []
+      end
+
+      tokens.each do |kind, value|
+        case kind
+        when :repeat_start
+          flush_section.call(false) unless current_bars.empty?
+          in_repeat = true
+          in_second_ending = false
+        when :repeat_end
+          flush_section.call(true)
+          in_repeat = false
+          in_second_ending = false
+        when :repeat_both
+          flush_section.call(true)
+          in_repeat = true
+          in_second_ending = false
+        when :double_bar
+          flush_section.call(in_repeat) unless current_bars.empty?
+          in_repeat = false
+          in_second_ending = false
+        when :ending_two
+          in_second_ending = true
+        when :bar
+          unless in_second_ending
+            notes = count_note_events(value)
+            current_bars << notes if notes > 0
+          end
+        end
+      end
+
+      flush_section.call(in_repeat) unless current_bars.empty?
+      total_bars > 0 ? total_bars : nil
+    end
+
+    # Drop a leading pickup bar (anacrusis) when a section has multiple bars and the first
+    # bar has strictly fewer note events than half the median bar (e.g. "D2|" or "gf|").
+    def adjusted_bar_count(bar_note_counts)
+      return 0 if bar_note_counts.empty?
+      return bar_note_counts.size if bar_note_counts.size <= 2
+
+      sorted = bar_note_counts[1..].sort
+      median = sorted[sorted.size / 2]
+      if bar_note_counts.first <= 2 && median >= 4
+        bar_note_counts.size - 1
+      else
+        bar_note_counts.size
+      end
+    end
+
+    # Strip quoted chord symbols ("G"), decorations (!trill!), and inline headers ([K:D]) linearly.
+    def strip_inline_markup(body)
+      out = +""
+      i = 0
+      len = body.length
+      while i < len
+        ch = body[i]
+        if ch == '"'
+          i += 1
+          i += 1 while i < len && body[i] != '"'
+          i += 1 if i < len
+        elsif ch == "!"
+          i += 1
+          i += 1 while i < len && body[i] != "!"
+          i += 1 if i < len
+        elsif ch == "[" && i + 2 < len && body[i + 2] == ":" && body[i + 1] >= "A" && body[i + 1] <= "Z"
+          i += 1
+          i += 1 while i < len && body[i] != "]"
+          i += 1 if i < len
+        else
+          out << ch
+          i += 1
+        end
+      end
+      out
+    end
+
+    # Single-pass O(n) tokenizer for barlines, repeats, and bar contents.
+    def tokenize_body(text)
+      tokens = []
+      buf = +""
+      i = 0
+      len = text.length
+
+      flush_buf = lambda do
+        unless buf.empty?
+          tokens << [ :bar, buf ]
+          buf = +""
+        end
+      end
+
+      while i < len
+        two = text[i, 2]
+        if two == "::"
+          flush_buf.call
+          tokens << [ :repeat_both, "::" ]
+          i += 2
+        elsif two == "|:"
+          flush_buf.call
+          tokens << [ :repeat_start, "|:" ]
+          i += 2
+        elsif two == ":|"
+          flush_buf.call
+          tokens << [ :repeat_end, ":|" ]
+          i += 2
+        elsif two == "||" || two == "|]" || two == "[|"
+          flush_buf.call
+          tokens << [ :double_bar, two ]
+          i += 2
+        elsif two == "[2" || two == "|2"
+          flush_buf.call
+          tokens << [ :ending_two, two ]
+          i += 2
+        elsif two == "[1" || two == "|1"
+          flush_buf.call
+          i += 2
+        elsif text[i] == "|"
+          flush_buf.call
+          i += 1
+        else
+          buf << text[i]
+          i += 1
+        end
+      end
+
+      flush_buf.call
+      tokens
+    end
+
+    def count_note_events(segment)
+      count = 0
+      i = 0
+      len = segment.length
+      while i < len
+        c = segment[i]
+        if (c >= "A" && c <= "G") || (c >= "a" && c <= "g") || c == "z" || c == "Z"
+          count += 1
+        end
+        i += 1
+      end
+      count
+    end
+
+    def failure(code, message)
+      { ok: false, error_code: code.to_s, error_message: message }
+    end
+  end
+end

@@ -3,23 +3,68 @@ module Music
     # DCI Context for UC03 — Add Tune to Tunebook (Basic flow, A3 Duplicate Title, A5 Cancel).
     # Binds the signed-in Musician's Tunebook Data object to the TunebookCollection Role.
     class AddTuneToTunebookContext
-      Result = Data.define(:success, :tune, :error_code, :error_message) do
+      Result = Data.define(:success, :tune, :error_code, :error_message, :derived_attributes) do
         def success?
           success
         end
 
         def self.success(tune:)
-          new(success: true, tune: tune, error_code: nil, error_message: nil)
+          new(success: true, tune: tune, error_code: nil, error_message: nil, derived_attributes: nil)
         end
 
-        def self.failure(error_code:, error_message:)
-          new(success: false, tune: nil, error_code: error_code, error_message: error_message)
+        def self.failure(error_code:, error_message:, derived_attributes: nil)
+          new(
+            success: false,
+            tune: nil,
+            error_code: error_code,
+            error_message: error_message,
+            derived_attributes: derived_attributes
+          )
         end
       end
 
-      def initialize(sign_in_repository:, tunebook_repository:)
+      def initialize(sign_in_repository:, tunebook_repository:, abc_parser: nil)
         @sign_in_repository = sign_in_repository
         @tunebook_repository = tunebook_repository
+        @abc_parser = abc_parser
+      end
+
+      # Alternative flow A2 (Add from ABC Notation) & A4 (ABC cannot be parsed).
+      def call_from_abc(raw_abc:)
+        current_sign_in = @sign_in_repository.current
+        unless current_sign_in.is_a?(Authentication::SignIn) && !current_sign_in.id.nil?
+          raise ContractError, "Precondition violated: SignIn.allInstances()->notEmpty() (Musician must be signed in)"
+        end
+
+        raise ContractError, "AbcParser port is required for ABC import" unless @abc_parser
+
+        parse_result = @abc_parser.parse(raw_abc)
+        unless parse_result.success?
+          return Result.failure(
+            error_code: :abc_parse_failed,
+            error_message: parse_result.error_message
+          )
+        end
+
+        attrs = parse_result.attributes
+        result = call(
+          title: attrs[:title],
+          key_tonic: attrs[:key_tonic],
+          key_mode: attrs[:key_mode],
+          tune_type: attrs[:tune_type],
+          beats_per_bar: attrs[:beats_per_bar],
+          beat_unit: attrs[:beat_unit],
+          length: attrs[:length],
+          dots: attrs[:dots]
+        )
+
+        return result if result.success?
+
+        Result.failure(
+          error_code: result.error_code,
+          error_message: result.error_message,
+          derived_attributes: attrs
+        )
       end
 
       def call(

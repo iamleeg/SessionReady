@@ -28,6 +28,10 @@ When("I sign in with username {string} and password {string}") do |username, pas
   click_button "Log In"
 end
 
+When("I navigate to my Tunebook") do
+  click_link "Tunebook"
+end
+
 Then("I should see a Suggestion for {string}") do |tune_title|
   assert page.has_content?(/suggested tune|suggestion/i), "Expected page to show a Suggestion"
   assert page.has_content?(tune_title), "Expected Suggestion to include '#{tune_title}'"

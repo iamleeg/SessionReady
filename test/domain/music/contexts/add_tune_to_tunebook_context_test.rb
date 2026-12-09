@@ -160,6 +160,61 @@ module Music
           context.call(title: "The Kesh Jig")
         end
       end
+
+      test "alternative flow A2 adds a Tune derived from ABC via the AbcParser port" do
+        fake_parser = Class.new(Music::Ports::AbcParser) do
+          def parse(_raw_abc)
+            Music::Ports::AbcParser::ParseResult.success(
+              attributes: {
+                title: "Cooley's",
+                key_tonic: "E",
+                key_mode: "dorian",
+                tune_type: "reel",
+                beats_per_bar: 4,
+                beat_unit: 4,
+                length: 32,
+                dots: "T:Cooley's\nK:Edor\n|:EBBA:|"
+              }
+            )
+          end
+        end.new
+
+        context = Music::Contexts::AddTuneToTunebookContext.new(
+          sign_in_repository: @sign_in_repo,
+          tunebook_repository: @tunebook_repo,
+          abc_parser: fake_parser
+        )
+
+        result = context.call_from_abc(raw_abc: "T:Cooley's\nK:Edor\n|:EBBA:|")
+        assert result.success?
+        assert_equal "Cooley's", result.tune.title
+        assert_equal "dorian", result.tune.key_mode
+        assert_equal 32, result.tune.length
+        assert_nil result.tune.last_practiced
+        assert_nil result.tune.confidence
+      end
+
+      test "alternative flow A4 returns abc_parse_failed when AbcParser rejects malformed ABC" do
+        fake_parser = Class.new(Music::Ports::AbcParser) do
+          def parse(_raw_abc)
+            Music::Ports::AbcParser::ParseResult.failure(
+              error_code: :missing_title,
+              error_message: "ABC Notation could not be parsed: missing T: header."
+            )
+          end
+        end.new
+
+        context = Music::Contexts::AddTuneToTunebookContext.new(
+          sign_in_repository: @sign_in_repo,
+          tunebook_repository: @tunebook_repo,
+          abc_parser: fake_parser
+        )
+
+        result = context.call_from_abc(raw_abc: "bad abc")
+        assert_not result.success?
+        assert_equal :abc_parse_failed, result.error_code
+        assert_equal 0, @tunebook_repo.tunes_for(10).size
+      end
     end
   end
 end

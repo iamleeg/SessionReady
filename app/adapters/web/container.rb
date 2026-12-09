@@ -63,10 +63,15 @@ module Web
       )
     end
 
+    def self.abc_parser
+      Abc::SubprocessAbcParser.new
+    end
+
     def self.add_tune_to_tunebook(session: nil)
       Music::Contexts::AddTuneToTunebookContext.new(
         sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository
+        tunebook_repository: tunebook_repository,
+        abc_parser: abc_parser
       )
     end
   end

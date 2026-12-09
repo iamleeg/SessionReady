@@ -38,6 +38,11 @@ When("I cancel adding the Tune") do
   click_link "Cancel"
 end
 
+When("I submit ABC Notation:") do |abc_text|
+  fill_in "ABC Notation", with: abc_text
+  click_button "Add from ABC"
+end
+
 Then("my Tunebook should include {string}") do |title|
   assert page.has_content?("Tunebook"), "Expected to be on the Tunebook view"
   assert page.has_content?(title), "Expected Tunebook to include '#{title}'"
@@ -63,4 +68,8 @@ end
 
 Then("I should be asked to enter Tune details") do
   assert page.has_field?("Title"), "Expected a Title field"
+end
+
+Then("I should be informed that the ABC Notation could not be parsed") do
+  assert page.has_content?(/could not be parsed|invalid abc|missing/i), "Expected ABC parse error message"
 end

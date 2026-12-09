@@ -10,6 +10,8 @@ Feature: UC02 — Log In
     And I sign in with username "fiddler" and password "secret123"
     Then I should be signed in as "fiddler"
     And I should see a Suggestion for "The Kesh Jig"
+    When I navigate to my Tunebook
+    Then my Tunebook should include "The Kesh Jig"
 
   Scenario: Alternative flow A1 — Invalid credentials
     Given a Musician with username "fiddler" and password "secret123" exists

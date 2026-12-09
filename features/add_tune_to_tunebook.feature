@@ -33,3 +33,53 @@ Feature: UC03 — Add Tune to Tunebook
     When I ask to add a Tune to my Tunebook
     And I cancel adding the Tune
     Then I should have an empty Tunebook
+
+  Scenario: Alternative flow A2 — Tune added from ABC Notation
+    Given I am signed in as "fiddler" with password "secret123"
+    When I ask to add a Tune to my Tunebook
+    And I submit ABC Notation:
+      """
+      X:1
+      T:Cooley's
+      R:reel
+      M:4/4
+      L:1/8
+      K:Edor
+      |:D2|EBBA B2 EB|B2 AB dBAG|FDAD BDAD|FDAD dAFD|
+      EBBA B2 EB|B2 AB defg|afec dBAF|DEFD E2:|
+      |:gf|eB B2 efge|eB B2 gedB|A2 FA DAFA|A2 FA defg|
+      eB B2 eBgB|eB B2 defg|afec dBAF|DEFD E2:|
+      """
+    Then my Tunebook should include "Cooley's"
+    And "Cooley's" should have key "E" "dorian", type "reel", time signature 4/4, length 32, and no Last Practiced or Confidence
+
+  Scenario: Alternative flow A2 + A3 — ABC Notation with duplicate Title
+    Given I am signed in as "fiddler" with password "secret123"
+    And my Tunebook already contains a Tune titled "Cooley's"
+    When I ask to add a Tune to my Tunebook
+    And I submit ABC Notation:
+      """
+      X:1
+      T:Cooley's
+      R:reel
+      M:4/4
+      K:Edor
+      |:EBBA B2 EB|B2 AB dBAG|FDAD BDAD|FDAD dAFD:|
+      """
+    Then I should be informed that a Tune with that Title already exists
+    And I should be asked to enter Tune details
+    When I enter a Tune with Title "Cooley's (Set 2)"
+    Then my Tunebook should include "Cooley's"
+    And my Tunebook should include "Cooley's (Set 2)"
+
+  Scenario: Alternative flow A4 — ABC cannot be parsed
+    Given I am signed in as "fiddler" with password "secret123"
+    When I ask to add a Tune to my Tunebook
+    And I submit ABC Notation:
+      """
+      not valid abc at all
+      """
+    Then I should be informed that the ABC Notation could not be parsed
+    And I should be asked to enter Tune details
+    When I enter a Tune with Title "Manual Fallback Tune"
+    Then my Tunebook should include "Manual Fallback Tune"

@@ -16,6 +16,29 @@ class TunesController < ApplicationController
       return
     end
 
+    if params[:source] == "abc"
+      handle_abc_submission
+    else
+      handle_manual_submission
+    end
+  end
+
+  private
+
+  def handle_abc_submission
+    @abc_notation = params[:abc_notation]
+    result = Web::Container.add_tune_to_tunebook(session: session).call_from_abc(raw_abc: @abc_notation.to_s)
+
+    if result.success?
+      redirect_to tunebook_path
+    else
+      @error_message = result.error_message
+      @form = form_from_derived(result.derived_attributes)
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def handle_manual_submission
     length_preset = params[:length_preset].to_s
     effective_length = length_preset == "custom" ? params[:custom_length] : length_preset
 
@@ -48,5 +71,33 @@ class TunesController < ApplicationController
       @error_message = result.error_message
       render :new, status: :unprocessable_entity
     end
+  end
+
+  def form_from_derived(attrs)
+    return {} unless attrs.is_a?(Hash)
+
+    len_str = attrs[:length]&.to_s
+    if len_str && LENGTH_PRESETS.include?(len_str)
+      length_preset = len_str
+      custom_length = nil
+    elsif len_str
+      length_preset = "custom"
+      custom_length = len_str
+    else
+      length_preset = nil
+      custom_length = nil
+    end
+
+    {
+      title: attrs[:title],
+      key_tonic: attrs[:key_tonic],
+      key_mode: attrs[:key_mode],
+      tune_type: attrs[:tune_type],
+      beats_per_bar: attrs[:beats_per_bar],
+      beat_unit: attrs[:beat_unit],
+      length_preset: length_preset,
+      custom_length: custom_length,
+      dots: attrs[:dots]
+    }
   end
 end
