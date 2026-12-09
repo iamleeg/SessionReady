@@ -4,7 +4,7 @@
   <p role="alert"><%= @error_message %></p>
 <% end %>
 
-<%= form_with url: log_in_path, method: :post, local: true do %>
+<%= form_with url: sign_in_path, method: :post, local: true do %>
   <div>
     <%= label_tag :username, "Username" %>
     <%= text_field_tag :username, @username, autocomplete: "username" %>

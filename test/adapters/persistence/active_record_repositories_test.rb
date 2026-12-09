@@ -4,7 +4,7 @@ module Persistence
   class ActiveRecordRepositoriesTest < ActiveSupport::TestCase
     setup do
       @musician_repo = Persistence::ActiveRecordMusicianRepository.new
-      @context_repo = Persistence::ActiveRecordContextRepository.new(musician_repository: @musician_repo)
+      @sign_in_repo = Persistence::ActiveRecordSignInRepository.new(musician_repository: @musician_repo)
     end
 
     test "saves and retrieves a Musician with an empty Tunebook" do
@@ -31,21 +31,21 @@ module Persistence
       end
     end
 
-    test "saves, finds, and deletes a Context associated with a Musician" do
+    test "saves, finds, and deletes a SignIn associated with a Musician" do
       saved_musician = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
-      context = Authentication::Context.new(musician: saved_musician)
+      sign_in = Authentication::SignIn.new(musician: saved_musician)
 
-      saved_context = @context_repo.save(context)
-      assert_not_nil saved_context.id
-      assert_equal saved_musician.id, saved_context.musician.id
+      saved_sign_in = @sign_in_repo.save(sign_in)
+      assert_not_nil saved_sign_in.id
+      assert_equal saved_musician.id, saved_sign_in.musician.id
 
-      found = @context_repo.find_by_id(saved_context.id)
-      assert_equal saved_context.id, found.id
+      found = @sign_in_repo.find_by_id(saved_sign_in.id)
+      assert_equal saved_sign_in.id, found.id
       assert_equal "piper", found.musician.username
       assert found.musician.tunebook.empty?
 
-      @context_repo.delete(saved_context.id)
-      assert_nil @context_repo.find_by_id(saved_context.id)
+      @sign_in_repo.delete(saved_sign_in.id)
+      assert_nil @sign_in_repo.find_by_id(saved_sign_in.id)
     end
 
     test "adds tunes to a Tunebook and loads them when fetching the Musician" do
@@ -71,6 +71,18 @@ module Persistence
       assert_raises(Authentication::ContractError) do
         @musician_repo.update_credentials(saved.id, "")
       end
+    end
+
+    test "deletes a Musician along with their Tunebook and Tunes" do
+      tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
+      saved = @musician_repo.save(Authentication::Musician.new(username: "bodhran", credentials: "digest"))
+      tunebook_repo.add_tune(saved.tunebook.id, Music::Tune.new(title: "The Morrison's Jig"))
+
+      @musician_repo.delete(saved.id)
+
+      assert_nil @musician_repo.find_by_id(saved.id)
+      assert_not @musician_repo.exists_with_username?("bodhran")
+      assert_nil tunebook_repo.find_by_id(saved.tunebook.id)
     end
   end
 end

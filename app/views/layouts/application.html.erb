@@ -24,10 +24,11 @@
   </head>
 
   <body>
-    <% if current_context %>
+    <% if current_sign_in %>
       <nav>
         <%= link_to "Update Credentials", edit_credentials_path %>
-        <%= button_to "Log Out", log_out_path, method: :delete %>
+        <%= link_to "Delete Account", new_account_deletion_path %>
+        <%= button_to "Log Out", sign_in_path, method: :delete %>
       </nav>
     <% end %>
     <% if flash[:notice].present? %>

@@ -5,17 +5,17 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
-  helper_method :current_context, :current_musician
+  helper_method :current_sign_in, :current_musician
 
   private
 
-  def current_context
-    return @current_context if defined?(@current_context)
+  def current_sign_in
+    return @current_sign_in if defined?(@current_sign_in)
 
-    @current_context = Web::Container.context_repository(session: session).current
+    @current_sign_in = Web::Container.sign_in_repository(session: session).current
   end
 
   def current_musician
-    current_context&.musician
+    current_sign_in&.musician
   end
 end

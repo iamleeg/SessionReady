@@ -1,5 +1,5 @@
 module Authentication
-  class Context
+  class SignIn
     attr_reader :id, :musician
 
     def initialize(musician:, id: nil)
@@ -10,10 +10,11 @@ module Authentication
 
     private
 
-    # Structural association from SessionReady model (Context 0..* — 1 Musician)
+    # OCL invariant from SessionReady model (Authentication::SignIn):
+    # - inv: not self.musician.oclIsUndefined()
     def check_invariants!
       unless musician.is_a?(Authentication::Musician)
-        raise ContractError, "Invariant violated: Context must be associated with an Authentication::Musician"
+        raise ContractError, "Invariant violated: SignIn must be associated with an Authentication::Musician"
       end
     end
   end

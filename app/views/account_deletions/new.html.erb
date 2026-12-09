@@ -1,0 +1,10 @@
+<h1>Delete Account</h1>
+
+<p>Warning: deleting your account is permanent and your Tunebook will be lost.</p>
+
+<%= form_with url: account_deletion_path, method: :post, local: true do %>
+  <div>
+    <%= submit_tag "Confirm Delete Account" %>
+    <%= link_to "Cancel", tunebook_path %>
+  </div>
+<% end %>

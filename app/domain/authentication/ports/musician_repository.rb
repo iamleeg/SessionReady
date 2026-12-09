@@ -20,6 +20,10 @@ module Authentication
       def update_credentials(musician_id, new_credentials)
         raise NotImplementedError
       end
+
+      def delete(musician_id)
+        raise NotImplementedError
+      end
     end
   end
 end

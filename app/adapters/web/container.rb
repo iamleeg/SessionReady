@@ -8,14 +8,14 @@ module Web
       Persistence::ActiveRecordTunebookRepository.new
     end
 
-    def self.context_repository(session: nil)
+    def self.sign_in_repository(session: nil)
       if session
-        Web::RailsSessionContextRepository.new(
+        Web::RailsSessionSignInRepository.new(
           session: session,
           musician_repository: musician_repository
         )
       else
-        Persistence::ActiveRecordContextRepository.new(
+        Persistence::ActiveRecordSignInRepository.new(
           musician_repository: musician_repository
         )
       end
@@ -26,32 +26,40 @@ module Web
     end
 
     def self.register_musician(session: nil)
-      Authentication::RegisterMusician.new(
+      Authentication::Contexts::RegisterMusicianContext.new(
         musician_repository: musician_repository,
-        context_repository: context_repository(session: session),
+        sign_in_repository: sign_in_repository(session: session),
         credential_manager: credential_manager
       )
     end
 
     def self.log_in_musician(session: nil)
-      Authentication::LogInMusician.new(
+      Authentication::Contexts::LogInMusicianContext.new(
         musician_repository: musician_repository,
-        context_repository: context_repository(session: session),
+        sign_in_repository: sign_in_repository(session: session),
         credential_manager: credential_manager
       )
     end
 
     def self.log_out_musician(session: nil)
-      Authentication::LogOutMusician.new(
-        context_repository: context_repository(session: session)
+      Authentication::Contexts::LogOutMusicianContext.new(
+        sign_in_repository: sign_in_repository(session: session)
       )
     end
 
     def self.update_credentials(session: nil)
-      Authentication::UpdateCredentials.new(
-        context_repository: context_repository(session: session),
+      Authentication::Contexts::UpdateCredentialsContext.new(
+        sign_in_repository: sign_in_repository(session: session),
         musician_repository: musician_repository,
         credential_manager: credential_manager
+      )
+    end
+
+    def self.delete_account(session: nil)
+      Authentication::Contexts::DeleteAccountContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        musician_repository: musician_repository,
+        tunebook_repository: tunebook_repository
       )
     end
   end

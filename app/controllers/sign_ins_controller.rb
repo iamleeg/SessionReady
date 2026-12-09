@@ -1,4 +1,4 @@
-class LogInsController < ApplicationController
+class SignInsController < ApplicationController
   def new
   end
 
@@ -19,5 +19,13 @@ class LogInsController < ApplicationController
       @error_message = result.error_message
       render :new, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    if current_sign_in
+      Web::Container.log_out_musician(session: session).call
+    end
+
+    redirect_to root_path
   end
 end

@@ -1,7 +1,7 @@
 Feature: UC15 — Log Out
   As a signed-in Musician
   I want to sign out of SessionReady
-  So that my Context ends and my Tunebook is no longer accessible until I sign in again
+  So that my SignIn ends and my Tunebook is no longer accessible until I sign in again
 
   Scenario: Basic flow — Signed-in Musician logs out
     Given I am signed in as "fiddler" with password "secret123"

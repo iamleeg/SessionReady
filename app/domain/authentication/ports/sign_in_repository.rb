@@ -1,7 +1,7 @@
 module Authentication
   module Ports
-    class ContextRepository
-      def save(context)
+    class SignInRepository
+      def save(sign_in)
         raise NotImplementedError
       end
 

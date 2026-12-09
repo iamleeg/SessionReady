@@ -1,45 +1,45 @@
 require "test_helper"
 
 module Web
-  class RailsSessionContextRepositoryTest < ActiveSupport::TestCase
+  class RailsSessionSignInRepositoryTest < ActiveSupport::TestCase
     setup do
       @session = {}
       @musician_repo = Persistence::ActiveRecordMusicianRepository.new
-      @context_repo = Web::RailsSessionContextRepository.new(
+      @sign_in_repo = Web::RailsSessionSignInRepository.new(
         session: @session,
         musician_repository: @musician_repo
       )
     end
 
-    test "saves, retrieves, and deletes a Context using the Rails session" do
+    test "saves, retrieves, and deletes a SignIn using the Rails session" do
       musician = @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest"))
-      context = Authentication::Context.new(musician: musician)
+      sign_in = Authentication::SignIn.new(musician: musician)
 
-      saved = @context_repo.save(context)
+      saved = @sign_in_repo.save(sign_in)
       assert_not_nil saved.id
       assert_equal musician.id, saved.musician.id
-      assert_equal saved.id, @session[Web::RailsSessionContextRepository::SESSION_KEY]["id"]
+      assert_equal saved.id, @session[Web::RailsSessionSignInRepository::SESSION_KEY]["id"]
 
-      current = @context_repo.current
+      current = @sign_in_repo.current
       assert_equal saved.id, current.id
       assert_equal "fiddler", current.musician.username
 
-      found = @context_repo.find_by_id(saved.id)
+      found = @sign_in_repo.find_by_id(saved.id)
       assert_equal saved.id, found.id
-      assert_nil @context_repo.find_by_id("non-existent-id")
+      assert_nil @sign_in_repo.find_by_id("non-existent-id")
 
-      @context_repo.delete(saved.id)
-      assert_nil @context_repo.current
+      @sign_in_repo.delete(saved.id)
+      assert_nil @sign_in_repo.current
     end
 
     test "enforces contracts on save" do
       assert_raises(Authentication::ContractError) do
-        @context_repo.save("not-a-context")
+        @sign_in_repo.save("not-a-sign-in")
       end
 
       unpersisted_musician = Authentication::Musician.new(username: "fiddler", credentials: "digest")
       assert_raises(Authentication::ContractError) do
-        @context_repo.save(Authentication::Context.new(musician: unpersisted_musician))
+        @sign_in_repo.save(Authentication::SignIn.new(musician: unpersisted_musician))
       end
     end
   end

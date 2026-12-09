@@ -41,6 +41,11 @@ module Persistence
       to_domain(record)
     end
 
+    def delete(musician_id)
+      record = MusicianRecord.find_by(id: musician_id)
+      record&.destroy!
+    end
+
     private
 
     def to_domain(record)

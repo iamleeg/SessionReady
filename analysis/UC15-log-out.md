@@ -1,7 +1,7 @@
 # UC15 — Log Out
 
 ## Brief description
-A signed-in Musician signs out of SessionReady, ending their current Context so
+A signed-in Musician signs out of SessionReady, ending their current SignIn so
 that their Tunebook is no longer accessible until they sign in again.
 
 ## Actors
@@ -12,7 +12,7 @@ that their Tunebook is no longer accessible until they sign in again.
 
 ## Basic flow
 1. The Musician asks to sign out.
-2. The system ends the Musician's current Context.
+2. The system ends the Musician's current SignIn.
 3. The system returns to the default view, offering registration (UC01) or login (UC02).
 
 ## Alternative flows
@@ -20,5 +20,5 @@ that their Tunebook is no longer accessible until they sign in again.
 None.
 
 ## Postconditions
-- The Musician's Context no longer exists; the Musician is signed out and their
+- The Musician's SignIn no longer exists; the Musician is signed out and their
   Tunebook is no longer accessible without signing in again.
