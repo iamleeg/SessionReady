@@ -276,6 +276,14 @@
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_FF69754A-BD7E-48AF-BE96-22FF33D7C224" name="Context">
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_D9BEF94F-F02B-434B-814C-17198B5E4A19" name="musician" association="_75100355-46E0-4117-A295-382AFBB3088D" type="_0B60B6DC-215A-456B-9343-99AF59687108"></ownedAttribute>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_750930A8-29AE-4276-A6AC-B2D413C8BA6D" name="end">
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_F61DD7BC-F9FA-4209-A845-5B7FAAFEE8B3" constrainedElement="_FF69754A-BD7E-48AF-BE96-22FF33D7C224">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_F61DD7BC-F9FA-4209-A845-5B7FAAFEE8B3.spec">
+                            <language>OCL</language>
+                            <body>Context.allInstances()-&gt;excludes(self)</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
             </packagedElement>
         </packagedElement>
         <packagedElement xmi:type="uml:Package" xmi:id="_4238B42C-3FA3-4A96-895C-B05F241E5A4B" name="Music">
@@ -301,7 +309,26 @@
             <memberEnd xmi:idref="_AF0AAE3A-3E6A-4139-9F94-94A7FE9A8269"></memberEnd>
             <memberEnd xmi:idref="_D9BEF94F-F02B-434B-814C-17198B5E4A19"></memberEnd>
         </packagedElement>
-        <packagedElement xmi:type="uml:UseCase" xmi:id="_BF823D55-7770-488F-AAC2-E67BEE880300" name="Log Out" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003"></packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="_BF823D55-7770-488F-AAC2-E67BEE880300" name="Log Out" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_0B98DC17-F90C-4A79-88DC-67E11C7AD885" constrainedElement="_BF823D55-7770-488F-AAC2-E67BEE880300">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_0B98DC17-F90C-4A79-88DC-67E11C7AD885.spec">
+                    <language>OCL</language>
+                    <body>Context.allInstances()-&gt;notEmpty()</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="precondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_8D3717F8-6BD5-4947-924F-DD0CB0E70770" constrainedElement="_BF823D55-7770-488F-AAC2-E67BEE880300">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_8D3717F8-6BD5-4947-924F-DD0CB0E70770.spec">
+                    <language>OCL</language>
+                    <body>not Context.allInstances()-&gt;exists(c | c.oclIsNew())</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+        </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="_F00BFA37-AB65-4D31-AC25-A5A075C9A2AA" name="">
             <memberEnd xmi:idref="_82F2BDC0-0142-4100-B541-4FB947DB59D7"></memberEnd>
             <memberEnd xmi:idref="_7F0FCBEA-4A45-4FBD-B18A-AB06BAB613A7"></memberEnd>
@@ -444,6 +471,26 @@
                 <node xmi:idref="_4BA89582-B492-4AD3-BE50-D061948D86CC"></node>
             </group>
         </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_D7D6B360-3447-4FAC-8D07-57FF3372F059" name="UC15 — Log Out">
+            <node xmi:type="uml:InitialNode" xmi:id="_F65B3FB8-8619-4487-B91F-E62600DD8004"></node>
+            <node xmi:type="uml:ActivityFinalNode" xmi:id="_5EDBA1DB-690B-419D-A80F-4B0B058365B7"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_1A0FBCCD-A64D-4D7F-9158-E0F763FF2936" name="Ask to sign out"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_36459F89-CC69-451B-951A-F0AC3129045C" name="End Musician's current Context"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_0E514060-8608-4BDD-A981-D57E4B9416EE" name="Show default view offering Register (UC01) or Log In (UC02)"></node>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_4310563C-AE75-4435-B316-4F90CC377B04" source="_F65B3FB8-8619-4487-B91F-E62600DD8004" target="_1A0FBCCD-A64D-4D7F-9158-E0F763FF2936"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_A4183B97-097F-40B7-A306-C69D179E13E2" source="_1A0FBCCD-A64D-4D7F-9158-E0F763FF2936" target="_36459F89-CC69-451B-951A-F0AC3129045C"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_CE5BEE88-EA9C-43AF-B6F8-1559DE8D29F8" source="_36459F89-CC69-451B-951A-F0AC3129045C" target="_0E514060-8608-4BDD-A981-D57E4B9416EE"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_9C831E0B-35DB-4C77-8656-EFF6019C962D" source="_0E514060-8608-4BDD-A981-D57E4B9416EE" target="_5EDBA1DB-690B-419D-A80F-4B0B058365B7"></edge>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_065367F3-8E22-4F35-BEAC-9C34D9F276AD" name="Musician" represents="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487">
+                <node xmi:idref="_F65B3FB8-8619-4487-B91F-E62600DD8004"></node>
+                <node xmi:idref="_1A0FBCCD-A64D-4D7F-9158-E0F763FF2936"></node>
+            </group>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_15243606-53B5-45F4-ABC4-1F5F110E75A4" name="SessionReady">
+                <node xmi:idref="_36459F89-CC69-451B-951A-F0AC3129045C"></node>
+                <node xmi:idref="_0E514060-8608-4BDD-A981-D57E4B9416EE"></node>
+                <node xmi:idref="_5EDBA1DB-690B-419D-A80F-4B0B058365B7"></node>
+            </group>
+        </packagedElement>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229.spec">
                 <language>OCL</language>
@@ -511,6 +558,9 @@
             </diagram>
             <diagram xmi:id="_E0EAB732-5138-4BB0-B980-8D610E1C2277" name="UC02 — Log In" kind="ActivityDiagram">
                 <member xmi:idref="_7DE0AC06-5D24-48F2-85BF-947D4089D73B"></member>
+            </diagram>
+            <diagram xmi:id="_2C51D8FD-43E1-4BF4-A7B4-B33932803C78" name="UC15 — Log Out" kind="ActivityDiagram">
+                <member xmi:idref="_D7D6B360-3447-4FAC-8D07-57FF3372F059"></member>
             </diagram>
         </xmi:Extension>
     </uml:Model>

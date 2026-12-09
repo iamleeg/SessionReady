@@ -40,5 +40,11 @@ module Web
         credential_manager: credential_manager
       )
     end
+
+    def self.log_out_musician(session: nil)
+      Authentication::LogOutMusician.new(
+        context_repository: context_repository(session: session)
+      )
+    end
   end
 end

@@ -24,6 +24,11 @@
   </head>
 
   <body>
+    <% if current_context %>
+      <nav>
+        <%= button_to "Log Out", log_out_path, method: :delete %>
+      </nav>
+    <% end %>
     <%= yield %>
   </body>
 </html>
