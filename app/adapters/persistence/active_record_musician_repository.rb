@@ -1,0 +1,46 @@
+module Persistence
+  class ActiveRecordMusicianRepository < Authentication::Ports::MusicianRepository
+    def exists_with_username?(username)
+      MusicianRecord.exists?(username: username)
+    end
+
+    def find_by_username(username)
+      record = MusicianRecord.includes(:tunebook).find_by(username: username)
+      record ? to_domain(record) : nil
+    end
+
+    def find_by_id(id)
+      record = MusicianRecord.includes(:tunebook).find_by(id: id)
+      record ? to_domain(record) : nil
+    end
+
+    def save(musician)
+      raise Authentication::ContractError, "Expected an Authentication::Musician" unless musician.is_a?(Authentication::Musician)
+
+      record = ActiveRecord::Base.transaction do
+        m = MusicianRecord.create!(
+          username: musician.username,
+          credential_digest: musician.credentials
+        )
+        m.create_tunebook!
+        m
+      end
+
+      to_domain(record)
+    rescue ActiveRecord::RecordNotUnique
+      raise Authentication::ContractError, "Invariant violated: Authentication::Musician.allInstances()->isUnique(m | m.username)"
+    end
+
+    private
+
+    def to_domain(record)
+      tunebook = Music::Tunebook.new(id: record.tunebook&.id, tunes: [])
+      Authentication::Musician.new(
+        id: record.id,
+        username: record.username,
+        credentials: record.credential_digest,
+        tunebook: tunebook
+      )
+    end
+  end
+end

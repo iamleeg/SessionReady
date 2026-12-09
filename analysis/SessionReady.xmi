@@ -45,7 +45,26 @@
         <packagedElement xmi:type="uml:UseCase" xmi:id="_6BA5821D-1ACE-4ED7-AF41-D5708A82BDA1" name="Remove Tune" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003"></packagedElement>
         <packagedElement xmi:type="uml:UseCase" xmi:id="_FDB583A3-C680-4FD6-A641-28CDA4AA0B48" name="Delete Account" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003"></packagedElement>
         <packagedElement xmi:type="uml:UseCase" xmi:id="_7C30A9F4-8E54-4E6C-9A87-386B133A6A39" name="Import Tune from thesession.org" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003"></packagedElement>
-        <packagedElement xmi:type="uml:UseCase" xmi:id="_DA175EFE-4F64-40D2-9303-30CC5F00D57C" name="Update Credentials" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003"></packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="_DA175EFE-4F64-40D2-9303-30CC5F00D57C" name="Update Credentials" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_1991D49A-612C-4EC0-9019-3E40BFDD4CD0" constrainedElement="_DA175EFE-4F64-40D2-9303-30CC5F00D57C">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_1991D49A-612C-4EC0-9019-3E40BFDD4CD0.spec">
+                    <language>OCL</language>
+                    <body>Context.allInstances()-&gt;notEmpty()</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="precondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_FCB18EF8-EF2D-4BBF-B3D5-34E2C09DF0B5" constrainedElement="_DA175EFE-4F64-40D2-9303-30CC5F00D57C">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_FCB18EF8-EF2D-4BBF-B3D5-34E2C09DF0B5.spec">
+                    <language>OCL</language>
+                    <body>Context.allInstances()-&gt;exists(c | c.musician.credentials &lt;&gt; c.musician.credentials@pre and c.musician.credentials.size() &gt; 0)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+        </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="_3A527805-152C-4D9B-A366-E6ABE01DD9BE" name="">
             <memberEnd xmi:idref="_94945464-4A02-4D35-92AC-ED356C5C3C41"></memberEnd>
             <memberEnd xmi:idref="_CC1C0136-40AB-40EE-A6F5-9D149A3627BD"></memberEnd>
@@ -153,13 +172,15 @@
             <node xmi:type="uml:DecisionNode" xmi:id="_096B5DF4-2E63-4B61-AA8F-88D4EEC13917"></node>
             <node xmi:type="uml:ActivityFinalNode" xmi:id="_F2BFE23F-CA1E-4878-BCB5-010669A61AA9"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_71756ACF-646C-4529-969B-62FF4F63423C" name="Ask to create an account"></node>
-            <node xmi:type="uml:OpaqueAction" xmi:id="_B4C74276-AB23-402F-B7BD-623412130B46" name="Ask for username and credentials"></node>
-            <node xmi:type="uml:OpaqueAction" xmi:id="_F90092F0-1057-4879-9FF1-0A4E072F5C31" name="Provide username and credentials"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_B4C74276-AB23-402F-B7BD-623412130B46" name="Ask for username, password, and password confirmation"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_F90092F0-1057-4879-9FF1-0A4E072F5C31" name="Provide username, password, and password confirmation"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_33FBEF71-894F-4C1F-9E25-B0D12C6C75C9" name="Ask again for missing input"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_438E5EC0-8F29-43C2-AF32-FB364A8FC33E" name="Check username availability"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_71D23320-45E1-4641-B7BB-A9C0AC1291CD" name="Inform username is taken and ask for a different username"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_821A60EF-A5AF-43B6-BE5C-0E2BA6125983" name="Create account with an empty Tunebook"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_73BFC02E-3CB5-413E-9098-348130148E5A" name="Sign Musician in"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_1517E19F-AE4D-4F2D-95EC-5691AEC760C8"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_32D10972-2F68-46DA-8C03-EF4C464B4B33" name="Inform password and confirmation do not match"></node>
             <edge xmi:type="uml:ControlFlow" xmi:id="_B9333724-181B-44F2-8B82-DCF65115651F" source="_AF220424-0227-4932-A92F-CC09173DBF77" target="_71756ACF-646C-4529-969B-62FF4F63423C"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_923822D2-2584-4C4F-BDA4-9E8B25E19495" source="_71756ACF-646C-4529-969B-62FF4F63423C" target="_B4C74276-AB23-402F-B7BD-623412130B46"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_1FE0F01B-7795-4DD3-BA99-E7F898D7A52A" source="_B4C74276-AB23-402F-B7BD-623412130B46" target="_63C989A8-01C3-4CD1-A60D-A02799EAB99C"></edge>
@@ -171,11 +192,6 @@
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_D7631408-5561-4DEE-9863-E22FCE52F344" source="_33FBEF71-894F-4C1F-9E25-B0D12C6C75C9" target="_63C989A8-01C3-4CD1-A60D-A02799EAB99C"></edge>
-            <edge xmi:type="uml:ControlFlow" xmi:id="_2A7785E9-24F3-4480-A463-1616B232C194" source="_E79E1C26-51E1-46EF-993C-3B80AEF7F9AB" target="_438E5EC0-8F29-43C2-AF32-FB364A8FC33E">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_2A7785E9-24F3-4480-A463-1616B232C194.guard">
-                    <body>else</body>
-                </guard>
-            </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_3298F23C-EF40-4796-89C3-A316963B9D4A" source="_438E5EC0-8F29-43C2-AF32-FB364A8FC33E" target="_096B5DF4-2E63-4B61-AA8F-88D4EEC13917"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_90DE4308-F848-4845-91CB-A2F890B2D88F" source="_096B5DF4-2E63-4B61-AA8F-88D4EEC13917" target="_71D23320-45E1-4641-B7BB-A9C0AC1291CD">
                 <guard xmi:type="uml:OpaqueExpression" xmi:id="_90DE4308-F848-4845-91CB-A2F890B2D88F.guard">
@@ -190,6 +206,22 @@
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_B9F56716-412D-4778-9E92-C151DDE9DCA5" source="_821A60EF-A5AF-43B6-BE5C-0E2BA6125983" target="_73BFC02E-3CB5-413E-9098-348130148E5A"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_8DF63CD1-32F3-43E2-9BE0-51ED352C3888" source="_73BFC02E-3CB5-413E-9098-348130148E5A" target="_F2BFE23F-CA1E-4878-BCB5-010669A61AA9"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_1BB24EFA-C5A3-4980-A9B9-3345721F4857" source="_E79E1C26-51E1-46EF-993C-3B80AEF7F9AB" target="_1517E19F-AE4D-4F2D-95EC-5691AEC760C8">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_1BB24EFA-C5A3-4980-A9B9-3345721F4857.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_82AA233D-2003-4B3B-8980-ED944E9D196D" source="_1517E19F-AE4D-4F2D-95EC-5691AEC760C8" target="_32D10972-2F68-46DA-8C03-EF4C464B4B33">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_82AA233D-2003-4B3B-8980-ED944E9D196D.guard">
+                    <body>credentials &lt;&gt; credentialsConfirmation</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_A57DD459-8171-4B2C-9BDA-EBF0B4A06510" source="_32D10972-2F68-46DA-8C03-EF4C464B4B33" target="_63C989A8-01C3-4CD1-A60D-A02799EAB99C"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_2534E2B8-556D-4A3C-B87F-CA1F060E589D" source="_1517E19F-AE4D-4F2D-95EC-5691AEC760C8" target="_438E5EC0-8F29-43C2-AF32-FB364A8FC33E">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_2534E2B8-556D-4A3C-B87F-CA1F060E589D.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
             <group xmi:type="uml:ActivityPartition" xmi:id="_4199D171-6BA1-495C-BF8A-D59425345FBE" name="Musician" represents="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487">
                 <node xmi:idref="_AF220424-0227-4932-A92F-CC09173DBF77"></node>
                 <node xmi:idref="_71756ACF-646C-4529-969B-62FF4F63423C"></node>
@@ -206,6 +238,8 @@
                 <node xmi:idref="_821A60EF-A5AF-43B6-BE5C-0E2BA6125983"></node>
                 <node xmi:idref="_73BFC02E-3CB5-413E-9098-348130148E5A"></node>
                 <node xmi:idref="_F2BFE23F-CA1E-4878-BCB5-010669A61AA9"></node>
+                <node xmi:idref="_1517E19F-AE4D-4F2D-95EC-5691AEC760C8"></node>
+                <node xmi:idref="_32D10972-2F68-46DA-8C03-EF4C464B4B33"></node>
             </group>
         </packagedElement>
         <packagedElement xmi:type="uml:Package" xmi:id="_EBED11EE-1815-412B-AF29-D2085CAA0100" name="Authentication">
@@ -256,6 +290,80 @@
             <ownedEnd xmi:type="uml:Property" xmi:id="_82F2BDC0-0142-4100-B541-4FB947DB59D7" type="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></ownedEnd>
             <ownedEnd xmi:type="uml:Property" xmi:id="_7F0FCBEA-4A45-4FBD-B18A-AB06BAB613A7" type="_BF823D55-7770-488F-AAC2-E67BEE880300"></ownedEnd>
         </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_1956ED05-1B95-4A2C-B8F4-5061FBCA0ACC" name="UC14 — Update Credentials">
+            <node xmi:type="uml:InitialNode" xmi:id="_40BD5EF7-256A-41BA-9835-3A9BE6A62928"></node>
+            <node xmi:type="uml:MergeNode" xmi:id="_9F6543D5-0D53-4845-A24A-C43E25562564"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_135E564A-B825-4C0C-A24B-DF5536C944BD"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_B036337A-1422-4E48-A847-33571EB901DD"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_CEBE0F2E-BCA4-47DF-B9D3-0F7755FA8A55"></node>
+            <node xmi:type="uml:ActivityFinalNode" xmi:id="_2497A65B-64D2-4FEB-A118-D22824D2A11F"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_95223541-C138-4C01-8D63-A4A7D15F0F43" name="Ask to update credentials"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_43536B0B-8069-4D60-BD24-B69E27F3602C" name="Ask for current password, new password, and confirmation"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_AECC5C3B-F95F-483C-8748-D56193B38010" name="Cancel credential update"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_EE0DF068-C5DC-417E-8B83-3F739E76D7C2" name="Provide current password, new password, and confirmation"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_434B3CE4-F712-4330-910A-CD6073FF4970" name="Verify current password"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_D50B580D-824B-4B93-9011-5EB4A216408A" name="Inform current password is invalid and ask again"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_B73F796F-7FBB-4EC3-8EFE-F7B0CC068960" name="Inform new password is missing or does not match confirmation"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_A960DB72-57FA-4107-B197-A62C02E38FA2" name="Replace stored credentials with new credentials"></node>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_EC616955-D369-4347-828E-E0E230324B94" source="_40BD5EF7-256A-41BA-9835-3A9BE6A62928" target="_95223541-C138-4C01-8D63-A4A7D15F0F43"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_B3C911F7-06F2-4E16-A848-ECABB75FB8CE" source="_95223541-C138-4C01-8D63-A4A7D15F0F43" target="_43536B0B-8069-4D60-BD24-B69E27F3602C"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_745F2088-2551-44B7-8977-694A9B3DD11D" source="_43536B0B-8069-4D60-BD24-B69E27F3602C" target="_9F6543D5-0D53-4845-A24A-C43E25562564"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_782DCD17-DE0D-4EB3-9249-D8A793340791" source="_9F6543D5-0D53-4845-A24A-C43E25562564" target="_135E564A-B825-4C0C-A24B-DF5536C944BD"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_45B8C027-2C39-4F4A-931C-BF98B34BEA88" source="_135E564A-B825-4C0C-A24B-DF5536C944BD" target="_AECC5C3B-F95F-483C-8748-D56193B38010">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_45B8C027-2C39-4F4A-931C-BF98B34BEA88.guard">
+                    <body>cancelled</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_F296AEE3-A133-48B3-86FF-F03EBE8CB534" source="_AECC5C3B-F95F-483C-8748-D56193B38010" target="_2497A65B-64D2-4FEB-A118-D22824D2A11F"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_4A16F0C8-ACDB-499E-BF2A-B32C9D4E44AE" source="_135E564A-B825-4C0C-A24B-DF5536C944BD" target="_EE0DF068-C5DC-417E-8B83-3F739E76D7C2">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_4A16F0C8-ACDB-499E-BF2A-B32C9D4E44AE.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_23671A74-F1DB-4ECD-9FFF-EE6D0EE09ED4" source="_EE0DF068-C5DC-417E-8B83-3F739E76D7C2" target="_434B3CE4-F712-4330-910A-CD6073FF4970"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_E1C20EF9-FE20-4750-A840-4A2FA3CE9725" source="_434B3CE4-F712-4330-910A-CD6073FF4970" target="_B036337A-1422-4E48-A847-33571EB901DD"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_0BCE0DC7-8A05-492E-9D00-3D2AAEEF7AEB" source="_B036337A-1422-4E48-A847-33571EB901DD" target="_D50B580D-824B-4B93-9011-5EB4A216408A">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_0BCE0DC7-8A05-492E-9D00-3D2AAEEF7AEB.guard">
+                    <body>not currentCredentialsValid</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_BDE64190-97EE-4AF9-BA02-A3C0DE5A5A83" source="_D50B580D-824B-4B93-9011-5EB4A216408A" target="_9F6543D5-0D53-4845-A24A-C43E25562564"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_0A34D8E1-EDFF-4E57-B08E-42ACEB0BED52" source="_B036337A-1422-4E48-A847-33571EB901DD" target="_CEBE0F2E-BCA4-47DF-B9D3-0F7755FA8A55">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_0A34D8E1-EDFF-4E57-B08E-42ACEB0BED52.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_9062326D-16E0-401A-B866-636CCE21ADC0" source="_CEBE0F2E-BCA4-47DF-B9D3-0F7755FA8A55" target="_B73F796F-7FBB-4EC3-8EFE-F7B0CC068960">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_9062326D-16E0-401A-B866-636CCE21ADC0.guard">
+                    <body>newCredentials.size() = 0 or newCredentials &lt;&gt; newCredentialsConfirmation</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_DFDE75A0-26CC-4FF1-9CBF-D5B82A9F2E49" source="_B73F796F-7FBB-4EC3-8EFE-F7B0CC068960" target="_9F6543D5-0D53-4845-A24A-C43E25562564"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_84BE1D6B-386D-485A-97AD-227F6F5A72FE" source="_CEBE0F2E-BCA4-47DF-B9D3-0F7755FA8A55" target="_A960DB72-57FA-4107-B197-A62C02E38FA2">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_84BE1D6B-386D-485A-97AD-227F6F5A72FE.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_7BC07AE7-4EA8-4528-9906-84E56CE395B0" source="_A960DB72-57FA-4107-B197-A62C02E38FA2" target="_2497A65B-64D2-4FEB-A118-D22824D2A11F"></edge>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_8F04866F-2198-41C8-9313-0602479BC690" name="Musician" represents="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487">
+                <node xmi:idref="_40BD5EF7-256A-41BA-9835-3A9BE6A62928"></node>
+                <node xmi:idref="_95223541-C138-4C01-8D63-A4A7D15F0F43"></node>
+                <node xmi:idref="_9F6543D5-0D53-4845-A24A-C43E25562564"></node>
+                <node xmi:idref="_135E564A-B825-4C0C-A24B-DF5536C944BD"></node>
+                <node xmi:idref="_AECC5C3B-F95F-483C-8748-D56193B38010"></node>
+                <node xmi:idref="_EE0DF068-C5DC-417E-8B83-3F739E76D7C2"></node>
+            </group>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_1590FAE6-5726-496A-B89F-013C3958023C" name="SessionReady">
+                <node xmi:idref="_43536B0B-8069-4D60-BD24-B69E27F3602C"></node>
+                <node xmi:idref="_434B3CE4-F712-4330-910A-CD6073FF4970"></node>
+                <node xmi:idref="_B036337A-1422-4E48-A847-33571EB901DD"></node>
+                <node xmi:idref="_D50B580D-824B-4B93-9011-5EB4A216408A"></node>
+                <node xmi:idref="_CEBE0F2E-BCA4-47DF-B9D3-0F7755FA8A55"></node>
+                <node xmi:idref="_B73F796F-7FBB-4EC3-8EFE-F7B0CC068960"></node>
+                <node xmi:idref="_A960DB72-57FA-4107-B197-A62C02E38FA2"></node>
+                <node xmi:idref="_2497A65B-64D2-4FEB-A118-D22824D2A11F"></node>
+            </group>
+        </packagedElement>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229.spec">
                 <language>OCL</language>
@@ -275,26 +383,6 @@
             </specification>
         </ownedRule>
         <xmi:Extension extender="Axminster">
-            <diagram xmi:id="_DD3FA63B-0006-4510-BD75-4FFA5223F82A" name="Use Cases" kind="UseCaseDiagram">
-                <member xmi:idref="_ACCFB798-70F3-498E-8103-E3D3F2401003"></member>
-                <member xmi:idref="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></member>
-                <member xmi:idref="_0ACD3F96-B321-4064-84C7-43322EF95FA1"></member>
-                <member xmi:idref="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4"></member>
-                <member xmi:idref="_797CAE76-C4D0-4130-AC50-D6AB6D2878DE"></member>
-                <member xmi:idref="_2EF9DA6E-B1F8-4C34-8322-6AF104E90B7A"></member>
-                <member xmi:idref="_2F07AECE-DE14-4053-A339-4DB45DB3C4D3"></member>
-                <member xmi:idref="_E884EC46-6BCE-4718-8896-7C2154D64B4D"></member>
-                <member xmi:idref="_63D3ABE5-8D2D-43DA-8A46-9AD594BEC80F"></member>
-                <member xmi:idref="_078D9784-83CD-446C-AB96-6CCA02EF6274"></member>
-                <member xmi:idref="_097C123F-6D13-4286-855F-D5CB6FD7C7BA"></member>
-                <member xmi:idref="_57FE2F89-8952-4288-ACA6-CAE4827F84A6"></member>
-                <member xmi:idref="_C96C42EB-DC85-49DF-9FBA-201FA35845F8"></member>
-                <member xmi:idref="_6BA5821D-1ACE-4ED7-AF41-D5708A82BDA1"></member>
-                <member xmi:idref="_FDB583A3-C680-4FD6-A641-28CDA4AA0B48"></member>
-                <member xmi:idref="_7C30A9F4-8E54-4E6C-9A87-386B133A6A39"></member>
-                <member xmi:idref="_DA175EFE-4F64-40D2-9303-30CC5F00D57C"></member>
-                <member xmi:idref="_BF823D55-7770-488F-AAC2-E67BEE880300"></member>
-            </diagram>
             <diagram xmi:id="_C6E69A91-3DCA-4B7B-8D23-870C8FA0A455" name="Domain Model" kind="ClassDiagram">
                 <member xmi:idref="_0B60B6DC-215A-456B-9343-99AF59687108"></member>
                 <member xmi:idref="_23506871-E6CA-4AF9-839D-03697D1F7CA1"></member>
@@ -303,6 +391,37 @@
             </diagram>
             <diagram xmi:id="_9AFD627C-0953-449C-B3F9-E8F5EE98DAC5" name="UC01 — Register" kind="ActivityDiagram">
                 <member xmi:idref="_FA366E75-F3E5-4147-A72D-2BB53091F0F3"></member>
+            </diagram>
+            <diagram xmi:id="_D26E9AFE-09DC-4196-8A14-98FD68745B43" name="UC14 — Update Credentials" kind="ActivityDiagram">
+                <member xmi:idref="_1956ED05-1B95-4A2C-B8F4-5061FBCA0ACC"></member>
+            </diagram>
+            <diagram xmi:id="_D848F1E3-4709-4A97-81C0-CAC96C711323" name="Account Management" kind="UseCaseDiagram">
+                <member xmi:idref="_ACCFB798-70F3-498E-8103-E3D3F2401003"></member>
+                <member xmi:idref="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></member>
+                <member xmi:idref="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4"></member>
+                <member xmi:idref="_797CAE76-C4D0-4130-AC50-D6AB6D2878DE"></member>
+                <member xmi:idref="_BF823D55-7770-488F-AAC2-E67BEE880300"></member>
+                <member xmi:idref="_DA175EFE-4F64-40D2-9303-30CC5F00D57C"></member>
+                <member xmi:idref="_FDB583A3-C680-4FD6-A641-28CDA4AA0B48"></member>
+            </diagram>
+            <diagram xmi:id="_D4B7CEBE-6433-4918-AD39-3A9012193316" name="Tunebook Management" kind="UseCaseDiagram">
+                <member xmi:idref="_ACCFB798-70F3-498E-8103-E3D3F2401003"></member>
+                <member xmi:idref="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></member>
+                <member xmi:idref="_0ACD3F96-B321-4064-84C7-43322EF95FA1"></member>
+                <member xmi:idref="_57FE2F89-8952-4288-ACA6-CAE4827F84A6"></member>
+                <member xmi:idref="_2EF9DA6E-B1F8-4C34-8322-6AF104E90B7A"></member>
+                <member xmi:idref="_C96C42EB-DC85-49DF-9FBA-201FA35845F8"></member>
+                <member xmi:idref="_6BA5821D-1ACE-4ED7-AF41-D5708A82BDA1"></member>
+                <member xmi:idref="_2F07AECE-DE14-4053-A339-4DB45DB3C4D3"></member>
+                <member xmi:idref="_7C30A9F4-8E54-4E6C-9A87-386B133A6A39"></member>
+            </diagram>
+            <diagram xmi:id="_48587BCE-554E-499C-A0DF-141E2820A107" name="Practising" kind="UseCaseDiagram">
+                <member xmi:idref="_ACCFB798-70F3-498E-8103-E3D3F2401003"></member>
+                <member xmi:idref="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></member>
+                <member xmi:idref="_E884EC46-6BCE-4718-8896-7C2154D64B4D"></member>
+                <member xmi:idref="_63D3ABE5-8D2D-43DA-8A46-9AD594BEC80F"></member>
+                <member xmi:idref="_078D9784-83CD-446C-AB96-6CCA02EF6274"></member>
+                <member xmi:idref="_097C123F-6D13-4286-855F-D5CB6FD7C7BA"></member>
             </diagram>
         </xmi:Extension>
     </uml:Model>

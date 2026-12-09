@@ -1,0 +1,51 @@
+require "test_helper"
+
+module Persistence
+  class ActiveRecordRepositoriesTest < ActiveSupport::TestCase
+    setup do
+      @musician_repo = Persistence::ActiveRecordMusicianRepository.new
+      @context_repo = Persistence::ActiveRecordContextRepository.new(musician_repository: @musician_repo)
+    end
+
+    test "saves and retrieves a Musician with an empty Tunebook" do
+      musician = Authentication::Musician.new(username: "fiddler", credentials: "bcrypt-digest")
+      saved = @musician_repo.save(musician)
+
+      assert_not_nil saved.id
+      assert_equal "fiddler", saved.username
+      assert_equal "bcrypt-digest", saved.credentials
+      assert saved.tunebook.empty?
+      assert @musician_repo.exists_with_username?("fiddler")
+      assert_not @musician_repo.exists_with_username?("piper")
+
+      found = @musician_repo.find_by_username("fiddler")
+      assert_equal saved.id, found.id
+      assert found.tunebook.empty?
+    end
+
+    test "enforces uniqueness invariant on username at persistence layer" do
+      @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest-1"))
+
+      assert_raises(Authentication::ContractError) do
+        @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest-2"))
+      end
+    end
+
+    test "saves, finds, and deletes a Context associated with a Musician" do
+      saved_musician = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+      context = Authentication::Context.new(musician: saved_musician)
+
+      saved_context = @context_repo.save(context)
+      assert_not_nil saved_context.id
+      assert_equal saved_musician.id, saved_context.musician.id
+
+      found = @context_repo.find_by_id(saved_context.id)
+      assert_equal saved_context.id, found.id
+      assert_equal "piper", found.musician.username
+      assert found.musician.tunebook.empty?
+
+      @context_repo.delete(saved_context.id)
+      assert_nil @context_repo.find_by_id(saved_context.id)
+    end
+  end
+end

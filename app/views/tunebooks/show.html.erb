@@ -1,0 +1,13 @@
+<p>Signed in as <strong><%= @musician.username %></strong></p>
+
+<h1>Tunebook</h1>
+
+<% if @tunebook.empty? %>
+  <p>Your Tunebook is empty.</p>
+<% else %>
+  <ul>
+    <% @tunebook.tunes.each do |tune| %>
+      <li><%= tune.title %></li>
+    <% end %>
+  </ul>
+<% end %>
