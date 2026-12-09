@@ -9,7 +9,11 @@ module Authentication
         raise NotImplementedError
       end
 
-      def delete(id)
+      def current
+        raise NotImplementedError
+      end
+
+      def delete(id = nil)
         raise NotImplementedError
       end
     end

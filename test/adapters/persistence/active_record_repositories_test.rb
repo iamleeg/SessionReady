@@ -47,5 +47,18 @@ module Persistence
       @context_repo.delete(saved_context.id)
       assert_nil @context_repo.find_by_id(saved_context.id)
     end
+
+    test "adds tunes to a Tunebook and loads them when fetching the Musician" do
+      tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
+      saved_musician = @musician_repo.save(Authentication::Musician.new(username: "fluter", credentials: "digest"))
+
+      saved_tune = tunebook_repo.add_tune(saved_musician.tunebook.id, Music::Tune.new(title: "The Kesh Jig"))
+      assert_not_nil saved_tune.id
+      assert_equal "The Kesh Jig", saved_tune.title
+
+      reloaded = @musician_repo.find_by_username("fluter")
+      assert_not reloaded.tunebook.empty?
+      assert_equal [ "The Kesh Jig" ], reloaded.tunebook.tunes.map(&:title)
+    end
   end
 end

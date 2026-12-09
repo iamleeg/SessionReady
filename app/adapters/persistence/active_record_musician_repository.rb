@@ -5,12 +5,12 @@ module Persistence
     end
 
     def find_by_username(username)
-      record = MusicianRecord.includes(:tunebook).find_by(username: username)
+      record = MusicianRecord.includes(tunebook: :tunes).find_by(username: username)
       record ? to_domain(record) : nil
     end
 
     def find_by_id(id)
-      record = MusicianRecord.includes(:tunebook).find_by(id: id)
+      record = MusicianRecord.includes(tunebook: :tunes).find_by(id: id)
       record ? to_domain(record) : nil
     end
 
@@ -34,7 +34,8 @@ module Persistence
     private
 
     def to_domain(record)
-      tunebook = Music::Tunebook.new(id: record.tunebook&.id, tunes: [])
+      tunes = (record.tunebook&.tunes || []).map { |t| Music::Tune.new(id: t.id, title: t.title) }
+      tunebook = Music::Tunebook.new(id: record.tunebook&.id, tunes: tunes)
       Authentication::Musician.new(
         id: record.id,
         username: record.username,

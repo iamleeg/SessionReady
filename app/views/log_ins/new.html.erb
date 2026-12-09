@@ -1,0 +1,21 @@
+<h1>Log In</h1>
+
+<% if @error_message.present? %>
+  <p role="alert"><%= @error_message %></p>
+<% end %>
+
+<%= form_with url: log_in_path, method: :post, local: true do %>
+  <div>
+    <%= label_tag :username, "Username" %>
+    <%= text_field_tag :username, @username, autocomplete: "username" %>
+  </div>
+
+  <div>
+    <%= label_tag :password, "Password" %>
+    <%= password_field_tag :password, nil, autocomplete: "current-password" %>
+  </div>
+
+  <div>
+    <%= submit_tag "Log In" %>
+  </div>
+<% end %>

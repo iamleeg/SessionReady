@@ -3,14 +3,13 @@ class RegistrationsController < ApplicationController
   end
 
   def create
-    result = Web::Container.register_musician.call(
+    result = Web::Container.register_musician(session: session).call(
       username: params[:username],
       credentials: params[:password],
       credentials_confirmation: params[:password_confirmation]
     )
 
     if result.success?
-      session[:context_id] = result.context.id
       redirect_to tunebook_path
     else
       @username = params[:username]

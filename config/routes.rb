@@ -13,5 +13,7 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :registrations, only: %i[new create]
+  resource :log_in, only: %i[new create]
   resource :tunebook, only: %i[show]
+  resource :suggestion, only: %i[show]
 end

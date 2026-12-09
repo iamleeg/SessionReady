@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_124000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_125800) do
   create_table "contexts", force: :cascade do |t|
     t.integer "musician_id", null: false
     t.datetime "created_at", null: false
@@ -33,6 +33,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_124000) do
     t.index ["musician_id"], name: "index_tunebooks_on_musician_id", unique: true
   end
 
+  create_table "tunes", force: :cascade do |t|
+    t.integer "tunebook_id", null: false
+    t.string "title", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tunebook_id"], name: "index_tunes_on_tunebook_id"
+  end
+
   add_foreign_key "contexts", "musicians"
   add_foreign_key "tunebooks", "musicians"
+  add_foreign_key "tunes", "tunebooks"
 end

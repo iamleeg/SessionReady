@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
   def current_context
     return @current_context if defined?(@current_context)
 
-    @current_context = Web::Container.context_repository.find_by_id(session[:context_id])
+    @current_context = Web::Container.context_repository(session: session).current
   end
 
   def current_musician
