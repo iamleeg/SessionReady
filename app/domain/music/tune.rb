@@ -70,6 +70,10 @@ module Music
       unless beats_per_bar.nil? || (beats_per_bar.is_a?(Integer) && beats_per_bar > 0 && beat_unit.is_a?(Integer) && beat_unit > 0)
         raise ContractError, "Invariant violated: Tune.beatsPerBar > 0 and Tune.beatUnit > 0"
       end
+
+      unless confidence.nil? || (confidence.is_a?(Integer) && confidence >= 1 && confidence <= 3)
+        raise ContractError, "Invariant violated: Tune.confidence.oclIsUndefined() or (Tune.confidence >= 1 and Tune.confidence <= 3)"
+      end
     end
   end
 end

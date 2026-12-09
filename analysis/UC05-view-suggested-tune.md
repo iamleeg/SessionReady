@@ -18,7 +18,7 @@ the music; the Dots are shown only if the Musician asks for them.
 1. The Musician opens the default view (or the system shows it automatically).
 2. The system selects a Tune at random from the Tunebook, weighted towards Tunes
    with an older Last Practiced and lower Confidence. The system avoids Tunes it
-   has already suggested in the current session, unless the Tunebook contains no
+   has already suggested in the current SignIn, unless the Tunebook contains no
    more unsuggested Tunes.
 3. The system displays the Tune's Title, and its Key Signature and Time signature
    or Type if they are known.

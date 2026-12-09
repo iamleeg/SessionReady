@@ -147,7 +147,7 @@ module Music
       test "enforces UC03 OCL postcondition when a broken repository sets Last Practiced or Confidence" do
         broken_repo = Class.new(InMemoryTunebookRepository) do
           def add_tune(_tunebook_id, tune)
-            Music::Tune.new(id: 99, title: tune.title, last_practiced: "2026-12-09", confidence: 5)
+            Music::Tune.new(id: 99, title: tune.title, last_practiced: "2026-12-09", confidence: 2)
           end
         end.new
 

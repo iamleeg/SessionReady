@@ -55,5 +55,14 @@ module Music
       assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", beats_per_bar: 0, beat_unit: 8) }
       assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", beats_per_bar: 6, beat_unit: 0) }
     end
+
+    test "enforces OCL invariant confidence is nil or between 1 and 3" do
+      assert_nil Music::Tune.new(title: "The Kesh Jig", confidence: nil).confidence
+      assert_equal 1, Music::Tune.new(title: "The Kesh Jig", confidence: 1).confidence
+      assert_equal 2, Music::Tune.new(title: "The Kesh Jig", confidence: 2).confidence
+      assert_equal 3, Music::Tune.new(title: "The Kesh Jig", confidence: 3).confidence
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", confidence: 0) }
+      assert_raises(Music::ContractError) { Music::Tune.new(title: "The Kesh Jig", confidence: 4) }
+    end
   end
 end

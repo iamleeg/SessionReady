@@ -28,7 +28,7 @@ done. SessionReady updates the Tune's Last Practiced, then suggests another Tune
   and stores the Confidence as the Tune's Confidence (replacing any previous
   Confidence); the flow resumes at step 5.
 - **A2 — No unsuggested Tunes remain** (at step 5): if every Tune in the
-  Tunebook has already been suggested in the current session, the system suggests a previously
+  Tunebook has already been suggested in the current SignIn, the system suggests a previously
   suggested Tune.
 
 ## Postconditions

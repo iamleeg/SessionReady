@@ -1,0 +1,112 @@
+module Music
+  module Contexts
+    # DCI Context for UC13 / UC03 A1 — Import Tune from thesession.org.
+    # Validates URL, looks up the Tune via cache-first TheSessionCatalog, asks Musician to pick
+    # a setting when multiple exist, parses ABC in an isolated subprocess, and adds via TunebookCollection.
+    class ImportTuneFromTheSessionContext
+      Result = Data.define(:status, :tune, :tune_entry, :source_url, :error_code, :error_message, :derived_attributes) do
+        def success?
+          status == :success
+        end
+
+        def choose_setting?
+          status == :choose_setting
+        end
+
+        def self.success(tune:)
+          new(status: :success, tune: tune, tune_entry: nil, source_url: nil, error_code: nil, error_message: nil, derived_attributes: nil)
+        end
+
+        def self.choose_setting(tune_entry:, source_url:)
+          new(status: :choose_setting, tune: nil, tune_entry: tune_entry, source_url: source_url, error_code: nil, error_message: nil, derived_attributes: nil)
+        end
+
+        def self.failure(error_code:, error_message:, derived_attributes: nil)
+          new(status: :failure, tune: nil, tune_entry: nil, source_url: nil, error_code: error_code, error_message: error_message, derived_attributes: derived_attributes)
+        end
+      end
+
+      def initialize(sign_in_repository:, tunebook_repository:, catalog:, abc_parser:)
+        @sign_in_repository = sign_in_repository
+        @tunebook_repository = tunebook_repository
+        @catalog = catalog
+        @abc_parser = abc_parser
+      end
+
+      def call(url:, setting_id: nil)
+        current_sign_in = @sign_in_repository.current
+        unless current_sign_in.is_a?(Authentication::SignIn) && !current_sign_in.id.nil?
+          raise ContractError, "Precondition violated: SignIn.allInstances()->notEmpty() (Musician must be signed in)"
+        end
+
+        parsed_url = Music::TheSessionUrl.parse(url)
+        unless parsed_url
+          return Result.failure(
+            error_code: :invalid_url,
+            error_message: "The URL is not a valid thesession.org URL."
+          )
+        end
+
+        catalog_result = @catalog.fetch_tune(parsed_url.tune_id)
+        unless catalog_result.success?
+          return Result.failure(
+            error_code: catalog_result.error_code || :fetch_failed,
+            error_message: catalog_result.error_message || "The Tune could not be fetched from thesession.org."
+          )
+        end
+
+        entry = catalog_result.tune_entry
+        requested_id = parse_setting_id(setting_id) || parsed_url.setting_id
+
+        chosen_setting =
+          if requested_id
+            entry.settings.find { |s| s.setting_id == requested_id }
+          elsif entry.settings.size > 1
+            return Result.choose_setting(tune_entry: entry, source_url: url)
+          else
+            entry.settings.first
+          end
+
+        unless chosen_setting
+          return Result.failure(
+            error_code: :invalid_setting,
+            error_message: "Selected ABC setting was not found for this Tune."
+          )
+        end
+
+        full_abc = build_abc_document(entry, chosen_setting)
+        add_result = Music::Contexts::AddTuneToTunebookContext.new(
+          sign_in_repository: @sign_in_repository,
+          tunebook_repository: @tunebook_repository,
+          abc_parser: @abc_parser
+        ).call_from_abc(raw_abc: full_abc)
+
+        if add_result.success?
+          Result.success(tune: add_result.tune)
+        else
+          Result.failure(
+            error_code: add_result.error_code,
+            error_message: add_result.error_message,
+            derived_attributes: add_result.derived_attributes
+          )
+        end
+      end
+
+      private
+
+      def parse_setting_id(value)
+        int = value.to_i
+        int > 0 ? int : nil
+      end
+
+      def build_abc_document(entry, setting)
+        lines = [ "X:1", "T:#{entry.name}" ]
+        lines << "R:#{entry.tune_type}" if entry.tune_type && !entry.tune_type.empty?
+        lines << "M:#{setting.meter}" if setting.meter && !setting.meter.empty?
+        lines << "K:#{setting.key}" if setting.key && !setting.key.empty?
+        lines << setting.abc
+        lines.join("\n")
+      end
+    end
+  end
+end

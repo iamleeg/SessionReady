@@ -100,5 +100,16 @@ module Web
         abc_parser: abc_parser
       )
     end
+
+    def self.suggestion_history_repository(session:)
+      Web::RailsSessionSuggestionHistoryRepository.new(session: session)
+    end
+
+    def self.view_suggested_tune(session:)
+      Practising::Contexts::ViewSuggestedTuneContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        suggestion_history_repository: suggestion_history_repository(session: session)
+      )
+    end
   end
 end

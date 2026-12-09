@@ -6,11 +6,7 @@ class SuggestionsController < ApplicationController
     end
 
     @musician = current_musician
-    if @musician.tunebook.empty?
-      redirect_to tunebook_path
-      return
-    end
-
-    @suggested_tune = @musician.tunebook.tunes.first
+    @result = Web::Container.view_suggested_tune(session: session).call
+    @suggested_tune = @result.tune if @result.success?
   end
 end

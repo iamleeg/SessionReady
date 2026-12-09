@@ -1,0 +1,23 @@
+<h1>Choose ABC Setting for <%= @tune_entry.name %></h1>
+
+<p>This tune has multiple ABC settings on thesession.org. Choose the setting you want to import:</p>
+
+<%= form_with url: tunes_path, method: :post, local: true do %>
+  <%= hidden_field_tag :source, "thesession" %>
+  <%= hidden_field_tag :thesession_url, @source_url %>
+
+  <% @tune_entry.settings.each_with_index do |setting, idx| %>
+    <fieldset>
+      <legend>
+        <%= radio_button_tag :setting_id, setting.setting_id, idx == 0, id: "setting_#{setting.setting_id}" %>
+        <%= label_tag "setting_#{setting.setting_id}", setting.key || "Setting #{setting.setting_id}" %>
+      </legend>
+      <pre><%= setting.abc %></pre>
+    </fieldset>
+  <% end %>
+
+  <div>
+    <%= submit_tag "Import Selected Setting" %>
+    <%= link_to "Cancel", tunebook_path %>
+  </div>
+<% end %>

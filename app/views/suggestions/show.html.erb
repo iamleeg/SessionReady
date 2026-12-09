@@ -2,4 +2,22 @@
 
 <h1>Suggested Tune</h1>
 
-<p><%= @suggested_tune.title %></p>
+<% if @result.empty_tunebook? %>
+  <p>Your Tunebook is empty. <%= link_to "Add Tune", new_tune_path %> manually, by ABC Notation, or import from thesession.org to start practising.</p>
+<% else %>
+  <h2 data-testid="suggested-tune-title"><%= @suggested_tune.title %></h2>
+
+  <% if @suggested_tune.key_tonic && @suggested_tune.key_mode %>
+    <p>Key: <%= Music::TonicNote::LABELS.fetch(@suggested_tune.key_tonic) %> <%= Music::Mode::LABELS.fetch(@suggested_tune.key_mode) %></p>
+  <% end %>
+
+  <% type_label = @suggested_tune.tune_type ? Music::TuneType::LABELS.fetch(@suggested_tune.tune_type) : nil %>
+  <% ts_label = (@suggested_tune.beats_per_bar && @suggested_tune.beat_unit) ? "#{@suggested_tune.beats_per_bar}/#{@suggested_tune.beat_unit}" : nil %>
+  <% if type_label && ts_label %>
+    <p>Meter: <%= type_label %> (<%= ts_label %>)</p>
+  <% elsif type_label %>
+    <p>Type: <%= type_label %></p>
+  <% elsif ts_label %>
+    <p>Time Signature: <%= ts_label %></p>
+  <% end %>
+<% end %>
