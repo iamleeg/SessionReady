@@ -273,6 +273,26 @@
                     <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_AF0AAE3A-3E6A-4139-9F94-94A7FE9A8269.lower" value="0"></lowerValue>
                     <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_AF0AAE3A-3E6A-4139-9F94-94A7FE9A8269.upper" value="*"></upperValue>
                 </ownedAttribute>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_B8C4330A-4477-4F07-A924-762D66AA479D" name="updateCredentials">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_95CC014A-ED3A-4A7F-811B-7E1366560C59" name="currentCredentials">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_4A72B575-5009-4EE6-826A-D00CB81194EA" name="newCredentials">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                    </ownedParameter>
+                    <precondition xmi:type="uml:Constraint" xmi:id="_D1220867-F670-483A-B95E-30612DB829CA" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_D1220867-F670-483A-B95E-30612DB829CA.spec">
+                            <language>OCL</language>
+                            <body>currentCredentials = self.credentials and newCredentials.size() &gt; 0</body>
+                        </specification>
+                    </precondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_031969F3-C172-48F9-B20E-5D9B49FA2A3F" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_031969F3-C172-48F9-B20E-5D9B49FA2A3F.spec">
+                            <language>OCL</language>
+                            <body>self.credentials = newCredentials</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_FF69754A-BD7E-48AF-BE96-22FF33D7C224" name="Context">
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_D9BEF94F-F02B-434B-814C-17198B5E4A19" name="musician" association="_75100355-46E0-4117-A295-382AFBB3088D" type="_0B60B6DC-215A-456B-9343-99AF59687108"></ownedAttribute>

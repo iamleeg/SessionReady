@@ -60,5 +60,17 @@ module Persistence
       assert_not reloaded.tunebook.empty?
       assert_equal [ "The Kesh Jig" ], reloaded.tunebook.tunes.map(&:title)
     end
+
+    test "updates a Musician's stored credentials and enforces non-empty contract" do
+      saved = @musician_repo.save(Authentication::Musician.new(username: "banjo", credentials: "old-digest"))
+
+      updated = @musician_repo.update_credentials(saved.id, "new-digest")
+      assert_equal "new-digest", updated.credentials
+      assert_equal "new-digest", @musician_repo.find_by_id(saved.id).credentials
+
+      assert_raises(Authentication::ContractError) do
+        @musician_repo.update_credentials(saved.id, "")
+      end
+    end
   end
 end

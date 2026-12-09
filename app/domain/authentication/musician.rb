@@ -10,6 +10,15 @@ module Authentication
       check_invariants!
     end
 
+    def with_credentials(new_credentials)
+      self.class.new(
+        id: id,
+        username: username,
+        credentials: new_credentials,
+        tunebook: tunebook
+      )
+    end
+
     private
 
     # OCL invariants from SessionReady model (Authentication::Musician):

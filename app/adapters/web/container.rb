@@ -46,5 +46,13 @@ module Web
         context_repository: context_repository(session: session)
       )
     end
+
+    def self.update_credentials(session: nil)
+      Authentication::UpdateCredentials.new(
+        context_repository: context_repository(session: session),
+        musician_repository: musician_repository,
+        credential_manager: credential_manager
+      )
+    end
   end
 end

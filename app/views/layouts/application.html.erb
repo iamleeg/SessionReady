@@ -26,8 +26,12 @@
   <body>
     <% if current_context %>
       <nav>
+        <%= link_to "Update Credentials", edit_credentials_path %>
         <%= button_to "Log Out", log_out_path, method: :delete %>
       </nav>
+    <% end %>
+    <% if flash[:notice].present? %>
+      <p role="status"><%= flash[:notice] %></p>
     <% end %>
     <%= yield %>
   </body>

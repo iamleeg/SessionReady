@@ -31,6 +31,16 @@ module Persistence
       raise Authentication::ContractError, "Invariant violated: Authentication::Musician.allInstances()->isUnique(m | m.username)"
     end
 
+    def update_credentials(musician_id, new_credentials)
+      unless new_credentials.is_a?(String) && !new_credentials.empty?
+        raise Authentication::ContractError, "Invariant violated: Musician.credentials.size() > 0"
+      end
+
+      record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
+      record.update!(credential_digest: new_credentials)
+      to_domain(record)
+    end
+
     private
 
     def to_domain(record)

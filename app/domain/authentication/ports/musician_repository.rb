@@ -16,6 +16,10 @@ module Authentication
       def save(musician)
         raise NotImplementedError
       end
+
+      def update_credentials(musician_id, new_credentials)
+        raise NotImplementedError
+      end
     end
   end
 end
