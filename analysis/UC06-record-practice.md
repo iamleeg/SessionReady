@@ -1,0 +1,36 @@
+# UC06 — Record Practice
+
+## Brief description
+After practicing the suggested Tune, the Musician tells SessionReady they are
+done. SessionReady updates the Tune's Last Practiced, then suggests another Tune.
+
+## Actors
+- Musician (primary)
+
+## Includes
+- UC05 (View Suggested Tune) — after recording, the system suggests the next Tune.
+
+## Preconditions
+- A Tune is currently suggested (UC05).
+
+## Basic flow
+1. The Musician indicates they have finished practicing the suggested Tune.
+2. The system asks, optionally, for a Confidence from 1 to 3.
+3. The Musician declines to give a Confidence.
+4. The system records the current time as the Tune's Last Practiced. The Tune's
+   Confidence is unchanged.
+5. The system selects and displays the next suggested Tune (included use case
+   UC05).
+
+## Alternative flows
+- **A1 — Confidence supplied** (at step 3): the Musician provides a Confidence
+  from 1 to 3; the system records the current time as the Tune's Last Practiced
+  and stores the Confidence as the Tune's Confidence (replacing any previous
+  Confidence); the flow resumes at step 5.
+- **A2 — No unsuggested Tunes remain** (at step 5): if every Tune in the
+  Tunebook has already been suggested in the current session, the system suggests a previously
+  suggested Tune.
+
+## Postconditions
+- The practiced Tune's Last Practiced is updated, and its Confidence is updated if one was given.
+- A new Suggestion is made.
