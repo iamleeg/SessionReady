@@ -63,4 +63,14 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
       assert_equal "Last practised on 2026-12-09 — Confidence: 2 (Went OK)", text
     end
   end
+
+  test "escapes the Tune's Title exactly once in the page title" do
+    sign_up_and_add_tune(username: "whistler", title: "She Hasn't <The> Thing & More")
+
+    get suggestion_path
+    assert_response :success
+
+    assert_select "title", text: "She Hasn't <The> Thing & More – SessionReady"
+    assert_no_match(/<The>/, response.body)
+  end
 end

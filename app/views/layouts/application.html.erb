@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB">
   <head>
-    <title><%= [ content_for(:title), "SessionReady" ].compact_blank.join(" – ") %></title>
+    <title><%= safe_join([ content_for(:title), "SessionReady" ].compact_blank, " – ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#F9F9F9" media="(prefers-color-scheme: light)">
