@@ -93,7 +93,7 @@ jobs:
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails db:test:prepare test
 
-  system-test:
+  cucumber:
     runs-on: ubuntu-latest
 
     # services:
@@ -114,17 +114,11 @@ jobs:
         with:
           bundler-cache: true
 
-      - name: Run System Tests
+      - name: Run Cucumber features
         env:
           RAILS_ENV: test
+          CUCUMBER_PUBLISH_QUIET: true
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare test:system
-
-      - name: Keep screenshots from failed system tests
-        uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: screenshots
-          path: ${{ github.workspace }}/tmp/screenshots
-          if-no-files-found: ignore
+        # Scenarios tagged @javascript use the Chrome that GitHub's runners come with.
+        run: bin/rails db:test:prepare && bin/cucumber
