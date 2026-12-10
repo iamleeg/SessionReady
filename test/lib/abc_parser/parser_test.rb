@@ -56,6 +56,41 @@ module AbcParser
       assert_equal 32, attrs[:length]
     end
 
+    test "treats standalone ! as line breaks (not decorations) and drops pickup before |:" do
+      angeline = <<~ABC
+        X: 1
+        T: Angeline The Baker
+        R: polka
+        K: Dmajor
+        |:d/B/|AB d>A|B d2 d/B/|AB d/B/A|! B3 d/B/|AB d>e|fe d>e|fe dB|A>B A:|! |:f/g/|af ed/e/|fe df/g/|af ed|B>B Bf/g/|! af ed/e/|fe dd/e/|fe dB|A>B A:|
+      ABC
+      res1 = AbcParser::Parser.parse(angeline)
+      assert res1[:ok]
+      assert_equal 32, res1[:attributes][:length]
+
+      lanoe = <<~ABC
+        X: 1
+        T: Captain Lanoe's Quick March
+        R: jig
+        K: Gmajor
+        |:G2B d2d|gfe d3|cdc BcB|AGA B2G|! G2B d2d|gfe d3|cdc BcB|AGA G3:|! |:B3 B3|BAB c3|B2c d2c|B2A B2G|! B3 B3|BAB c3|B2g dBG|A3 G3:|
+      ABC
+      res2 = AbcParser::Parser.parse(lanoe)
+      assert res2[:ok]
+      assert_equal 32, res2[:attributes][:length]
+
+      pickup_before_repeat = <<~ABC
+        X: 1
+        T: Pickup Reel
+        R: reel
+        K: Dmajor
+        FG|:AB AF A2 de|fg fe d3 A|Bc dB AB AF|G2 E2 E2 FG|! AB AF A2 de|fg fe d3 A|Bc dB AB AF|G2 E2 E4:|
+      ABC
+      res3 = AbcParser::Parser.parse(pickup_before_repeat)
+      assert res3[:ok]
+      assert_equal 16, res3[:attributes][:length]
+    end
+
     test "supports C, C|, sharps, flats, modes, and default meter from R:" do
       abc = <<~ABC
         X:1

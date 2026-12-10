@@ -242,7 +242,14 @@ module AbcParser
       tokens.each do |kind, value|
         case kind
         when :repeat_start
-          flush_section.call(false) unless current_bars.empty? && first_ending_bars.empty?
+          unless current_bars.empty? && first_ending_bars.empty?
+            # Drop a standalone pickup (anacrusis) right before |: (e.g. "A|:" or "G/A/|:")
+            if first_ending_bars.empty? && current_bars.size == 1 && current_bars.first <= 2.5
+              current_bars = []
+            else
+              flush_section.call(false)
+            end
+          end
           in_repeat = true
         when :repeat_end
           flush_section.call(true)
@@ -259,12 +266,12 @@ module AbcParser
           # Second ending bars follow :repeat_end and are played once (in_repeat is false).
           in_first_ending = false
         when :bar
-          notes = count_note_events(value)
-          if notes > 0
+          duration = measure_bar_duration(value)
+          if duration > 0
             if in_first_ending
-              first_ending_bars << notes
+              first_ending_bars << duration
             else
-              current_bars << notes
+              current_bars << duration
             end
           end
         end
@@ -275,17 +282,17 @@ module AbcParser
     end
 
     # Drop a leading pickup bar (anacrusis) when a section has multiple bars and the first
-    # bar has strictly fewer note events than half the median bar (e.g. "D2|" or "gf|").
-    def adjusted_bar_count(bar_note_counts)
-      return 0 if bar_note_counts.empty?
-      return bar_note_counts.size if bar_note_counts.size <= 2
+    # bar's rhythmic duration is at most half the median bar duration (e.g. "D2|", "d/B/|", "gf|").
+    def adjusted_bar_count(bar_durations)
+      return 0 if bar_durations.empty?
+      return bar_durations.size if bar_durations.size <= 2
 
-      sorted = bar_note_counts[1..].sort
+      sorted = bar_durations[1..].sort
       median = sorted[sorted.size / 2]
-      if bar_note_counts.first <= 2 && median >= 4
-        bar_note_counts.size - 1
+      if median > 0 && bar_durations.first <= (median * 0.5)
+        bar_durations.size - 1
       else
-        bar_note_counts.size
+        bar_durations.size
       end
     end
 
@@ -301,9 +308,16 @@ module AbcParser
           i += 1 while i < len && body[i] != '"'
           i += 1 if i < len
         elsif ch == "!"
-          i += 1
-          i += 1 while i < len && body[i] != "!"
-          i += 1 if i < len
+          # Distinguish ABC 2.1 decorations (!trill!, !fermata!, !+!) from ABC 1.6
+          # standalone line breaks (! followed by whitespace/newline, as used by thesession.org).
+          j = i + 1
+          j += 1 while j < len && body[j].match?(/[A-Za-z0-9_+<>().^-]/)
+          if j > i + 1 && j < len && body[j] == "!"
+            i = j + 1
+          else
+            out << "\n"
+            i += 1
+          end
         elsif ch == "[" && i + 2 < len && body[i + 2] == ":" && body[i + 1] >= "A" && body[i + 1] <= "Z"
           i += 1
           i += 1 while i < len && body[i] != "]"
@@ -377,18 +391,57 @@ module AbcParser
       tokens
     end
 
-    def count_note_events(segment)
-      count = 0
+    # Sums rhythmic durations of notes/rests in a bar (in unit note lengths).
+    # Handles multipliers (B3 -> 3.0), divisions (d/ -> 0.5, d/4 -> 0.25, d3/2 -> 1.5),
+    # and skips grace notes ({fg}).
+    def measure_bar_duration(segment)
+      total = 0.0
       i = 0
       len = segment.length
+      in_grace = false
+
       while i < len
         c = segment[i]
-        if (c >= "A" && c <= "G") || (c >= "a" && c <= "g") || c == "z" || c == "Z"
-          count += 1
+        if c == "{"
+          in_grace = true
+          i += 1
+        elsif c == "}"
+          in_grace = false
+          i += 1
+        elsif !in_grace && ((c >= "A" && c <= "G") || (c >= "a" && c <= "g") || c == "z" || c == "Z")
+          i += 1
+          # Skip octave modifiers (' and ,)
+          i += 1 while i < len && (segment[i] == "'" || segment[i] == ",")
+
+          num = 0
+          while i < len && segment[i] >= "0" && segment[i] <= "9"
+            num = (num * 10) + (segment[i].ord - 48)
+            i += 1
+          end
+          num = 1 if num == 0
+
+          den = 1
+          if i < len && segment[i] == "/"
+            slashes = 0
+            while i < len && segment[i] == "/"
+              slashes += 1
+              i += 1
+            end
+            explicit_den = 0
+            while i < len && segment[i] >= "0" && segment[i] <= "9"
+              explicit_den = (explicit_den * 10) + (segment[i].ord - 48)
+              i += 1
+            end
+            den = explicit_den > 0 ? explicit_den : (2**slashes)
+          end
+
+          total += num.to_f / den
+        else
+          i += 1
         end
-        i += 1
       end
-      count
+
+      total
     end
 
     def failure(code, message)
