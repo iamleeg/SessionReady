@@ -2,12 +2,12 @@
 service: session_ready
 
 # Name of the container image (use your-user/app-name on external registries).
-image: session_ready
+image: iamleeg/sessionready
 
 # Deploy to these servers.
 servers:
   web:
-    - 192.168.0.1
+    - 172.239.117.67
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -19,22 +19,21 @@ servers:
 # Using an SSL proxy like this requires turning on config.assume_ssl and config.force_ssl in production.rb!
 #
 # Don't use this when deploying to multiple web servers (then you have to terminate SSL at your load balancer).
-#
-# proxy:
-#   ssl: true
-#   host: app.example.com
+proxy:
+  ssl: true
+  host: sessionready.co.uk
 
 # Where you keep your container images.
 registry:
   # Alternatives: hub.docker.com / registry.digitalocean.com / ghcr.io / ...
-  server: localhost:5555
+  server: ghcr.io
 
   # Needed for authenticated registries.
-  # username: your-user
+  username: iamleeg
 
   # Always use an access token rather than real password when possible.
-  # password:
-  #   - KAMAL_REGISTRY_PASSWORD
+  password:
+    - KAMAL_REGISTRY_PASSWORD
 
 # Inject ENV variables into containers (secrets come from .kamal/secrets).
 env:
@@ -43,6 +42,7 @@ env:
   clear:
     # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
+    # It runs as threads (see config/puma.rb) to fit in the server's 1GB of RAM.
     SOLID_QUEUE_IN_PUMA: true
 
     # Set number of processes dedicated to Solid Queue (default: 1)
@@ -79,6 +79,12 @@ asset_path: /rails/public/assets
 # Configure the image builder.
 builder:
   arch: amd64
+
+  # Keep build layers in GHCR, because each GitHub Actions run starts on an empty machine.
+  cache:
+    type: registry
+    options: mode=max
+    image: iamleeg/sessionready-build-cache
 
   # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
   # remote: ssh://docker@docker-builder-server
