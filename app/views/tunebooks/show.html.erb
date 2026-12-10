@@ -4,12 +4,84 @@
 
 <p><%= link_to "Add Tune", new_tune_path %></p>
 
-<% if @tunebook.empty? %>
-  <p>Your Tunebook is empty.</p>
+<% if @result.empty_tunebook? %>
+  <p>Your Tunebook is empty. <%= link_to "Add a Tune", new_tune_path %> manually, by ABC Notation, or import from thesession.org to get started.</p>
 <% else %>
-  <ul>
-    <% @tunebook.tunes.each do |tune| %>
-      <li><%= tune.title %></li>
-    <% end %>
-  </ul>
+  <p data-testid="tunebook-summary">
+    Showing <%= @tunes.size %> of <%= @result.total_count %> <%= "tune".pluralize(@result.total_count) %><% if @result.total_pages > 1 %> (Page <%= @result.page %> of <%= @result.total_pages %>)<% end %>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th aria-sort="<%= tunebook_aria_sort("title", current_sort: @result.sort_by, current_direction: @result.direction) %>">
+          <%= tunebook_sort_link("Title", "title", current_sort: @result.sort_by, current_direction: @result.direction) %>
+        </th>
+        <th aria-sort="<%= tunebook_aria_sort("key", current_sort: @result.sort_by, current_direction: @result.direction) %>">
+          <%= tunebook_sort_link("Key", "key", current_sort: @result.sort_by, current_direction: @result.direction) %>
+        </th>
+        <th aria-sort="<%= tunebook_aria_sort("type", current_sort: @result.sort_by, current_direction: @result.direction) %>">
+          <%= tunebook_sort_link("Type / Time", "type", current_sort: @result.sort_by, current_direction: @result.direction) %>
+        </th>
+        <th aria-sort="<%= tunebook_aria_sort("length", current_sort: @result.sort_by, current_direction: @result.direction) %>">
+          <%= tunebook_sort_link("Length", "length", current_sort: @result.sort_by, current_direction: @result.direction) %>
+        </th>
+        <th aria-sort="<%= tunebook_aria_sort("last_practiced", current_sort: @result.sort_by, current_direction: @result.direction) %>">
+          <%= tunebook_sort_link("Last Practiced", "last_practiced", current_sort: @result.sort_by, current_direction: @result.direction) %>
+        </th>
+        <th aria-sort="<%= tunebook_aria_sort("confidence", current_sort: @result.sort_by, current_direction: @result.direction) %>">
+          <%= tunebook_sort_link("Confidence", "confidence", current_sort: @result.sort_by, current_direction: @result.direction) %>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @tunes.each do |tune| %>
+        <% key_label = (tune.key_tonic && tune.key_mode) ? "#{Music::TonicNote::LABELS.fetch(tune.key_tonic)} #{Music::Mode::LABELS.fetch(tune.key_mode)}" : nil %>
+        <% type_label = tune.tune_type ? Music::TuneType::LABELS.fetch(tune.tune_type) : nil %>
+        <% ts_label = (tune.beats_per_bar && tune.beat_unit) ? "#{tune.beats_per_bar}/#{tune.beat_unit}" : nil %>
+        <% meter_label = if type_label && ts_label then "#{type_label} (#{ts_label})" elsif type_label then type_label elsif ts_label then ts_label end %>
+        <tr data-testid="tunebook-tune">
+          <td>
+            <% if tune.dots.present? %>
+              <span class="tune-title-hover">
+                <span class="tune-title-trigger" tabindex="0"><%= tune.title %></span>
+                <div class="tune-dots-popover" data-testid="tune-dots-popover">
+                  <% if @musician.dots_display_mode == "sheet_music" %>
+                    <div
+                      data-controller="abc-renderer"
+                      data-abc-renderer-abc-value="<%= Practising::Roles::NotatedTune.new(tune).renderable_abc(tune.dots) %>"
+                    >
+                      <div data-abc-renderer-target="canvas"></div>
+                      <pre data-abc-renderer-target="fallback"><%= tune.dots %></pre>
+                    </div>
+                  <% else %>
+                    <pre><%= tune.dots %></pre>
+                  <% end %>
+                </div>
+              </span>
+            <% else %>
+              <%= tune.title %>
+            <% end %>
+          </td>
+          <td><%= key_label %></td>
+          <td><%= meter_label %></td>
+          <td><%= tune.length ? "#{tune.length} bars" : "" %></td>
+          <td data-testid="tune-last-practiced"><%= format_practice_date(tune.last_practiced) %></td>
+          <td data-testid="tune-confidence"><%= tune.confidence ? "#{tune.confidence} (#{Music::Tune::CONFIDENCE_LABELS.fetch(tune.confidence)})" : "" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if @result.total_pages > 1 %>
+    <nav aria-label="Tunebook pagination" data-testid="tunebook-pagination">
+      <% if @result.page > 1 %>
+        <%= link_to "Previous", tunebook_path(sort: @result.sort_by, direction: @result.direction, page: @result.page - 1) %>
+      <% end %>
+      <span>Page <%= @result.page %> of <%= @result.total_pages %></span>
+      <% if @result.page < @result.total_pages %>
+        <%= link_to "Next", tunebook_path(sort: @result.sort_by, direction: @result.direction, page: @result.page + 1) %>
+      <% end %>
+    </nav>
+  <% end %>
 <% end %>

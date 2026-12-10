@@ -8,3 +8,44 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.tune-title-hover {
+  position: relative;
+  display: inline-block;
+}
+
+.tune-title-trigger {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+.tune-dots-popover {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 20;
+  width: min(720px, 85vw);
+  margin-top: 0.25rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.12s ease;
+}
+
+.tune-title-hover:hover .tune-dots-popover,
+.tune-title-hover:focus-within .tune-dots-popover {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tune-dots-popover pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}

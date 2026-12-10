@@ -6,6 +6,13 @@ class TunebooksController < ApplicationController
     end
 
     @musician = current_musician
-    @tunebook = @musician.tunebook
+    page = [ params[:page].to_i, 1 ].max
+    @result = Web::Container.view_tunebook(session: session).call(
+      sort_by: params[:sort].presence || Music::TunebookSortField::DEFAULT,
+      direction: params[:direction].presence || Music::SortDirection::DEFAULT,
+      page: page
+    )
+    @tunebook = @result.tunebook
+    @tunes = @result.tunes
   end
 end

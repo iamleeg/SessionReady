@@ -35,6 +35,42 @@ module Persistence
       tune_to_domain(tune_record)
     end
 
+    ORDER_CLAUSES = {
+      [ "last_practiced", "asc" ] => "CASE WHEN last_practiced IS NULL THEN 0 ELSE 1 END ASC, last_practiced ASC, LOWER(title) ASC, id ASC",
+      [ "last_practiced", "desc" ] => "CASE WHEN last_practiced IS NULL THEN 1 ELSE 0 END ASC, last_practiced DESC, LOWER(title) ASC, id ASC",
+      [ "title", "asc" ] => "LOWER(title) ASC, id ASC",
+      [ "title", "desc" ] => "LOWER(title) DESC, id DESC",
+      [ "key", "asc" ] => "CASE WHEN key_tonic IS NULL THEN 1 ELSE 0 END ASC, key_tonic ASC, key_mode ASC, LOWER(title) ASC, id ASC",
+      [ "key", "desc" ] => "CASE WHEN key_tonic IS NULL THEN 1 ELSE 0 END ASC, key_tonic DESC, key_mode DESC, LOWER(title) ASC, id ASC",
+      [ "type", "asc" ] => "CASE WHEN tune_type IS NULL AND beats_per_bar IS NULL THEN 1 ELSE 0 END ASC, tune_type ASC, beats_per_bar ASC, beat_unit ASC, LOWER(title) ASC, id ASC",
+      [ "type", "desc" ] => "CASE WHEN tune_type IS NULL AND beats_per_bar IS NULL THEN 1 ELSE 0 END ASC, tune_type DESC, beats_per_bar DESC, beat_unit DESC, LOWER(title) ASC, id ASC",
+      [ "length", "asc" ] => "CASE WHEN length IS NULL THEN 1 ELSE 0 END ASC, length ASC, LOWER(title) ASC, id ASC",
+      [ "length", "desc" ] => "CASE WHEN length IS NULL THEN 1 ELSE 0 END ASC, length DESC, LOWER(title) ASC, id ASC",
+      [ "confidence", "asc" ] => "CASE WHEN confidence IS NULL THEN 1 ELSE 0 END ASC, confidence ASC, LOWER(title) ASC, id ASC",
+      [ "confidence", "desc" ] => "CASE WHEN confidence IS NULL THEN 1 ELSE 0 END ASC, confidence DESC, LOWER(title) ASC, id ASC"
+    }.freeze
+
+    def list_tunes(tunebook_id, sort_by:, direction:, page:, per_page:)
+      order_sql = ORDER_CLAUSES.fetch([ sort_by, direction ])
+      scope = TuneRecord.where(tunebook_id: tunebook_id)
+      total_count = scope.count
+      total_pages = total_count.zero? ? 1 : (total_count.to_f / per_page).ceil
+      current_page = page.clamp(1, total_pages)
+
+      records = scope
+        .order(Arel.sql(order_sql))
+        .offset((current_page - 1) * per_page)
+        .limit(per_page)
+
+      Music::Ports::TunebookRepository::Page.new(
+        tunes: records.map { |t| tune_to_domain(t) },
+        total_count: total_count,
+        page: current_page,
+        per_page: per_page,
+        total_pages: total_pages
+      )
+    end
+
     private
 
     def to_domain(record)

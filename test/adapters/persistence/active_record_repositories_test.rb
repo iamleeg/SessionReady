@@ -126,5 +126,44 @@ module Persistence
       assert_equal "2026-12-10T09:30:00Z", reloaded.last_practiced
       assert_equal 3, reloaded.confidence
     end
+
+    test "sorts Tunebook Tunes by last_practiced, title, length, and confidence and paginates at 100 per page" do
+      tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
+      saved = @musician_repo.save(Authentication::Musician.new(username: "sorter", credentials: "digest"))
+      tb_id = saved.tunebook.id
+
+      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Zebra Reel", length: 64, last_practiced: "2026-12-09T10:00:00Z", confidence: 3))
+      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Apple Jig", length: 32, last_practiced: "2026-12-01T10:00:00Z", confidence: 1))
+      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Middle Polka", length: 16, last_practiced: nil, confidence: nil))
+
+      by_last_practiced = tunebook_repo.list_tunes(tb_id, sort_by: "last_practiced", direction: "asc", page: 1, per_page: 100)
+      assert_equal [ "Middle Polka", "Apple Jig", "Zebra Reel" ], by_last_practiced.tunes.map(&:title)
+
+      by_last_practiced_desc = tunebook_repo.list_tunes(tb_id, sort_by: "last_practiced", direction: "desc", page: 1, per_page: 100)
+      assert_equal [ "Zebra Reel", "Apple Jig", "Middle Polka" ], by_last_practiced_desc.tunes.map(&:title)
+
+      by_title = tunebook_repo.list_tunes(tb_id, sort_by: "title", direction: "asc", page: 1, per_page: 100)
+      assert_equal [ "Apple Jig", "Middle Polka", "Zebra Reel" ], by_title.tunes.map(&:title)
+
+      by_length_desc = tunebook_repo.list_tunes(tb_id, sort_by: "length", direction: "desc", page: 1, per_page: 100)
+      assert_equal [ "Zebra Reel", "Apple Jig", "Middle Polka" ], by_length_desc.tunes.map(&:title)
+
+      by_confidence_desc = tunebook_repo.list_tunes(tb_id, sort_by: "confidence", direction: "desc", page: 1, per_page: 100)
+      assert_equal [ "Zebra Reel", "Apple Jig", "Middle Polka" ], by_confidence_desc.tunes.map(&:title)
+
+      # Bulk insert 102 more tunes (total 105) to verify 100-per-page pagination
+      now = Time.current
+      rows = (1..102).map { |i| { tunebook_id: tb_id, title: format("Bulk Tune %03d", i), created_at: now, updated_at: now } }
+      Persistence::TuneRecord.insert_all!(rows)
+
+      page1 = tunebook_repo.list_tunes(tb_id, sort_by: "title", direction: "asc", page: 1, per_page: 100)
+      assert_equal 105, page1.total_count
+      assert_equal 2, page1.total_pages
+      assert_equal 100, page1.tunes.size
+
+      page2 = tunebook_repo.list_tunes(tb_id, sort_by: "title", direction: "asc", page: 2, per_page: 100)
+      assert_equal 5, page2.tunes.size
+      assert_equal 2, page2.page
+    end
   end
 end

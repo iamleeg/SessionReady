@@ -41,6 +41,21 @@ module AbcParser
       assert_equal 24, butterfly[:attributes][:length]
     end
 
+    test "counts first and second time endings (|1 ... :|2 ... ||) once each as in Indian Point (32 bars)" do
+      abc = File.read(Rails.root.join("test/fixtures/abc_corpus/indian_point.abc"))
+      result = AbcParser::Parser.parse(abc)
+
+      assert result[:ok], "Expected valid parse: #{result.inspect}"
+      attrs = result[:attributes]
+      assert_equal "Indian Point", attrs[:title]
+      assert_equal "E", attrs[:key_tonic]
+      assert_equal "minor", attrs[:key_mode]
+      assert_equal "jig", attrs[:tune_type]
+      assert_equal 6, attrs[:beats_per_bar]
+      assert_equal 8, attrs[:beat_unit]
+      assert_equal 32, attrs[:length]
+    end
+
     test "supports C, C|, sharps, flats, modes, and default meter from R:" do
       abc = <<~ABC
         X:1

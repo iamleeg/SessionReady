@@ -214,51 +214,63 @@ module AbcParser
       [ tonic, mode ]
     end
 
-    # Counts bars in the ABC tune body, expanding repeated sections (|: ... :|) x2.
+    # Counts bars in the ABC tune body, expanding repeated sections (|: ... :|) x2
+    # and counting 1st/2nd endings (|1 ... :|2 ...) once each rather than doubling the 1st ending.
     def count_bars(body)
       cleaned = strip_inline_markup(body)
       tokens = tokenize_body(cleaned)
 
       total_bars = 0
       current_bars = []
+      first_ending_bars = []
       in_repeat = false
-      in_second_ending = false
+      in_first_ending = false
 
       flush_section = lambda do |repeated|
-        count = adjusted_bar_count(current_bars)
-        total_bars += repeated ? (count * 2) : count
+        if in_first_ending
+          common_count = adjusted_bar_count(current_bars)
+          total_bars += (common_count * 2) + first_ending_bars.size
+        else
+          count = adjusted_bar_count(current_bars)
+          total_bars += repeated ? (count * 2) : count
+        end
         current_bars = []
+        first_ending_bars = []
+        in_first_ending = false
       end
 
       tokens.each do |kind, value|
         case kind
         when :repeat_start
-          flush_section.call(false) unless current_bars.empty?
+          flush_section.call(false) unless current_bars.empty? && first_ending_bars.empty?
           in_repeat = true
-          in_second_ending = false
         when :repeat_end
           flush_section.call(true)
           in_repeat = false
-          in_second_ending = false
         when :repeat_both
           flush_section.call(true)
           in_repeat = true
-          in_second_ending = false
         when :double_bar
-          flush_section.call(in_repeat) unless current_bars.empty?
+          flush_section.call(in_repeat) unless current_bars.empty? && first_ending_bars.empty?
           in_repeat = false
-          in_second_ending = false
+        when :ending_one
+          in_first_ending = true
         when :ending_two
-          in_second_ending = true
+          # Second ending bars follow :repeat_end and are played once (in_repeat is false).
+          in_first_ending = false
         when :bar
-          unless in_second_ending
-            notes = count_note_events(value)
-            current_bars << notes if notes > 0
+          notes = count_note_events(value)
+          if notes > 0
+            if in_first_ending
+              first_ending_bars << notes
+            else
+              current_bars << notes
+            end
           end
         end
       end
 
-      flush_section.call(in_repeat) unless current_bars.empty?
+      flush_section.call(in_repeat) unless current_bars.empty? && first_ending_bars.empty?
       total_bars > 0 ? total_bars : nil
     end
 
@@ -332,6 +344,14 @@ module AbcParser
           flush_buf.call
           tokens << [ :repeat_end, ":|" ]
           i += 2
+          i += 1 while i < len && text[i] == " "
+          if i < len && text[i] == "2"
+            tokens << [ :ending_two, ":|2" ]
+            i += 1
+          elsif text[i, 2] == "[2"
+            tokens << [ :ending_two, ":|[2" ]
+            i += 2
+          end
         elsif two == "||" || two == "|]" || two == "[|"
           flush_buf.call
           tokens << [ :double_bar, two ]
@@ -342,6 +362,7 @@ module AbcParser
           i += 2
         elsif two == "[1" || two == "|1"
           flush_buf.call
+          tokens << [ :ending_one, two ]
           i += 2
         elsif text[i] == "|"
           flush_buf.call
