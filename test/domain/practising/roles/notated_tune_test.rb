@@ -65,6 +65,32 @@ module Practising
         assert_includes renderable, "G3 GAB|ABA ABd|"
       end
 
+      test "renderable_abc converts standalone ! line breaks to newlines, preserves !trill!, and inserts missing M:" do
+        abc = <<~ABC
+          X: 1
+          T: The South Wind
+          R: waltz
+          K: Gmajor
+          dc|B3A G2|B3c d2|! B3A G2|!trill!E3D E2||
+        ABC
+        tune = Music::Tune.new(
+          id: 1,
+          title: "The South Wind",
+          key_tonic: "G",
+          key_mode: "major",
+          tune_type: "waltz",
+          beats_per_bar: 3,
+          beat_unit: 4,
+          dots: abc
+        )
+        renderable = NotatedTune.new(tune).renderable_abc(abc)
+
+        assert_includes renderable, "M:3/4\nK: Gmajor"
+        assert_includes renderable, "B3c d2|\nB3A G2|"
+        assert_includes renderable, "!trill!E3D E2||"
+        assert_not_includes renderable, "|! "
+      end
+
       test "enforces OCL preconditions on non-empty Dots and valid DisclosureScope" do
         no_dots = Music::Tune.new(id: 1, title: "Mystery Reel", dots: nil)
         assert_raises(Practising::ContractError) do

@@ -218,14 +218,20 @@ module Music
       end
 
       def build_full_abc(entry, setting)
-        abc = setting.abc.to_s.strip
+        abc = setting.abc.to_s.strip.gsub(/!(?=\s|\z)/, "\n").gsub(/\n[ \t]+/, "\n")
         return abc if abc.match?(/^T:/m) && abc.match?(/^K:/m)
+
+        meter = setting.meter.presence
+        if meter.nil? && entry.tune_type.present?
+          default_ts = Music::TuneType::DEFAULT_TIME_SIGNATURES[entry.tune_type]
+          meter = "#{default_ts[0]}/#{default_ts[1]}" if default_ts
+        end
 
         headers = []
         headers << "X: 1" unless abc.match?(/^X:/m)
         headers << "T: #{entry.name}" unless abc.match?(/^T:/m)
         headers << "R: #{entry.tune_type}" if entry.tune_type.present? && !abc.match?(/^R:/m)
-        headers << "M: #{setting.meter}" if setting.meter.present? && !abc.match?(/^M:/m)
+        headers << "M: #{meter}" if meter.present? && !abc.match?(/^M:/m)
         headers << "K: #{setting.key || 'Cmaj'}" unless abc.match?(/^K:/m)
         "#{headers.join("\n")}\n#{abc}"
       end

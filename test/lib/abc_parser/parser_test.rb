@@ -89,6 +89,17 @@ module AbcParser
       res3 = AbcParser::Parser.parse(pickup_before_repeat)
       assert res3[:ok]
       assert_equal 16, res3[:attributes][:length]
+
+      three_two_pickup = <<~ABC
+        X: 1
+        T: The Old Lancashire Hornpipe
+        R: three-two
+        K: Dmajor
+        B2A2G2|:F3 ED2 f2e2d2|e2E4 B2A2G2|F3 ED2 f2e2dc|! d6 B2A2G2:|F2A2G2 B2A2B2|=c2E4 B2A2G2|F2A2G2 B2A2B^c|! d6 B2A2G2|F2A2G2 B2A2d2|e2E4 B2A2G2|F2A2G2 B2A2Bc|! d6 f2g2a2|:f3 ed2 f2e2d2|c2e4 f2g2a2|f3 ed2 f2e2dc|1 d6 f2g2a2:|2 d6 B2A2G2||
+      ABC
+      res4 = AbcParser::Parser.parse(three_two_pickup)
+      assert res4[:ok]
+      assert_equal 24, res4[:attributes][:length]
     end
 
     test "supports C, C|, sharps, flats, modes, and default meter from R:" do

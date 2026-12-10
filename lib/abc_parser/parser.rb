@@ -243,8 +243,8 @@ module AbcParser
         case kind
         when :repeat_start
           unless current_bars.empty? && first_ending_bars.empty?
-            # Drop a standalone pickup (anacrusis) right before |: (e.g. "A|:" or "G/A/|:")
-            if first_ending_bars.empty? && current_bars.size == 1 && current_bars.first <= 2.5
+            # Drop a standalone pickup (anacrusis) right before |: (e.g. "A|:", "F3E|:", "B2A2G2|:")
+            if first_ending_bars.empty? && current_bars.size == 1 && (total_bars == 0 || current_bars.first <= 2.5)
               current_bars = []
             else
               flush_section.call(false)

@@ -33,10 +33,17 @@ module Practising
         result
       end
 
-      # Builds a complete ABC string with M: and K: headers (when absent) so abcjs
-      # renders the correct time signature and key signature on the musical staff.
+      # Builds a complete ABC string with M: and K: headers (when absent) and converts
+      # ABC 1.6 standalone '!' line breaks to newlines so abcjs renders all bars and staves.
       def renderable_abc(fragment)
-        return fragment if fragment.match?(/^K:/m)
+        normalized = normalize_line_breaks(fragment)
+
+        if normalized.match?(/^K:/m)
+          if !normalized.match?(/^M:/m) && beats_per_bar && beat_unit
+            normalized = normalized.sub(/^(K:)/m, "M:#{beats_per_bar}/#{beat_unit}\n\\1")
+          end
+          return normalized
+        end
 
         headers = []
         headers << "X:1"
@@ -50,13 +57,39 @@ module Practising
           headers << "K:C"
         end
 
-        "#{headers.join("\n")}\n#{fragment}"
+        "#{headers.join("\n")}\n#{normalized}"
       end
 
       private
 
+      # Converts ABC 1.6 standalone '!' line breaks (as used by thesession.org) to '\n'
+      # while preserving valid ABC 2.1 decorations like '!trill!' or '!fermata!'.
+      def normalize_line_breaks(text)
+        out = +""
+        i = 0
+        len = text.length
+        while i < len
+          if text[i] == "!"
+            j = i + 1
+            j += 1 while j < len && text[j].match?(/[A-Za-z0-9_+<>().^-]/)
+            if j > i + 1 && j < len && text[j] == "!"
+              out << text[i..j]
+              i = j + 1
+            else
+              out << "\n"
+              i += 1
+              i += 1 while i < len && text[i] == " "
+            end
+          else
+            out << text[i]
+            i += 1
+          end
+        end
+        out
+      end
+
       def extract_first_bars(raw_abc, max_bars)
-        lines = raw_abc.lines
+        lines = normalize_line_breaks(raw_abc).lines
         header_lines = []
         body_lines = []
         in_body = false
