@@ -47,6 +47,15 @@
                       data: { practice_shortcuts_target: "action", shortcut: level.to_s } %>
       <% end %>
     </div>
-    <p><small>Keyboard shortcuts: <kbd>Space</kbd> to record practice complete, <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to record with Confidence.</small></p>
+    <% if @musician.tunebook.tunes.size > 1 %>
+      <div>
+        <%= button_to "Skip",
+                      skip_path(tune_id: @suggested_tune.id),
+                      method: :post,
+                      aria: { keyshortcuts: "s" },
+                      data: { practice_shortcuts_target: "action", shortcut: "s" } %>
+      </div>
+    <% end %>
+    <p><small>Keyboard shortcuts: <kbd>Space</kbd> to record practice complete, <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to record with Confidence<% if @musician.tunebook.tunes.size > 1 %>, <kbd>s</kbd> to skip<% end %>.</small></p>
   </section>
 <% end %>

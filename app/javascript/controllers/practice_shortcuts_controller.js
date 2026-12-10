@@ -12,7 +12,7 @@ export default class extends Controller {
       return
     }
 
-    const shortcut = event.key === " " || event.code === "Space" ? "Space" : event.key
+    const shortcut = event.key === " " || event.code === "Space" ? "Space" : event.key.toLowerCase()
     const button = this.actionTargets.find((el) => el.dataset.shortcut === shortcut)
     if (!button) {
       return

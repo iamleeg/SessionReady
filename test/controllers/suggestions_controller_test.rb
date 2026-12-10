@@ -25,7 +25,19 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='1'][aria-keyshortcuts='1']", text: "Confidence 1 — Still needs work"
     assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='2'][aria-keyshortcuts='2']", text: "Confidence 2 — Went OK"
     assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='3'][aria-keyshortcuts='3']", text: "Confidence 3 — Nailed it!"
+    assert_select "button[data-shortcut='s']", count: 0
     assert_select "[data-testid='practice-history']", count: 0
+  end
+
+  test "renders Skip button with 's' shortcut when Tunebook has more than one Tune" do
+    sign_up_and_add_tune(username: "skipper", title: "The Kesh Jig")
+    musician = Web::Container.musician_repository.find_by_username("skipper")
+    Web::Container.tunebook_repository.add_tune(musician.tunebook.id, Music::Tune.new(title: "Cooley's"))
+
+    get suggestion_path
+    assert_response :success
+
+    assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='s'][aria-keyshortcuts='s']", text: "Skip"
   end
 
   test "displays Last practiced date without Confidence when only Last Practiced is recorded" do

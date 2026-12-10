@@ -119,5 +119,12 @@ module Web
         suggestion_history_repository: suggestion_history_repository(session: session)
       )
     end
+
+    def self.skip_suggested_tune(session:)
+      Practising::Contexts::SkipSuggestedTuneContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        suggestion_history_repository: suggestion_history_repository(session: session)
+      )
+    end
   end
 end

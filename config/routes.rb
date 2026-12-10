@@ -20,4 +20,5 @@ Rails.application.routes.draw do
   resources :tunes, only: %i[new create]
   resource :suggestion, only: %i[show]
   resource :practice, only: %i[create]
+  resource :skip, only: %i[create]
 end
