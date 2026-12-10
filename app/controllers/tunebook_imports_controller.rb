@@ -18,7 +18,6 @@ class TunebookImportsController < ApplicationController
   def new
     unless current_sign_in
       redirect_to root_path
-      return
     end
   end
 
