@@ -18,6 +18,10 @@ module Music
       def list_tunes(tunebook_id, sort_by:, direction:, page:, per_page:)
         raise NotImplementedError
       end
+
+      def remove_tune(tunebook_id, tune_id)
+        raise NotImplementedError
+      end
     end
   end
 end

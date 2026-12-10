@@ -71,6 +71,11 @@ module Persistence
       )
     end
 
+    def remove_tune(tunebook_id, tune_id)
+      deleted_count = TuneRecord.where(tunebook_id: tunebook_id, id: tune_id).delete_all
+      deleted_count > 0
+    end
+
     private
 
     def to_domain(record)

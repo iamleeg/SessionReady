@@ -165,5 +165,18 @@ module Persistence
       assert_equal 5, page2.tunes.size
       assert_equal 2, page2.page
     end
+
+    test "removes a Tune only from the owning Tunebook" do
+      tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
+      m1 = @musician_repo.save(Authentication::Musician.new(username: "owner", credentials: "digest"))
+      m2 = @musician_repo.save(Authentication::Musician.new(username: "other", credentials: "digest"))
+      tune = tunebook_repo.add_tune(m1.tunebook.id, Music::Tune.new(title: "The Kesh Jig", confidence: 2))
+
+      refute tunebook_repo.remove_tune(m2.tunebook.id, tune.id)
+      assert_equal [ "The Kesh Jig" ], tunebook_repo.find_by_id(m1.tunebook.id).tunes.map(&:title)
+
+      assert tunebook_repo.remove_tune(m1.tunebook.id, tune.id)
+      assert_equal [], tunebook_repo.find_by_id(m1.tunebook.id).tunes
+    end
   end
 end

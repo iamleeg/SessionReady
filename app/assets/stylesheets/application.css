@@ -49,3 +49,14 @@
   white-space: pre-wrap;
   overflow-x: auto;
 }
+
+.inline-remove summary {
+  cursor: pointer;
+}
+
+.inline-remove-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}

@@ -115,6 +115,13 @@ module Web
       )
     end
 
+    def self.remove_tune_from_tunebook(session: nil)
+      Music::Contexts::RemoveTuneFromTunebookContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        tunebook_repository: tunebook_repository
+      )
+    end
+
     def self.suggestion_history_repository(session:)
       Web::RailsSessionSuggestionHistoryRepository.new(session: session)
     end

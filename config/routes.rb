@@ -18,7 +18,7 @@ Rails.application.routes.draw do
   resource :account_deletion, only: %i[new create]
   resource :profile, only: %i[show update]
   resource :tunebook, only: %i[show]
-  resources :tunes, only: %i[new create]
+  resources :tunes, only: %i[new create destroy]
   resource :suggestion, only: %i[show]
   resource :dots, only: %i[show]
   resource :practice, only: %i[create]

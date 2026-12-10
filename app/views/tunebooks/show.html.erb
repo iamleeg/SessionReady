@@ -32,6 +32,7 @@
         <th aria-sort="<%= tunebook_aria_sort("confidence", current_sort: @result.sort_by, current_direction: @result.direction) %>">
           <%= tunebook_sort_link("Confidence", "confidence", current_sort: @result.sort_by, current_direction: @result.direction) %>
         </th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -68,6 +69,15 @@
           <td><%= tune.length ? "#{tune.length} bars" : "" %></td>
           <td data-testid="tune-last-practiced"><%= format_practice_date(tune.last_practiced) %></td>
           <td data-testid="tune-confidence"><%= tune.confidence ? "#{tune.confidence} (#{Music::Tune::CONFIDENCE_LABELS.fetch(tune.confidence)})" : "" %></td>
+          <td>
+            <details class="inline-remove" data-testid="remove-tune-controls">
+              <summary>Remove&hellip;</summary>
+              <div class="inline-remove-confirm">
+                <span>Remove <strong><%= tune.title %></strong>?</span>
+                <%= button_to "Confirm Remove", tune_path(tune.id), method: :delete %>
+              </div>
+            </details>
+          </td>
         </tr>
       <% end %>
     </tbody>

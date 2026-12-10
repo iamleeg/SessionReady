@@ -26,6 +26,22 @@ module Music
         saved_tune
       end
 
+      # Enforces Tunebook::removeTune OCL pre and postconditions:
+      # - pre:  self.tunes->includes(tune)
+      # - post: self.tunes->excludes(tune)
+      def remove_tune(tune)
+        unless tune.is_a?(Music::Tune) && tunes.any? { |t| t.id == tune.id }
+          raise ContractError, "Precondition violated: self.tunes->includes(tune)"
+        end
+
+        removed = @tunebook_repository.remove_tune(id, tune.id)
+        unless removed
+          raise ContractError, "Postcondition violated: self.tunes->excludes(tune)"
+        end
+
+        tune
+      end
+
       private
 
       def check_postconditions!(saved_tune, expected_title)

@@ -26,6 +26,19 @@ class TunesController < ApplicationController
     end
   end
 
+  def destroy
+    unless current_sign_in
+      redirect_to root_path
+      return
+    end
+
+    tune_id = Integer(params[:id], 10)
+    result = Web::Container.remove_tune_from_tunebook(session: session).call(tune_id: tune_id)
+    redirect_to tunebook_path, notice: "Removed '#{result.removed_tune.title}' from your Tunebook."
+  rescue ArgumentError, Music::ContractError
+    redirect_to tunebook_path
+  end
+
   private
 
   def handle_thesession_submission
