@@ -2,12 +2,13 @@ module Authentication
   class Musician
     attr_reader :id, :username, :credentials, :tunebook, :dots_display_mode
 
-    def initialize(username:, credentials:, tunebook: Music::Tunebook.new, dots_display_mode: DotsDisplayMode::DEFAULT, id: nil)
+    def initialize(username:, credentials:, tunebook: Music::Tunebook.new, dots_display_mode: DotsDisplayMode::DEFAULT, shortcuts_enabled: true, id: nil)
       @id = id
       @username = username
       @credentials = credentials
       @tunebook = tunebook
       @dots_display_mode = dots_display_mode
+      @shortcuts_enabled = shortcuts_enabled
       check_invariants!
     end
 
@@ -17,8 +18,13 @@ module Authentication
         username: username,
         credentials: new_credentials,
         tunebook: tunebook,
-        dots_display_mode: dots_display_mode
+        dots_display_mode: dots_display_mode,
+        shortcuts_enabled: shortcuts_enabled?
       )
+    end
+
+    def shortcuts_enabled?
+      @shortcuts_enabled
     end
 
     private
@@ -42,6 +48,10 @@ module Authentication
 
       unless DotsDisplayMode.valid?(dots_display_mode)
         raise ContractError, "Invariant violated: Musician.dotsDisplayMode must be a valid DotsDisplayMode"
+      end
+
+      unless [ true, false ].include?(shortcuts_enabled?)
+        raise ContractError, "Invariant violated: Musician.shortcutsEnabled must be a Boolean"
       end
     end
   end

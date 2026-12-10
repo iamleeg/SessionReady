@@ -31,6 +31,35 @@ module Persistence
       end
     end
 
+    test "stores each Musician's shortcut preference independently of other Musicians and preferences" do
+      fiddler = @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest"))
+      piper = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+      assert fiddler.shortcuts_enabled?
+
+      @musician_repo.update_dots_display_mode(fiddler.id, "abc")
+      assert_not @musician_repo.update_shortcuts_enabled(fiddler.id, false).shortcuts_enabled?
+      assert_equal "abc", @musician_repo.find_by_id(fiddler.id).dots_display_mode
+      assert @musician_repo.find_by_id(piper.id).shortcuts_enabled?
+
+      @musician_repo.update_dots_display_mode(fiddler.id, "sheet_music")
+      assert_not @musician_repo.find_by_username("fiddler").shortcuts_enabled?
+      assert @musician_repo.update_shortcuts_enabled(fiddler.id, true).shortcuts_enabled?
+    end
+
+    test "saves a new Musician's shortcut preference" do
+      saved = @musician_repo.save(
+        Authentication::Musician.new(username: "fiddler", credentials: "digest", shortcuts_enabled: false)
+      )
+
+      assert_not @musician_repo.find_by_id(saved.id).shortcuts_enabled?
+    end
+
+    test "refuses to store a shortcut preference that isn't a Boolean" do
+      saved = @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest"))
+
+      assert_raises(Authentication::ContractError) { @musician_repo.update_shortcuts_enabled(saved.id, nil) }
+    end
+
     test "saves, finds, and deletes a SignIn associated with a Musician" do
       saved_musician = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
       sign_in = Authentication::SignIn.new(musician: saved_musician)

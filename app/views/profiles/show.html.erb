@@ -18,6 +18,17 @@
   <% end %>
 </section>
 
+<section aria-label="Shortcuts preference">
+  <h2>Shortcuts</h2>
+  <% if @musician.shortcuts_enabled? %>
+    <p class="prose">Shortcuts are enabled: you can press single keys to act on a suggested Tune. Disable them if you use speech input, or tend to press keys by accident.</p>
+    <%= button_to "Disable Shortcuts", shortcut_preference_path(enabled: false), method: :patch %>
+  <% else %>
+    <p class="prose">Shortcuts are disabled: pressing single keys doesn't act on a suggested Tune.</p>
+    <%= button_to "Enable Shortcuts", shortcut_preference_path(enabled: true), method: :patch %>
+  <% end %>
+</section>
+
 <section aria-label="Account management">
   <h2>Account</h2>
   <div class="row">

@@ -7,7 +7,9 @@
 - **Last Practised** — the most recent time a Musician recorded practising a Tune.
 - **Length** — the number of bars in a Tune (commonly 16, 32, 48, or 64, or a custom positive integer).
 - **Musician** — a folk musician who uses SessionReady to keep up regular practice on the Tunes they play in Sessions.
+- **Profile** — where a Musician sees and changes their preferences and manages their account.
 - **Session** — a gathering where folk Musicians play Tunes.
+- **Shortcut** — a single key a Musician can press to act on a Suggestion, instead of using the on-screen control.
 - **SignIn** — an active signed-in association between a Musician and the actions they take in the system.
 - **Suggestion** — a Tune SessionReady recommends for the Musician to practise.
 - **thesession.org** — an website Musicians use to manage their Tunebooks.

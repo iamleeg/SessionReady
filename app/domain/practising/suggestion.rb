@@ -8,6 +8,20 @@ module Practising
       check_invariants!
     end
 
+    # What the Musician can do with this Suggestion, whatever their preferences.
+    def on_screen_controls
+      controls = [ SuggestionAction::RECORD_PRACTICE, SuggestionAction::RECORD_CONFIDENCE ]
+      controls << SuggestionAction::DISCLOSE_DOTS if tune.dots.present?
+      controls << SuggestionAction::SKIP if sign_in.musician.tunebook.tunes.size > 1
+      controls
+    end
+
+    # The actions that respond to a Shortcut. OCL from SessionReady model (Practising::Suggestion):
+    # - body: if self.signIn.musician.shortcutsEnabled then self.onScreenControls() else Set{} endif
+    def shortcuts
+      sign_in.musician.shortcuts_enabled? ? on_screen_controls : []
+    end
+
     private
 
     # OCL invariant from SessionReady model (Practising::Suggestion):

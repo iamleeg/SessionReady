@@ -26,6 +26,13 @@ module SuggestionsHelper
     "#{Music::TonicNote::LABELS.fetch(tune.key_tonic)} #{Music::Mode::LABELS.fetch(tune.key_mode)}"
   end
 
+  # Attributes that let a control respond to a Shortcut, if the Musician wants them.
+  def shortcut_attributes(suggestion, action, key)
+    return {} unless suggestion.shortcuts.include?(action)
+
+    { aria: { keyshortcuts: key }, data: { practice_shortcuts_target: "action", shortcut: key } }
+  end
+
   private
 
   def longest_line(words, lines)

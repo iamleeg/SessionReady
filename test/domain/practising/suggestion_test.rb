@@ -32,5 +32,45 @@ module Practising
         Practising::Suggestion.new(sign_in: @sign_in, tune: nil)
       end
     end
+
+    test "offers controls to record practice, with or without a Confidence" do
+      assert_equal %w[record_practice record_confidence], suggest.on_screen_controls
+    end
+
+    test "offers a control to disclose Dots only if the Tune has any" do
+      assert_includes suggest(dots: "G3 GAB|").on_screen_controls, "disclose_dots"
+      assert_not_includes suggest(dots: "").on_screen_controls, "disclose_dots"
+    end
+
+    test "offers a control to skip only if there's another Tune to suggest" do
+      assert_includes suggest(others: [ @other_tune ]).on_screen_controls, "skip"
+    end
+
+    test "has a Shortcut for every on-screen control when Shortcuts are enabled" do
+      suggestion = suggest(dots: "G3 GAB|", others: [ @other_tune ])
+
+      assert_equal 4, suggestion.shortcuts.size
+      assert_equal suggestion.on_screen_controls, suggestion.shortcuts
+    end
+
+    test "has no Shortcuts, but the same on-screen controls, when Shortcuts are disabled" do
+      enabled = suggest(dots: "G3 GAB|", others: [ @other_tune ])
+      disabled = suggest(dots: "G3 GAB|", others: [ @other_tune ], shortcuts_enabled: false)
+
+      assert_empty disabled.shortcuts
+      assert_equal enabled.on_screen_controls, disabled.on_screen_controls
+    end
+
+    private
+
+    def suggest(dots: nil, others: [], shortcuts_enabled: true)
+      tune = Music::Tune.new(id: 1, title: "The Kesh Jig", dots: dots)
+      musician = Authentication::Musician.new(
+        id: 1, username: "fiddler", credentials: "hash",
+        tunebook: Music::Tunebook.new(id: 10, tunes: [ tune, *others ]),
+        shortcuts_enabled: shortcuts_enabled
+      )
+      Practising::Suggestion.new(sign_in: Authentication::SignIn.new(id: 100, musician: musician), tune: tune)
+    end
   end
 end

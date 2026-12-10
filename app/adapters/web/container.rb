@@ -72,6 +72,13 @@ module Web
       )
     end
 
+    def self.change_shortcut_preference(session: nil)
+      Authentication::Contexts::ChangeShortcutPreferenceContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        musician_repository: musician_repository
+      )
+    end
+
     def self.abc_parser
       Abc::SubprocessAbcParser.new
     end

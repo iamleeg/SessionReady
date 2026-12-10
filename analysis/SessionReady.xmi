@@ -19,6 +19,15 @@
                     <role kind="postcondition"></role>
                 </xmi:Extension>
             </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_4F8ADC4B-185E-4570-BE80-CF5E8B9F8B29" constrainedElement="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_4F8ADC4B-185E-4570-BE80-CF5E8B9F8B29.spec">
+                    <language>OCL</language>
+                    <body>Authentication::Musician.allInstances()-&gt;forAll(m | m.oclIsNew() implies m.shortcutsEnabled)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
         </packagedElement>
         <packagedElement xmi:type="uml:UseCase" xmi:id="_797CAE76-C4D0-4130-AC50-D6AB6D2878DE" name="Log In" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
             <include xmi:type="uml:Include" xmi:id="_BD318ABB-DA10-4109-9CEC-4A78870AD5EC" addition="_E884EC46-6BCE-4718-8896-7C2154D64B4D"></include>
@@ -443,6 +452,7 @@
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_C18F7605-2FD1-4BF1-93A1-DD034268EA1D" contract="_3D4A3DCD-3B76-471E-890D-9834C1ADF657"></interfaceRealization>
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_3538B64D-745F-4732-9B3B-F39A34359288" contract="_B0885012-AE96-4335-9AEF-FB84B59EA484"></interfaceRealization>
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_BE8DCB30-7FCF-41FE-8EB0-FB71BE092602" contract="_8F01F062-AF46-4228-B0C3-F9D76993301D"></interfaceRealization>
+                <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_73E08201-0A71-4AFA-82E8-08F57016D002" contract="_53192547-67D6-4FD3-95B7-FF066686583F"></interfaceRealization>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_F083D4EE-59F2-48B7-95F7-27EDCDB87ECD" name="username">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
                 </ownedAttribute>
@@ -450,6 +460,10 @@
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
                 </ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_6F685207-AE23-4F36-8269-2506237847AA" name="dotsDisplayMode" type="_39CAB816-69C6-422C-B332-3CB9A46E4316"></ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_CD620C57-B884-4CA3-9385-1D9277AEAEE7" name="shortcutsEnabled">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
+                    <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="_695A239A-4203-42BC-AA4C-CB55067F0FA8" value="true"></defaultValue>
+                </ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_02DC7EC4-F9FA-4A87-8FC2-3650833E99BE" name="tunebook" association="_161506CB-6FFA-4F54-9C62-127CAA782680" type="_23506871-E6CA-4AF9-839D-03697D1F7CA1"></ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_BE66B491-D15F-4D8A-AE61-DB311BBE550D" name="signIns" association="_431A9F7A-4E97-4179-8CBD-F1DB0A0D8940" type="_FF69754A-BD7E-48AF-BE96-22FF33D7C224">
                     <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_BE66B491-D15F-4D8A-AE61-DB311BBE550D.lower" value="0"></lowerValue>
@@ -483,6 +497,38 @@
                         </specification>
                     </postcondition>
                 </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_48A54181-3334-4612-9C7A-70DB69560778" name="changeShortcutPreference">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_2DAB7D76-92E8-4735-97EB-FDE10DE71B80" name="enabled">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
+                    </ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_776A1186-578A-4FC5-9678-38F03676B2D1" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_776A1186-578A-4FC5-9678-38F03676B2D1.spec">
+                            <language>OCL</language>
+                            <body>self.shortcutsEnabled = enabled</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_4732475B-7905-4F86-B18B-5F4675D68E46" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_4732475B-7905-4F86-B18B-5F4675D68E46.spec">
+                            <language>OCL</language>
+                            <body>Authentication::Musician.allInstances()-&gt;forAll(m | m &lt;&gt; self implies m.shortcutsEnabled = m.shortcutsEnabled@pre)</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_1F555A18-D9E5-498A-94A7-C9E8EA10A86C" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_1F555A18-D9E5-498A-94A7-C9E8EA10A86C.spec">
+                            <language>OCL</language>
+                            <body>self.dotsDisplayMode = self.dotsDisplayMode@pre</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_808E1007-9F28-4019-8363-A305592AE992" name="changeDotsDisplayMode">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_3D84B826-7C10-471B-8898-C926AD5C148F" name="mode" type="_39CAB816-69C6-422C-B332-3CB9A46E4316"></ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_2929A623-4129-498C-A610-AA3E07BD3C46" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_2929A623-4129-498C-A610-AA3E07BD3C46.spec">
+                            <language>OCL</language>
+                            <body>self.dotsDisplayMode = mode and self.shortcutsEnabled = self.shortcutsEnabled@pre</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_FF69754A-BD7E-48AF-BE96-22FF33D7C224" name="SignIn">
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_4A5294D9-FC07-43D1-A46D-FFFC7EF725AB" contract="_9D6CE38A-6EE6-4E44-8F04-355F133B82C2"></interfaceRealization>
@@ -499,6 +545,12 @@
                             <body>SignIn.allInstances()-&gt;excludes(self)</body>
                         </specification>
                     </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_DCE42A45-CED8-4EEE-BEF5-1F732D66B7E0" constrainedElement="_FF69754A-BD7E-48AF-BE96-22FF33D7C224">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_DCE42A45-CED8-4EEE-BEF5-1F732D66B7E0.spec">
+                            <language>OCL</language>
+                            <body>Authentication::Musician.allInstances()-&gt;forAll(m | m.shortcutsEnabled = m.shortcutsEnabled@pre)</body>
+                        </specification>
+                    </postcondition>
                 </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Package" xmi:id="_465EF338-CFB5-434E-AF5E-52040AF3A271" name="Roles">
@@ -507,6 +559,7 @@
                 <packagedElement xmi:type="uml:Interface" xmi:id="_B0885012-AE96-4335-9AEF-FB84B59EA484" name="CredentialHolder"></packagedElement>
                 <packagedElement xmi:type="uml:Interface" xmi:id="_8F01F062-AF46-4228-B0C3-F9D76993301D" name="AccountOwner"></packagedElement>
                 <packagedElement xmi:type="uml:Interface" xmi:id="_9D6CE38A-6EE6-4E44-8F04-355F133B82C2" name="ActiveSignIn"></packagedElement>
+                <packagedElement xmi:type="uml:Interface" xmi:id="_53192547-67D6-4FD3-95B7-FF066686583F" name="ShortcutPreferenceHolder"></packagedElement>
             </packagedElement>
             <packagedElement xmi:type="uml:Package" xmi:id="_BE38A0C9-822F-4674-ACF5-80A5AF6535E5" name="Contexts">
                 <packagedElement xmi:type="uml:Class" xmi:id="_4D427125-F5C6-4484-8A29-CF1A0C301EF0" name="RegisterMusicianContext">
@@ -524,6 +577,14 @@
                 <packagedElement xmi:type="uml:Class" xmi:id="_1F269F2B-0620-4749-A77A-0419FC77F816" name="DeleteAccountContext">
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_F071BD3B-6BA8-4152-B217-6CB9ACBAE5A8" name="accountOwner" association="_66385DC9-2D9F-4570-91BE-8A5DB2DBB691" type="_8F01F062-AF46-4228-B0C3-F9D76993301D"></ownedAttribute>
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_D6D7FF44-13E2-4DDA-97AF-E252E18FD707" name="activeSignIn" association="_EEBA27AD-A2B1-4E0D-851F-7B41C8FB0398" type="_9D6CE38A-6EE6-4E44-8F04-355F133B82C2"></ownedAttribute>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="_AB340B5A-63A2-414A-AF9F-35FB228105F1" name="ChangeShortcutPreferenceContext">
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_A76C73BE-FD25-41D0-8BF4-E90D72DF8B2F" name="shortcutPreferenceHolder" association="_C4BD570B-5183-42B7-A670-98FFBAC5BA53" type="_53192547-67D6-4FD3-95B7-FF066686583F"></ownedAttribute>
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_6739C6CE-15FE-4A3B-9CF6-D1C9511CA389" name="call">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_E590BD33-8FAF-48A0-B23E-08F0F414B1BB" name="enabled">
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
+                        </ownedParameter>
+                    </ownedOperation>
                 </packagedElement>
             </packagedElement>
             <packagedElement xmi:type="uml:Enumeration" xmi:id="_39CAB816-69C6-422C-B332-3CB9A46E4316" name="DotsDisplayMode">
@@ -1435,6 +1496,30 @@
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_2FEB5A0A-98F3-4D48-9B60-D08F875C8C9E" name="signIn" association="_C1744868-BBA2-4313-89C4-495333DC28C7" type="_FF69754A-BD7E-48AF-BE96-22FF33D7C224"></ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_0F36D066-6149-4569-BF7E-FF330A3C9F44" name="tune" association="_8A9DC2EB-F6C4-4057-9C0E-18736433B4A1" type="_11836FB8-F305-4136-9CCB-0C11EA5A4B8C"></ownedAttribute>
                 <ownedOperation xmi:type="uml:Operation" xmi:id="_23D2F563-F0EF-47E9-B02B-672E06989CF1" name="toggleDots"></ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_85F9D335-AAFC-4FF2-9025-413B947EA029" name="onScreenControls" isQuery="true">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_85F9D335-AAFC-4FF2-9025-413B947EA029.return" type="_27B1A7E2-9A30-4D03-8F6F-42162712C92D" direction="return">
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_327A5914-9C7D-49D9-AA91-F7736F65D437.lower" value="0"></lowerValue>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_327A5914-9C7D-49D9-AA91-F7736F65D437.upper" value="*"></upperValue>
+                    </ownedParameter>
+                    <bodyCondition xmi:type="uml:Constraint" xmi:id="_449F9517-20D0-4C45-A6D4-3E83D1552C7F" constrainedElement="_98019D43-C306-49E9-8E10-86C3945019D9">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_449F9517-20D0-4C45-A6D4-3E83D1552C7F.spec">
+                            <language>OCL</language>
+                            <body>Set{Practising::SuggestionAction::record_practice, Practising::SuggestionAction::record_confidence}-&gt;union(if not self.tune.dots.oclIsUndefined() and self.tune.dots.size() &gt; 0 then Set{Practising::SuggestionAction::disclose_dots} else Set{} endif)-&gt;union(if self.signIn.musician.tunebook.tunes-&gt;size() &gt; 1 then Set{Practising::SuggestionAction::skip} else Set{} endif)</body>
+                        </specification>
+                    </bodyCondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_9EA420B2-7DFA-45BD-9739-0A27A660D063" name="shortcuts" isQuery="true">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_9EA420B2-7DFA-45BD-9739-0A27A660D063.return" type="_27B1A7E2-9A30-4D03-8F6F-42162712C92D" direction="return">
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_D17282FB-EC5E-4687-87D1-2CDCA8F9B7CA.lower" value="0"></lowerValue>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_D17282FB-EC5E-4687-87D1-2CDCA8F9B7CA.upper" value="*"></upperValue>
+                    </ownedParameter>
+                    <bodyCondition xmi:type="uml:Constraint" xmi:id="_1078AFA1-0459-48EA-82F9-F213E80DB9B3" constrainedElement="_98019D43-C306-49E9-8E10-86C3945019D9">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_1078AFA1-0459-48EA-82F9-F213E80DB9B3.spec">
+                            <language>OCL</language>
+                            <body>if self.signIn.musician.shortcutsEnabled then self.onScreenControls() else Set{} endif</body>
+                        </specification>
+                    </bodyCondition>
+                </ownedOperation>
                 <ownedBehavior xmi:type="uml:StateMachine" xmi:id="_3909398A-D0D5-4A36-82FB-A51F45D440D4" name="Dots Disclosure Lifecycle">
                     <region xmi:type="uml:Region" xmi:id="_20DCD354-6CD6-4610-B525-4DF47CE4F5A6">
                         <subvertex xmi:type="uml:Pseudostate" kind="initial" xmi:id="_62BEEEF1-FF46-4A1A-BE4A-538AF9628036"></subvertex>
@@ -1466,6 +1551,12 @@
             <packagedElement xmi:type="uml:Enumeration" xmi:id="_6D03DFC9-F970-4800-B72B-78ACA0374920" name="DisclosureScope">
                 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_A13C0A6C-6C1B-4571-9713-0C03E707ABC7" name="preview"></ownedLiteral>
                 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_89CAFC39-2DC4-433D-BE9B-9153B2BD0696" name="full"></ownedLiteral>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Enumeration" xmi:id="_27B1A7E2-9A30-4D03-8F6F-42162712C92D" name="SuggestionAction">
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_77563348-6D15-4B40-A648-6FE187EADB43" name="record_practice"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_38B9F55E-B5C8-4F83-92B9-5EC03B73F3E0" name="record_confidence"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_979DE824-ADAA-4693-94D2-683A8C7BB133" name="disclose_dots"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_FBAE64DB-B013-4B23-B06D-5CDCD0C299D6" name="skip"></ownedLiteral>
             </packagedElement>
         </packagedElement>
         <packagedElement xmi:type="uml:Activity" xmi:id="_B18E5E2F-49C0-41A6-9274-827EDA103C43" name="UC05 — View Suggested Tune">
@@ -1961,6 +2052,99 @@
                 <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_5EEF8D70-1208-4168-9647-DA5DBADB03DC.upper" value="*"></upperValue>
             </ownedEnd>
         </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="_119F885E-648A-46E6-A37F-646015399E02" name="Change Shortcut Preference" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_1ABCFB68-2B3B-4827-A092-25E53E136349" constrainedElement="_119F885E-648A-46E6-A37F-646015399E02">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_1ABCFB68-2B3B-4827-A092-25E53E136349.spec">
+                    <language>OCL</language>
+                    <body>SignIn.allInstances()-&gt;notEmpty()</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="precondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_0501B468-1100-4992-985C-B408BD89F48E" constrainedElement="_119F885E-648A-46E6-A37F-646015399E02">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_0501B468-1100-4992-985C-B408BD89F48E.spec">
+                    <language>OCL</language>
+                    <body>Practising::Suggestion.allInstances()-&gt;forAll(g | g.shortcuts()-&gt;notEmpty() implies g.signIn.musician.shortcutsEnabled)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_FA82C190-6188-4F6D-BA48-14D84F497178" name="UC16 — Change Shortcut Preference">
+            <node xmi:type="uml:InitialNode" xmi:id="_34FE8AB2-52D8-4BE8-962F-4044EC2BB965"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_1C954A8C-BC17-4131-932C-99F0D7B0F35A" name="Ask to see Profile"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_EA87F5AC-F972-476E-B443-9CF401A0D16F" name="Display preferences, showing whether Shortcuts are enabled"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_D2DBD73B-98F5-491E-BF54-70D3493B45D5"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_ADA8A04D-F834-4CDF-831C-A77C263E5685" name="Leave Profile without changing the preference"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_F34D1B03-EC60-4DBB-AC3C-6D84AC33714B"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_C1AFB8C9-0035-4BD6-80E2-9E3B944640E5" name="Ask to disable Shortcuts"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_6F591E71-E67A-46D3-98D2-D685F012E5A3" name="Ask to enable Shortcuts"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_C02DAD1E-B72F-4C25-837A-DA2A1DB513D2" name="Store that Shortcuts are disabled and confirm the change"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_F14574A1-D240-472F-9512-5B4A6EE85829" name="Store that Shortcuts are enabled and confirm the change"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_A9B4BB87-BE3E-45E0-BF43-BA1509D6CAE3" name="Suggest Tunes (UC05) without responding to Shortcuts or showing hints"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_3EC3CFFD-6F62-4185-B79B-8E7C27680505" name="Suggest Tunes (UC05), responding to Shortcuts and showing hints"></node>
+            <node xmi:type="uml:ActivityFinalNode" xmi:id="_E0E9144E-A599-4D53-9E81-65EE723D4FE4"></node>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_F0C150C4-E359-447E-A2D0-89E2FAA68441" source="_34FE8AB2-52D8-4BE8-962F-4044EC2BB965" target="_1C954A8C-BC17-4131-932C-99F0D7B0F35A"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_D331AB09-FAD2-432D-9ADE-1150FBC6635E" source="_1C954A8C-BC17-4131-932C-99F0D7B0F35A" target="_EA87F5AC-F972-476E-B443-9CF401A0D16F"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_C97C663E-D304-461E-A9DF-AF145B3815EC" source="_EA87F5AC-F972-476E-B443-9CF401A0D16F" target="_D2DBD73B-98F5-491E-BF54-70D3493B45D5"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_E693AA57-FBAA-47E1-ACD5-CB153C31E729" source="_D2DBD73B-98F5-491E-BF54-70D3493B45D5" target="_ADA8A04D-F834-4CDF-831C-A77C263E5685">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_E693AA57-FBAA-47E1-ACD5-CB153C31E729.guard">
+                    <body>cancelled</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_F56F6ABF-3EED-4595-B983-E55B5991D9CF" source="_ADA8A04D-F834-4CDF-831C-A77C263E5685" target="_E0E9144E-A599-4D53-9E81-65EE723D4FE4"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_3DF17FD8-2144-41E8-B673-00A9089DDA61" source="_D2DBD73B-98F5-491E-BF54-70D3493B45D5" target="_F34D1B03-EC60-4DBB-AC3C-6D84AC33714B">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_3DF17FD8-2144-41E8-B673-00A9089DDA61.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_E0D2F57F-8CB5-42E3-812A-BDCD6959D766" source="_F34D1B03-EC60-4DBB-AC3C-6D84AC33714B" target="_C1AFB8C9-0035-4BD6-80E2-9E3B944640E5">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_E0D2F57F-8CB5-42E3-812A-BDCD6959D766.guard">
+                    <body>musician.shortcutsEnabled</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_D5B8DBD1-7570-446B-A0A2-EB48B8AE4113" source="_F34D1B03-EC60-4DBB-AC3C-6D84AC33714B" target="_6F591E71-E67A-46D3-98D2-D685F012E5A3">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_D5B8DBD1-7570-446B-A0A2-EB48B8AE4113.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_5B6665AE-8F4B-446A-8D14-4CD89A781D00" source="_C1AFB8C9-0035-4BD6-80E2-9E3B944640E5" target="_C02DAD1E-B72F-4C25-837A-DA2A1DB513D2"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_A2664386-104A-4B24-8570-92FACBD815B2" source="_C02DAD1E-B72F-4C25-837A-DA2A1DB513D2" target="_A9B4BB87-BE3E-45E0-BF43-BA1509D6CAE3"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_DE80C7A5-B278-4828-92AC-55049D05888C" source="_A9B4BB87-BE3E-45E0-BF43-BA1509D6CAE3" target="_E0E9144E-A599-4D53-9E81-65EE723D4FE4"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_8184827C-C7EF-457E-85CD-8DDA1D5E8058" source="_6F591E71-E67A-46D3-98D2-D685F012E5A3" target="_F14574A1-D240-472F-9512-5B4A6EE85829"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_16FE1E07-85E7-4363-8A5D-1A7D139B2433" source="_F14574A1-D240-472F-9512-5B4A6EE85829" target="_3EC3CFFD-6F62-4185-B79B-8E7C27680505"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_E7BD37D7-DA90-4A82-9082-82F947B5AD62" source="_3EC3CFFD-6F62-4185-B79B-8E7C27680505" target="_E0E9144E-A599-4D53-9E81-65EE723D4FE4"></edge>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_2849F793-4CB2-4307-BB4F-011D0F432CB4" name="Musician" represents="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487">
+                <node xmi:idref="_34FE8AB2-52D8-4BE8-962F-4044EC2BB965"></node>
+                <node xmi:idref="_1C954A8C-BC17-4131-932C-99F0D7B0F35A"></node>
+                <node xmi:idref="_D2DBD73B-98F5-491E-BF54-70D3493B45D5"></node>
+                <node xmi:idref="_ADA8A04D-F834-4CDF-831C-A77C263E5685"></node>
+                <node xmi:idref="_F34D1B03-EC60-4DBB-AC3C-6D84AC33714B"></node>
+                <node xmi:idref="_C1AFB8C9-0035-4BD6-80E2-9E3B944640E5"></node>
+                <node xmi:idref="_6F591E71-E67A-46D3-98D2-D685F012E5A3"></node>
+            </group>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_6F6691C1-8FE5-4300-903F-FDD9377126CF" name="SessionReady">
+                <node xmi:idref="_EA87F5AC-F972-476E-B443-9CF401A0D16F"></node>
+                <node xmi:idref="_C02DAD1E-B72F-4C25-837A-DA2A1DB513D2"></node>
+                <node xmi:idref="_F14574A1-D240-472F-9512-5B4A6EE85829"></node>
+                <node xmi:idref="_A9B4BB87-BE3E-45E0-BF43-BA1509D6CAE3"></node>
+                <node xmi:idref="_3EC3CFFD-6F62-4185-B79B-8E7C27680505"></node>
+                <node xmi:idref="_E0E9144E-A599-4D53-9E81-65EE723D4FE4"></node>
+            </group>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_C4BD570B-5183-42B7-A670-98FFBAC5BA53" name="">
+            <memberEnd xmi:idref="_401EDED7-1698-4539-8CF7-25026BA17C0A"></memberEnd>
+            <memberEnd xmi:idref="_A76C73BE-FD25-41D0-8BF4-E90D72DF8B2F"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_401EDED7-1698-4539-8CF7-25026BA17C0A" type="_AB340B5A-63A2-414A-AF9F-35FB228105F1"></ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_A68623E3-5781-4850-A9CA-972E821F287F" name="">
+            <memberEnd xmi:idref="_D79E3F62-CD70-4C8E-958E-643408F55562"></memberEnd>
+            <memberEnd xmi:idref="_E65CDA51-51F4-464D-AB68-7F218E620D45"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_D79E3F62-CD70-4C8E-958E-643408F55562" type="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></ownedEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_E65CDA51-51F4-464D-AB68-7F218E620D45" type="_119F885E-648A-46E6-A37F-646015399E02"></ownedEnd>
+        </packagedElement>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229.spec">
                 <language>OCL</language>
@@ -2033,6 +2217,18 @@
                 <body>self.signIn.musician.tunebook.tunes-&gt;includes(self.tune)</body>
             </specification>
         </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_63E721E0-1361-4962-AEBE-7A2AAAC4479E" constrainedElement="_98019D43-C306-49E9-8E10-86C3945019D9">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_63E721E0-1361-4962-AEBE-7A2AAAC4479E.spec">
+                <language>OCL</language>
+                <body>self.shortcuts()-&gt;isEmpty() or self.shortcuts() = self.onScreenControls()</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_434FD774-08F6-4AF3-A9F6-730BC02015C0" constrainedElement="_98019D43-C306-49E9-8E10-86C3945019D9">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_434FD774-08F6-4AF3-A9F6-730BC02015C0.spec">
+                <language>OCL</language>
+                <body>self.onScreenControls()-&gt;includesAll(self.shortcuts())</body>
+            </specification>
+        </ownedRule>
         <xmi:Extension extender="Axminster">
             <diagram xmi:id="_C6E69A91-3DCA-4B7B-8D23-870C8FA0A455" name="Domain Model" kind="ClassDiagram">
                 <member xmi:idref="_0B60B6DC-215A-456B-9343-99AF59687108"></member>
@@ -2047,6 +2243,7 @@
                 <member xmi:idref="_39CAB816-69C6-422C-B332-3CB9A46E4316"></member>
                 <member xmi:idref="_A8D4DCD8-12FD-485A-893C-F5724541AB64"></member>
                 <member xmi:idref="_DF40005E-C62E-4C64-8881-0FF54F558105"></member>
+                <member xmi:idref="_27B1A7E2-9A30-4D03-8F6F-42162712C92D"></member>
             </diagram>
             <diagram xmi:id="_9AFD627C-0953-449C-B3F9-E8F5EE98DAC5" name="UC01 — Register" kind="ActivityDiagram">
                 <member xmi:idref="_FA366E75-F3E5-4147-A72D-2BB53091F0F3"></member>
@@ -2062,6 +2259,7 @@
                 <member xmi:idref="_BF823D55-7770-488F-AAC2-E67BEE880300"></member>
                 <member xmi:idref="_DA175EFE-4F64-40D2-9303-30CC5F00D57C"></member>
                 <member xmi:idref="_FDB583A3-C680-4FD6-A641-28CDA4AA0B48"></member>
+                <member xmi:idref="_119F885E-648A-46E6-A37F-646015399E02"></member>
             </diagram>
             <diagram xmi:id="_D4B7CEBE-6433-4918-AD39-3A9012193316" name="Tunebook Management" kind="UseCaseDiagram">
                 <member xmi:idref="_ACCFB798-70F3-498E-8103-E3D3F2401003"></member>
@@ -2128,6 +2326,9 @@
                 <member xmi:idref="_A7089D7B-93FE-442A-AB3C-996523430E5E"></member>
                 <member xmi:idref="_90CE2A40-9D9A-49FC-B2B2-3E9911F0428F"></member>
                 <member xmi:idref="_228F560D-EDBB-4695-B4F1-EFA558445D73"></member>
+                <member xmi:idref="_53192547-67D6-4FD3-95B7-FF066686583F"></member>
+                <member xmi:idref="_AB340B5A-63A2-414A-AF9F-35FB228105F1"></member>
+                <member xmi:idref="_27B1A7E2-9A30-4D03-8F6F-42162712C92D"></member>
             </diagram>
             <diagram xmi:id="_4519C8F8-F515-49B7-A0A4-3CCBAAC349C5" name="UC03 — Add Tune to Tunebook" kind="ActivityDiagram">
                 <member xmi:idref="_59D3597E-8FB7-4A09-A3E4-6E9A8714B17B"></member>
@@ -2161,6 +2362,9 @@
             </diagram>
             <diagram xmi:id="_CA583ECA-7395-4B58-AB87-66C159B0E25A" name="UC04 — Import Tunebook from thesession.org" kind="ActivityDiagram">
                 <member xmi:idref="_2D0140FB-6F9E-4168-96B4-F59063C82F70"></member>
+            </diagram>
+            <diagram xmi:id="_746A8F51-D670-4E2C-A66A-11D4A87043F9" name="UC16 — Change Shortcut Preference" kind="ActivityDiagram">
+                <member xmi:idref="_FA82C190-6188-4F6D-BA48-14D84F497178"></member>
             </diagram>
         </xmi:Extension>
     </uml:Model>

@@ -40,5 +40,23 @@ module Authentication
         Authentication::Musician.new(username: "fiddler", credentials: "hashed-secret", tunebook: nil)
       end
     end
+
+    test "has Shortcuts enabled by default" do
+      assert Authentication::Musician.new(username: "fiddler", credentials: "hashed-secret").shortcuts_enabled?
+    end
+
+    test "enforces that shortcutsEnabled is a Boolean" do
+      [ nil, "false", 1 ].each do |value|
+        assert_raises(Authentication::ContractError) do
+          Authentication::Musician.new(username: "fiddler", credentials: "hashed-secret", shortcuts_enabled: value)
+        end
+      end
+    end
+
+    test "keeps its shortcut preference when its credentials change" do
+      musician = Authentication::Musician.new(username: "fiddler", credentials: "old", shortcuts_enabled: false)
+
+      assert_not musician.with_credentials("new").shortcuts_enabled?
+    end
   end
 end

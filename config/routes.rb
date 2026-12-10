@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   resource :credentials, only: %i[edit update]
   resource :account_deletion, only: %i[new create]
   resource :profile, only: %i[show update]
+  resource :shortcut_preference, only: %i[update]
   resource :tunebook, only: %i[show]
   resource :tunebook_import, only: %i[new create]
   resources :tunes, only: %i[new create edit update destroy]

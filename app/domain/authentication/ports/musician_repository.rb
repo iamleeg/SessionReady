@@ -25,6 +25,10 @@ module Authentication
         raise NotImplementedError
       end
 
+      def update_shortcuts_enabled(musician_id, enabled)
+        raise NotImplementedError
+      end
+
       def delete(musician_id)
         raise NotImplementedError
       end

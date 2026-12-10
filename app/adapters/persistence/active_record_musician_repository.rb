@@ -21,7 +21,8 @@ module Persistence
         m = MusicianRecord.create!(
           username: musician.username,
           credential_digest: musician.credentials,
-          dots_display_mode: musician.dots_display_mode
+          dots_display_mode: musician.dots_display_mode,
+          shortcuts_enabled: musician.shortcuts_enabled?
         )
         m.create_tunebook!
         m
@@ -49,6 +50,16 @@ module Persistence
 
       record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
       record.update!(dots_display_mode: mode)
+      to_domain(record)
+    end
+
+    def update_shortcuts_enabled(musician_id, enabled)
+      unless [ true, false ].include?(enabled)
+        raise Authentication::ContractError, "Invariant violated: Musician.shortcutsEnabled must be a Boolean"
+      end
+
+      record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
+      record.update!(shortcuts_enabled: enabled)
       to_domain(record)
     end
 
@@ -81,7 +92,8 @@ module Persistence
         username: record.username,
         credentials: record.credential_digest,
         tunebook: tunebook,
-        dots_display_mode: record.dots_display_mode
+        dots_display_mode: record.dots_display_mode,
+        shortcuts_enabled: record.shortcuts_enabled
       )
     end
   end

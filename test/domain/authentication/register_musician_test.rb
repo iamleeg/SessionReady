@@ -150,6 +150,26 @@ module Authentication
         assert_equal 0, @sign_in_repo.count
       end
 
+      test "enforces OCL postcondition contract when a broken repository disables Shortcuts for a new Musician" do
+        broken_musician_repo = Class.new(InMemoryMusicianRepository) do
+          def save(musician)
+            Authentication::Musician.new(
+              id: 99, username: musician.username, credentials: musician.credentials, shortcuts_enabled: false
+            )
+          end
+        end.new
+
+        context = Authentication::Contexts::RegisterMusicianContext.new(
+          musician_repository: broken_musician_repo,
+          sign_in_repository: @sign_in_repo,
+          credential_manager: @credential_manager
+        )
+
+        assert_raises(Authentication::ContractError) do
+          context.call(username: "fiddler", credentials: "secret123", credentials_confirmation: "secret123")
+        end
+      end
+
       test "enforces OCL postcondition contract when a broken repository returns a non-empty Tunebook" do
         broken_musician_repo = Class.new(InMemoryMusicianRepository) do
           def save(musician)

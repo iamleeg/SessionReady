@@ -12,8 +12,10 @@
   <section
     class="stand<%= " with-dots" if @disclosed_dots.present? %>"
     aria-labelledby="suggested-tune-title"
-    data-controller="practice-shortcuts"
-    data-action="keydown@window->practice-shortcuts#handleKeydown"
+    <% if @suggestion.shortcuts.any? %>
+      data-controller="practice-shortcuts"
+      data-action="keydown@window->practice-shortcuts#handleKeydown"
+    <% end %>
   >
     <div class="stage">
       <p class="teaser">Your next tune to practise:</p>
@@ -36,7 +38,7 @@
       <% end %>
 
       <div class="row">
-        <% if @suggested_tune.dots.present? %>
+        <% if @suggestion.on_screen_controls.include?(Practising::SuggestionAction::DISCLOSE_DOTS) %>
           <% dots_label, next_scope =
                case @disclosure_scope
                when Practising::DisclosureScope::PREVIEW then [ "Show the Rest", Practising::DisclosureScope::FULL ]
@@ -47,15 +49,13 @@
                       dots_path(tune_id: @suggested_tune.id, scope: next_scope),
                       class: "btn",
                       autofocus: controller_name == "dots",
-                      aria: { keyshortcuts: "d" },
-                      data: { practice_shortcuts_target: "action", shortcut: "d" } %>
+                      **shortcut_attributes(@suggestion, Practising::SuggestionAction::DISCLOSE_DOTS, "d") %>
         <% end %>
-        <% if @musician.tunebook.tunes.size > 1 %>
+        <% if @suggestion.on_screen_controls.include?(Practising::SuggestionAction::SKIP) %>
           <%= button_to "Skip",
                         skip_path(tune_id: @suggested_tune.id),
                         method: :post,
-                        aria: { keyshortcuts: "s" },
-                        data: { practice_shortcuts_target: "action", shortcut: "s" } %>
+                        **shortcut_attributes(@suggestion, Practising::SuggestionAction::SKIP, "s") %>
         <% end %>
       </div>
 
@@ -83,14 +83,12 @@
                       practice_path(tune_id: @suggested_tune.id),
                       method: :post,
                       class: "primary",
-                      aria: { keyshortcuts: "Space" },
-                      data: { practice_shortcuts_target: "action", shortcut: "Space" } %>
+                      **shortcut_attributes(@suggestion, Practising::SuggestionAction::RECORD_PRACTICE, "Space") %>
         <% Music::Tune::CONFIDENCE_LABELS.each do |level, label| %>
           <%= button_to practice_path(tune_id: @suggested_tune.id, confidence: level),
                         method: :post,
                         class: "conf",
-                        aria: { keyshortcuts: level.to_s },
-                        data: { practice_shortcuts_target: "action", shortcut: level.to_s } do %>
+                        **shortcut_attributes(@suggestion, Practising::SuggestionAction::RECORD_CONFIDENCE, level.to_s) do %>
             <%= confidence_pips(level) %><span><span class="visually-hidden">Confidence <%= level %> — </span><%= label %></span>
           <% end %>
         <% end %>

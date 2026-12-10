@@ -21,7 +21,7 @@ class DotsController < ApplicationController
         return
       end
 
-      @suggested_tune = tune
+      suggest(tune)
       @disclosure_scope = nil
       @disclosed_dots = nil
       render "suggestions/show"
@@ -32,12 +32,19 @@ class DotsController < ApplicationController
       tune_id: tune_id,
       scope: scope
     )
-    @suggested_tune = result.tune
+    suggest(result.tune)
     @disclosure_scope = result.scope
     @disclosed_dots = result.dots
     @renderable_abc = result.renderable_abc
     render "suggestions/show"
   rescue ArgumentError, Practising::ContractError
     redirect_to suggestion_path
+  end
+
+  private
+
+  def suggest(tune)
+    @suggestion = Practising::Suggestion.new(sign_in: current_sign_in, tune: tune)
+    @suggested_tune = tune
   end
 end
