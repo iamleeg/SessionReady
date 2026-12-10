@@ -108,6 +108,15 @@ module Web
       )
     end
 
+    def self.import_tunebook_from_the_session(session: nil)
+      Music::Contexts::ImportTunebookFromTheSessionContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        tunebook_repository: tunebook_repository,
+        catalog: the_session_catalog,
+        abc_parser: abc_parser
+      )
+    end
+
     def self.view_tunebook(session: nil)
       Music::Contexts::ViewTunebookContext.new(
         sign_in_repository: sign_in_repository(session: session),
@@ -119,6 +128,14 @@ module Web
       Music::Contexts::RemoveTuneFromTunebookContext.new(
         sign_in_repository: sign_in_repository(session: session),
         tunebook_repository: tunebook_repository
+      )
+    end
+
+    def self.update_tune(session: nil)
+      Music::Contexts::UpdateTuneContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        tunebook_repository: tunebook_repository,
+        abc_parser: abc_parser
       )
     end
 

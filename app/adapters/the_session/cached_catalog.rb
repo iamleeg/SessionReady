@@ -25,5 +25,9 @@ module TheSession
 
       result
     end
+
+    def fetch_member_tunebook(member_id)
+      @http_client.fetch_member_tunebook(member_id)
+    end
   end
 end

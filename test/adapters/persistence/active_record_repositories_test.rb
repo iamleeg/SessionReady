@@ -178,5 +178,34 @@ module Persistence
       assert tunebook_repo.remove_tune(m1.tunebook.id, tune.id)
       assert_equal [], tunebook_repo.find_by_id(m1.tunebook.id).tunes
     end
+
+    test "updates a Tune's metadata and Dots while preserving Last Practiced and Confidence" do
+      tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
+      saved = @musician_repo.save(Authentication::Musician.new(username: "editor", credentials: "digest"))
+      tune = tunebook_repo.add_tune(
+        saved.tunebook.id,
+        Music::Tune.new(title: "Old Title", last_practiced: "2026-12-01T10:00:00Z", confidence: 2)
+      )
+
+      updated = tunebook_repo.update_tune(
+        saved.tunebook.id,
+        Music::Tune.new(
+          id: tune.id,
+          title: "New Title",
+          key_tonic: "G",
+          key_mode: "major",
+          tune_type: "jig",
+          beats_per_bar: 6,
+          beat_unit: 8,
+          length: 32,
+          dots: nil
+        )
+      )
+
+      assert_equal "New Title", updated.title
+      assert_equal "G", updated.key_tonic
+      assert_equal "2026-12-01T10:00:00Z", updated.last_practiced
+      assert_equal 2, updated.confidence
+    end
   end
 end

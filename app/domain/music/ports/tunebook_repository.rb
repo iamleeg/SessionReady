@@ -22,6 +22,10 @@ module Music
       def remove_tune(tunebook_id, tune_id)
         raise NotImplementedError
       end
+
+      def update_tune(tunebook_id, tune)
+        raise NotImplementedError
+      end
     end
   end
 end

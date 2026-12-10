@@ -26,6 +26,74 @@ class TunesController < ApplicationController
     end
   end
 
+  def edit
+    unless current_sign_in
+      redirect_to root_path
+      return
+    end
+
+    tune_id = Integer(params[:id], 10)
+    @tune = current_musician.tunebook.tunes.find { |t| t.id == tune_id }
+    unless @tune
+      redirect_to tunebook_path
+      return
+    end
+
+    @form = form_from_tune(@tune)
+  rescue ArgumentError
+    redirect_to tunebook_path
+  end
+
+  def update
+    unless current_sign_in
+      redirect_to root_path
+      return
+    end
+
+    tune_id = Integer(params[:id], 10)
+    @tune = current_musician.tunebook.tunes.find { |t| t.id == tune_id }
+    unless @tune
+      redirect_to tunebook_path
+      return
+    end
+
+    length_preset = params[:length_preset].to_s
+    effective_length = length_preset == "custom" ? params[:custom_length] : length_preset
+
+    @form = {
+      title: params[:title],
+      key_tonic: params[:key_tonic],
+      key_mode: params[:key_mode],
+      tune_type: params[:tune_type],
+      beats_per_bar: params[:beats_per_bar],
+      beat_unit: params[:beat_unit],
+      length_preset: length_preset,
+      custom_length: params[:custom_length],
+      abc_notation: params[:abc_notation]
+    }
+
+    result = Web::Container.update_tune(session: session).call(
+      tune_id: tune_id,
+      title: params[:title],
+      key_tonic: params[:key_tonic],
+      key_mode: params[:key_mode],
+      tune_type: params[:tune_type],
+      beats_per_bar: params[:beats_per_bar],
+      beat_unit: params[:beat_unit],
+      length: effective_length,
+      abc_notation: params[:abc_notation]
+    )
+
+    if result.success?
+      redirect_to tunebook_path, notice: "Updated '#{result.tune.title}'."
+    else
+      @error_message = result.error_message
+      render :edit, status: :unprocessable_entity
+    end
+  rescue ArgumentError, Music::ContractError
+    redirect_to tunebook_path
+  end
+
   def destroy
     unless current_sign_in
       redirect_to root_path
@@ -135,5 +203,19 @@ class TunesController < ApplicationController
       custom_length: custom_length,
       dots: attrs[:dots]
     }
+  end
+
+  def form_from_tune(tune)
+    base = form_from_derived(
+      title: tune.title,
+      key_tonic: tune.key_tonic,
+      key_mode: tune.key_mode,
+      tune_type: tune.tune_type,
+      beats_per_bar: tune.beats_per_bar,
+      beat_unit: tune.beat_unit,
+      length: tune.length,
+      dots: tune.dots
+    )
+    base.merge(abc_notation: tune.dots)
   end
 end

@@ -42,6 +42,34 @@ module Music
         tune
       end
 
+      def duplicate_title_for_other_tune?(tune_id, title)
+        tunes.any? { |t| t.id != tune_id && t.title == title }
+      end
+
+      # Enforces Tunebook::updateTune OCL pre and postconditions:
+      # - pre:  tune.title.size() > 0 and no other Tune in Tunebook shares tune.title
+      # - post: result.title = tune.title and result.lastPracticed = existing.lastPracticed
+      #         and result.confidence = existing.confidence
+      def update_tune(existing_tune, updated_tune)
+        unless existing_tune.is_a?(Music::Tune) && tunes.any? { |t| t.id == existing_tune.id }
+          raise ContractError, "Precondition violated: Tunebook must contain the Tune to be updated"
+        end
+
+        if duplicate_title_for_other_tune?(existing_tune.id, updated_tune.title)
+          raise ContractError, "Precondition violated: Tunebook.tunes->isUnique(t | t.title)"
+        end
+
+        saved = @tunebook_repository.update_tune(id, updated_tune)
+        unless saved.is_a?(Music::Tune) &&
+               saved.title == updated_tune.title &&
+               saved.last_practiced == existing_tune.last_practiced &&
+               saved.confidence == existing_tune.confidence
+          raise ContractError, "Postcondition violated: updated Tune must preserve Last Practiced and Confidence"
+        end
+
+        saved
+      end
+
       private
 
       def check_postconditions!(saved_tune, expected_title)

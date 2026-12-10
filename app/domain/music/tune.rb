@@ -36,6 +36,11 @@ module Music
       check_invariants!
     end
 
+    def title_only?
+      key_tonic.nil? && key_mode.nil? && tune_type.nil? &&
+        beats_per_bar.nil? && beat_unit.nil? && length.nil? && dots.nil?
+    end
+
     private
 
     # OCL invariants from SessionReady model (Music::Tune):

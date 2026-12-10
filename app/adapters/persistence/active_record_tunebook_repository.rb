@@ -76,6 +76,25 @@ module Persistence
       deleted_count > 0
     end
 
+    def update_tune(tunebook_id, tune)
+      raise Music::ContractError, "Expected a Music::Tune" unless tune.is_a?(Music::Tune)
+
+      tune_record = TuneRecord.find_by!(tunebook_id: tunebook_id, id: tune.id)
+      tune_record.update!(
+        title: tune.title,
+        key_tonic: tune.key_tonic,
+        key_mode: tune.key_mode,
+        tune_type: tune.tune_type,
+        beats_per_bar: tune.beats_per_bar,
+        beat_unit: tune.beat_unit,
+        length: tune.length,
+        dots: tune.dots
+      )
+      tune_to_domain(tune_record)
+    rescue ActiveRecord::RecordNotUnique
+      raise Music::ContractError, "Invariant violated: Tunebook.tunes->isUnique(t | t.title)"
+    end
+
     private
 
     def to_domain(record)

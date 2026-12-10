@@ -1,0 +1,33 @@
+<h1>Import Tunebook from thesession.org</h1>
+
+<% if @error_message.present? %>
+  <p role="alert"><%= @error_message %></p>
+<% end %>
+
+<%= form_with url: tunebook_import_path, method: :post, local: true, data: { turbo: false } do %>
+  <div>
+    <%= label_tag :source, "thesession.org Member ID or Tunebook URL" %>
+    <%= text_field_tag :source, @source, placeholder: "https://thesession.org/members/56194/tunebook" %>
+  </div>
+  <div>
+    <%= submit_tag "Find Tunebook" %>
+    <%= link_to "Cancel", tunebook_path %>
+  </div>
+<% end %>
+
+<% if @member_id.present? %>
+  <section aria-label="Confirm Tunebook import" data-testid="tunebook-import-preview">
+    <p>
+      Found <strong><%= @tune_count %> <%= "tune".pluralize(@tune_count) %></strong>
+      in thesession.org tunebook #<%= @member_id %>.
+    </p>
+    <%= form_with url: tunebook_import_path, method: :post, local: true, data: { turbo: false } do %>
+      <%= hidden_field_tag :confirm_member_id, @member_id %>
+      <% Array(@tune_ids).each do |tid| %>
+        <%= hidden_field_tag "tune_ids[]", tid %>
+      <% end %>
+      <%= submit_tag "Import Tunes" %>
+      <%= link_to "Cancel", tunebook_path %>
+    <% end %>
+  </section>
+<% end %>

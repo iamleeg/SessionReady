@@ -6,7 +6,7 @@
 
 <section>
   <h2>Import from thesession.org</h2>
-  <%= form_with url: tunes_path, method: :post, local: true do %>
+  <%= form_with url: tunes_path, method: :post, local: true, data: { turbo: false } do %>
     <%= hidden_field_tag :source, "thesession" %>
     <div>
       <%= label_tag :thesession_url, "thesession.org URL" %>

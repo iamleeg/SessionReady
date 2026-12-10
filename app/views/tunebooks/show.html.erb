@@ -2,7 +2,10 @@
 
 <h1>Tunebook</h1>
 
-<p><%= link_to "Add Tune", new_tune_path %></p>
+<p>
+  <%= link_to "Add Tune", new_tune_path %> |
+  <%= link_to "Import Tunebook from thesession.org", new_tunebook_import_path %>
+</p>
 
 <% if @result.empty_tunebook? %>
   <p>Your Tunebook is empty. <%= link_to "Add a Tune", new_tune_path %> manually, by ABC Notation, or import from thesession.org to get started.</p>
@@ -70,6 +73,7 @@
           <td data-testid="tune-last-practiced"><%= format_practice_date(tune.last_practiced) %></td>
           <td data-testid="tune-confidence"><%= tune.confidence ? "#{tune.confidence} (#{Music::Tune::CONFIDENCE_LABELS.fetch(tune.confidence)})" : "" %></td>
           <td>
+            <%= link_to "Edit", edit_tune_path(tune.id) %>
             <details class="inline-remove" data-testid="remove-tune-controls">
               <summary>Remove&hellip;</summary>
               <div class="inline-remove-confirm">

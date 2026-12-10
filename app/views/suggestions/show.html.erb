@@ -3,7 +3,7 @@
 <h1>Suggested Tune</h1>
 
 <% if @empty_tunebook %>
-  <p>Your Tunebook is empty. <%= link_to "Add Tune", new_tune_path %> manually, by ABC Notation, or import from thesession.org to start practising.</p>
+  <p>Your Tunebook is empty. <%= link_to "Add Tune", new_tune_path %> manually, by ABC Notation, or <%= link_to "import from thesession.org", new_tunebook_import_path %> to start practising.</p>
 <% else %>
   <h2 data-testid="suggested-tune-title"><%= @suggested_tune.title %></h2>
 
