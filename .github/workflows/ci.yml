@@ -121,4 +121,4 @@ jobs:
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
         # Scenarios tagged @javascript use the Chrome that GitHub's runners come with.
-        run: bin/rails db:test:prepare && bin/cucumber
+        run: bin/rails db:test:prepare && bundle exec cucumber
