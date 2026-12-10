@@ -16,21 +16,37 @@ module Practising
       end
 
       # Returns [selected_tune, history_reset_needed]
-      def select_weighted_tune(excluding_ids: [])
-        raise ContractError, "Cannot select a Tune from an empty Tunebook" if empty?
+      # Enforces OCL pre/postconditions on PracticeCandidatePool::selectWeightedTune:
+      # - pre:  tunebook.tunes->notEmpty()
+      # - post: tunebook.tunes->includes(result) and
+      #         ((tunebook.tunes->size() > 1 and not lastSuggested.oclIsUndefined()) implies result <> lastSuggested)
+      def select_weighted_tune(excluding_ids: [], last_suggested_id: excluding_ids.last)
+        raise ContractError, "Precondition violated: tunebook.tunes->notEmpty()" if empty?
 
         excluded = excluding_ids.to_set
         unsuggested = tunes.reject { |t| excluded.include?(t.id) }
 
         if unsuggested.empty?
-          candidates = tunes
+          candidates =
+            if tunes.size > 1 && !last_suggested_id.nil?
+              tunes.reject { |t| t.id == last_suggested_id }
+            else
+              tunes
+            end
+          candidates = tunes if candidates.empty?
           reset_needed = true
         else
           candidates = unsuggested
           reset_needed = false
         end
 
-        [ weighted_pick(candidates), reset_needed ]
+        selected = weighted_pick(candidates)
+
+        if tunes.size > 1 && !last_suggested_id.nil? && selected.id == last_suggested_id
+          raise ContractError, "Postcondition violated: result <> lastSuggested when Tunebook has > 1 Tune"
+        end
+
+        [ selected, reset_needed ]
       end
 
       def weight_for(tune)

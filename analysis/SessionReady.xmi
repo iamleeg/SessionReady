@@ -1114,7 +1114,32 @@
         </packagedElement>
         <packagedElement xmi:type="uml:Package" xmi:id="_9748B04B-287E-4496-A8CF-158510463045" name="Practising">
             <packagedElement xmi:type="uml:Package" xmi:id="_BB6C0F42-0796-4E38-8D16-8FFB525C196B" name="Roles">
-                <packagedElement xmi:type="uml:Interface" xmi:id="_25B513A9-CCA6-4FEE-BDE1-15776C2F4766" name="PracticeCandidatePool"></packagedElement>
+                <packagedElement xmi:type="uml:Interface" xmi:id="_25B513A9-CCA6-4FEE-BDE1-15776C2F4766" name="PracticeCandidatePool">
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_20AB4B33-1AC9-47E9-A485-E8516FCCC6F0" name="selectWeightedTune">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_433BA2C4-26A7-4F85-8D07-9F08E714FB20" name="tunebook" type="_23506871-E6CA-4AF9-839D-03697D1F7CA1"></ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_05E3EED9-F3E0-489A-87A8-BAC0AA6A8243" name="excluding" type="_11836FB8-F305-4136-9CCB-0C11EA5A4B8C">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_05E3EED9-F3E0-489A-87A8-BAC0AA6A8243.lower" value="0"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_05E3EED9-F3E0-489A-87A8-BAC0AA6A8243.upper" value="*"></upperValue>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_D6334215-36F8-4054-AFC0-D754EB06107C" name="lastSuggested" type="_11836FB8-F305-4136-9CCB-0C11EA5A4B8C">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_D6334215-36F8-4054-AFC0-D754EB06107C.lower" value="0"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_D6334215-36F8-4054-AFC0-D754EB06107C.upper" value="1"></upperValue>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_20AB4B33-1AC9-47E9-A485-E8516FCCC6F0.return" type="_11836FB8-F305-4136-9CCB-0C11EA5A4B8C" direction="return"></ownedParameter>
+                        <precondition xmi:type="uml:Constraint" xmi:id="_90A890E6-B91D-47FE-AF9E-85B17E95F2B3" constrainedElement="_25B513A9-CCA6-4FEE-BDE1-15776C2F4766">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_90A890E6-B91D-47FE-AF9E-85B17E95F2B3.spec">
+                                <language>OCL</language>
+                                <body>tunebook.tunes-&gt;notEmpty()</body>
+                            </specification>
+                        </precondition>
+                        <postcondition xmi:type="uml:Constraint" xmi:id="_EF41365E-B5D1-444B-AEE7-1ECD3CF83D03" constrainedElement="_25B513A9-CCA6-4FEE-BDE1-15776C2F4766">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_EF41365E-B5D1-444B-AEE7-1ECD3CF83D03.spec">
+                                <language>OCL</language>
+                                <body>tunebook.tunes-&gt;includes(result) and ((tunebook.tunes-&gt;size() &gt; 1 and not lastSuggested.oclIsUndefined()) implies result &lt;&gt; lastSuggested)</body>
+                            </specification>
+                        </postcondition>
+                    </ownedOperation>
+                </packagedElement>
                 <packagedElement xmi:type="uml:Interface" xmi:id="_F0BD3CFB-2DDE-4FF4-828C-0C4CD4C8839A" name="SuggestionHistory"></packagedElement>
                 <packagedElement xmi:type="uml:Interface" xmi:id="_8BB0CE82-EBA2-49CB-8E36-E5309A34FADF" name="PracticedTune">
                     <ownedOperation xmi:type="uml:Operation" xmi:id="_7708BA57-D799-46C2-A724-262E65C455C1" name="recordPractice">
@@ -1178,7 +1203,7 @@
             <node xmi:type="uml:OpaqueAction" xmi:id="_52AE8E42-EE97-424B-96D4-237169057BD9" name="Open default Suggestion view"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_DB9B1B0B-2FE6-4144-A8AE-24803D4384F9" name="Invite Musician to add Tunes (UC03) or import from thesession.org (UC04)"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_DC31BB39-7245-4918-A857-595CD1547281" name="Filter out Tunes already suggested in current SignIn"></node>
-            <node xmi:type="uml:OpaqueAction" xmi:id="_A2F5CB9A-1FD1-4D31-B8DD-CED2E34F5107" name="Use full Tunebook as candidate pool"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_A2F5CB9A-1FD1-4D31-B8DD-CED2E34F5107" name="Reset candidate pool (exclude previously suggested Tune if Tunebook has &gt; 1 Tune)"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_260DC7C1-5E64-4ADD-B0E0-7E8CCFD75E52" name="Select Tune at random weighted by older Last Practiced and lower Confidence"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_85523B59-F655-4DFF-AEC3-D3D0B3F5E13B" name="Record Tune in current SignIn suggestion history"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_6F5F5388-2509-49CD-BE9C-B953160CCE15" name="Display Title, Key Signature, Type/Time signature, Last Practiced, and Confidence if known (hide Dots)"></node>

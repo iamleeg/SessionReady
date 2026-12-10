@@ -28,8 +28,9 @@ done. SessionReady updates the Tune's Last Practiced, then suggests another Tune
   Tune's Confidence (replacing any previous Confidence); the flow resumes at
   step 3.
 - **A2 — No unsuggested Tunes remain** (at step 3): if every Tune in the
-  Tunebook has already been suggested in the current SignIn, the system suggests a previously
-  suggested Tune.
+  Tunebook has already been suggested in the current SignIn, the system suggests
+  a previously suggested Tune, always avoiding the immediately
+  previously-suggested Tune unless the Tunebook contains only one Tune.
 
 ## Postconditions
 - The practiced Tune's Last Practiced is updated, and its Confidence is updated if one was given.

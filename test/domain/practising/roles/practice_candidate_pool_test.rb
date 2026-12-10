@@ -52,15 +52,42 @@ module Practising
         refute reset_needed
       end
 
-      test "falls back to full Tunebook and signals reset_needed when all Tunes have been suggested" do
+      test "resets candidate pool when all Tunes have been suggested and never repeats the last suggested Tune if Tunebook has > 1 Tune" do
         tune_a = Music::Tune.new(id: 1, title: "Tune A")
         tune_b = Music::Tune.new(id: 2, title: "Tune B")
         tunebook = Music::Tunebook.new(id: 1, tunes: [ tune_a, tune_b ])
+
+        20.times do |seed|
+          pool = PracticeCandidatePool.new(tunebook, rng: Random.new(seed), now: @now)
+          selected, reset_needed = pool.select_weighted_tune(excluding_ids: [ 1, 2 ])
+          assert_equal tune_a, selected, "Expected Tune A instead of repeating last suggested Tune B"
+          assert reset_needed
+        end
+      end
+
+      test "avoids repeating the last suggested Tune on wrap-around in a 3-Tune Tunebook" do
+        tune_a = Music::Tune.new(id: 1, title: "Tune A")
+        tune_b = Music::Tune.new(id: 2, title: "Tune B")
+        tune_c = Music::Tune.new(id: 3, title: "Tune C")
+        tunebook = Music::Tunebook.new(id: 1, tunes: [ tune_a, tune_b, tune_c ])
+
+        50.times do |seed|
+          pool = PracticeCandidatePool.new(tunebook, rng: Random.new(seed), now: @now)
+          selected, reset_needed = pool.select_weighted_tune(excluding_ids: [ 1, 2, 3 ])
+          assert_includes [ tune_a, tune_b ], selected
+          assert_not_equal tune_c, selected
+          assert reset_needed
+        end
+      end
+
+      test "allows repeating the single Tune when the Tunebook contains only one Tune" do
+        only_tune = Music::Tune.new(id: 1, title: "Only Tune")
+        tunebook = Music::Tunebook.new(id: 1, tunes: [ only_tune ])
         pool = PracticeCandidatePool.new(tunebook, rng: Random.new(42), now: @now)
 
-        selected, reset_needed = pool.select_weighted_tune(excluding_ids: [ 1, 2 ])
+        selected, reset_needed = pool.select_weighted_tune(excluding_ids: [ 1 ])
 
-        assert_includes [ tune_a, tune_b ], selected
+        assert_equal only_tune, selected
         assert reset_needed
       end
 

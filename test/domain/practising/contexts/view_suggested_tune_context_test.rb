@@ -129,7 +129,53 @@ module Practising
 
         fourth = context.call.tune.id
         assert_includes [ 1, 2, 3 ], fourth
+        assert_not_equal first_cycle.last, fourth
         assert_equal [ fourth ], @history_repo.suggested_tune_ids(10)
+      end
+
+      test "strictly alternates between two Tunes in a 2-Tune Tunebook" do
+        tunes = [
+          Music::Tune.new(id: 1, title: "The Kesh Jig"),
+          Music::Tune.new(id: 2, title: "Cooley's")
+        ]
+        musician = Authentication::Musician.new(
+          id: 1,
+          username: "fiddler",
+          credentials: "hash",
+          tunebook: Music::Tunebook.new(id: 1, tunes: tunes)
+        )
+        sign_in_repo = InMemorySignInRepository.new(Authentication::SignIn.new(id: 10, musician: musician))
+        context = ViewSuggestedTuneContext.new(
+          sign_in_repository: sign_in_repo,
+          suggestion_history_repository: @history_repo,
+          rng: Random.new(42),
+          clock: @clock
+        )
+
+        sequence = 6.times.map { context.call.tune.id }
+        sequence.each_cons(2) do |prev_id, next_id|
+          assert_not_equal prev_id, next_id, "Expected 2-Tune Tunebook to alternate, got #{sequence.inspect}"
+        end
+      end
+
+      test "repeats the single Tune when the Tunebook contains only one Tune" do
+        only_tune = Music::Tune.new(id: 1, title: "The Kesh Jig")
+        musician = Authentication::Musician.new(
+          id: 1,
+          username: "fiddler",
+          credentials: "hash",
+          tunebook: Music::Tunebook.new(id: 1, tunes: [ only_tune ])
+        )
+        sign_in_repo = InMemorySignInRepository.new(Authentication::SignIn.new(id: 10, musician: musician))
+        context = ViewSuggestedTuneContext.new(
+          sign_in_repository: sign_in_repo,
+          suggestion_history_repository: @history_repo,
+          rng: Random.new(42),
+          clock: @clock
+        )
+
+        assert_equal 1, context.call.tune.id
+        assert_equal 1, context.call.tune.id
       end
     end
   end
