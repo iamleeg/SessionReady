@@ -2,7 +2,7 @@
 
 <h1>Suggested Tune</h1>
 
-<% if @result.empty_tunebook? %>
+<% if @empty_tunebook %>
   <p>Your Tunebook is empty. <%= link_to "Add Tune", new_tune_path %> manually, by ABC Notation, or import from thesession.org to start practising.</p>
 <% else %>
   <h2 data-testid="suggested-tune-title"><%= @suggested_tune.title %></h2>
@@ -56,6 +56,45 @@
                       data: { practice_shortcuts_target: "action", shortcut: "s" } %>
       </div>
     <% end %>
-    <p><small>Keyboard shortcuts: <kbd>Space</kbd> to record practice complete, <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to record with Confidence<% if @musician.tunebook.tunes.size > 1 %>, <kbd>s</kbd> to skip<% end %>.</small></p>
+
+    <% if @suggested_tune.dots.present? %>
+      <div>
+        <% if @disclosure_scope.nil? %>
+          <%= link_to "Show Dots",
+                      dots_path(tune_id: @suggested_tune.id, scope: Practising::DisclosureScope::PREVIEW),
+                      aria: { keyshortcuts: "d" },
+                      data: { practice_shortcuts_target: "action", shortcut: "d" } %>
+        <% elsif @disclosure_scope == Practising::DisclosureScope::PREVIEW %>
+          <%= link_to "Show the Rest",
+                      dots_path(tune_id: @suggested_tune.id, scope: Practising::DisclosureScope::FULL),
+                      aria: { keyshortcuts: "d" },
+                      data: { practice_shortcuts_target: "action", shortcut: "d" } %>
+        <% elsif @disclosure_scope == Practising::DisclosureScope::FULL %>
+          <%= link_to "Hide Dots",
+                      dots_path(tune_id: @suggested_tune.id, scope: "hidden"),
+                      aria: { keyshortcuts: "d" },
+                      data: { practice_shortcuts_target: "action", shortcut: "d" } %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <p><small>Keyboard shortcuts: <kbd>Space</kbd> to record practice complete, <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to record with Confidence<% if @musician.tunebook.tunes.size > 1 %>, <kbd>s</kbd> to skip<% end %><% if @suggested_tune.dots.present? %>, <kbd>d</kbd> to cycle dots<% end %>.</small></p>
   </section>
+
+  <% if @disclosed_dots.present? %>
+    <section aria-label="Disclosed Dots">
+      <% if @musician.dots_display_mode == "sheet_music" %>
+        <div
+          data-controller="abc-renderer"
+          data-abc-renderer-abc-value="<%= @renderable_abc %>"
+          data-testid="sheet-music-score"
+        >
+          <div data-abc-renderer-target="canvas"></div>
+          <pre data-abc-renderer-target="fallback" data-testid="disclosed-dots"><%= @disclosed_dots %></pre>
+        </div>
+      <% else %>
+        <pre data-testid="disclosed-dots"><%= @disclosed_dots %></pre>
+      <% end %>
+    </section>
+  <% end %>
 <% end %>

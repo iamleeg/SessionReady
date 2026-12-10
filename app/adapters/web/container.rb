@@ -65,6 +65,13 @@ module Web
       )
     end
 
+    def self.update_profile_preferences(session: nil)
+      Authentication::Contexts::UpdateProfilePreferencesContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        musician_repository: musician_repository
+      )
+    end
+
     def self.abc_parser
       Abc::SubprocessAbcParser.new
     end
@@ -122,6 +129,13 @@ module Web
 
     def self.skip_suggested_tune(session:)
       Practising::Contexts::SkipSuggestedTuneContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        suggestion_history_repository: suggestion_history_repository(session: session)
+      )
+    end
+
+    def self.disclose_dots(session:)
+      Practising::Contexts::DiscloseDotsContext.new(
         sign_in_repository: sign_in_repository(session: session),
         suggestion_history_repository: suggestion_history_repository(session: session)
       )

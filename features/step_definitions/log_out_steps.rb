@@ -9,6 +9,7 @@ Given("I am signed in as {string} with password {string}") do |username, passwor
 end
 
 When("I ask to sign out") do
+  click_link "Profile"
   click_button "Log Out"
 end
 

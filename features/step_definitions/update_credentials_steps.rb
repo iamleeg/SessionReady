@@ -1,4 +1,5 @@
 When("I ask to update my credentials") do
+  click_link "Profile"
   click_link "Update Credentials"
 end
 

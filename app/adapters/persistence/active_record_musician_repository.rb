@@ -20,7 +20,8 @@ module Persistence
       record = ActiveRecord::Base.transaction do
         m = MusicianRecord.create!(
           username: musician.username,
-          credential_digest: musician.credentials
+          credential_digest: musician.credentials,
+          dots_display_mode: musician.dots_display_mode
         )
         m.create_tunebook!
         m
@@ -38,6 +39,16 @@ module Persistence
 
       record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
       record.update!(credential_digest: new_credentials)
+      to_domain(record)
+    end
+
+    def update_dots_display_mode(musician_id, mode)
+      unless Authentication::DotsDisplayMode.valid?(mode)
+        raise Authentication::ContractError, "Invariant violated: Musician.dotsDisplayMode must be a valid DotsDisplayMode"
+      end
+
+      record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
+      record.update!(dots_display_mode: mode)
       to_domain(record)
     end
 
@@ -69,7 +80,8 @@ module Persistence
         id: record.id,
         username: record.username,
         credentials: record.credential_digest,
-        tunebook: tunebook
+        tunebook: tunebook,
+        dots_display_mode: record.dots_display_mode
       )
     end
   end

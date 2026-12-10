@@ -7,6 +7,7 @@ class SuggestionsController < ApplicationController
 
     @musician = current_musician
     @result = Web::Container.view_suggested_tune(session: session).call
+    @empty_tunebook = @result.empty_tunebook?
     @suggested_tune = @result.tune if @result.success?
   end
 end

@@ -16,9 +16,11 @@ Rails.application.routes.draw do
   resource :sign_in, only: %i[new create destroy]
   resource :credentials, only: %i[edit update]
   resource :account_deletion, only: %i[new create]
+  resource :profile, only: %i[show update]
   resource :tunebook, only: %i[show]
   resources :tunes, only: %i[new create]
   resource :suggestion, only: %i[show]
+  resource :dots, only: %i[show]
   resource :practice, only: %i[create]
   resource :skip, only: %i[create]
 end

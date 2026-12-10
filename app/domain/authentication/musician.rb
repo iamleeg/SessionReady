@@ -1,12 +1,13 @@
 module Authentication
   class Musician
-    attr_reader :id, :username, :credentials, :tunebook
+    attr_reader :id, :username, :credentials, :tunebook, :dots_display_mode
 
-    def initialize(username:, credentials:, tunebook: Music::Tunebook.new, id: nil)
+    def initialize(username:, credentials:, tunebook: Music::Tunebook.new, dots_display_mode: DotsDisplayMode::DEFAULT, id: nil)
       @id = id
       @username = username
       @credentials = credentials
       @tunebook = tunebook
+      @dots_display_mode = dots_display_mode
       check_invariants!
     end
 
@@ -15,7 +16,8 @@ module Authentication
         id: id,
         username: username,
         credentials: new_credentials,
-        tunebook: tunebook
+        tunebook: tunebook,
+        dots_display_mode: dots_display_mode
       )
     end
 
@@ -36,6 +38,10 @@ module Authentication
 
       unless tunebook.is_a?(Music::Tunebook)
         raise ContractError, "Invariant violated: Musician must own a Music::Tunebook"
+      end
+
+      unless DotsDisplayMode.valid?(dots_display_mode)
+        raise ContractError, "Invariant violated: Musician.dotsDisplayMode must be a valid DotsDisplayMode"
       end
     end
   end

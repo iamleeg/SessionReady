@@ -1,4 +1,5 @@
 When("I ask to delete my account") do
+  click_link "Profile"
   click_link "Delete Account"
 end
 

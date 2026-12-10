@@ -1,0 +1,81 @@
+require "test_helper"
+
+module Practising
+  module Roles
+    class NotatedTuneTest < ActiveSupport::TestCase
+      test "extracts the first four bars for preview scope" do
+        tune = Music::Tune.new(
+          id: 1,
+          title: "The Kesh Jig",
+          key_tonic: "G",
+          key_mode: "major",
+          beats_per_bar: 6,
+          beat_unit: 8,
+          dots: "G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|ABA ABd|edd gdB|AGF G3|"
+        )
+        role = NotatedTune.new(tune)
+
+        preview = role.disclose_dots(scope: DisclosureScope::PREVIEW)
+
+        assert_equal "G3 GAB|ABA ABd|edd gdd|edB dBA|", preview
+      end
+
+      test "preserves ABC headers and leading repeat barlines in four-bar preview" do
+        abc = <<~ABC
+          X:1
+          T:The Kesh Jig
+          M:6/8
+          K:Gmaj
+          |:G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|ABA ABd|
+        ABC
+        tune = Music::Tune.new(id: 1, title: "The Kesh Jig", dots: abc)
+        role = NotatedTune.new(tune)
+
+        preview = role.disclose_dots(scope: DisclosureScope::PREVIEW)
+
+        assert_includes preview, "K:Gmaj"
+        assert_includes preview, "|:G3 GAB|ABA ABd|edd gdd|edB dBA|"
+        assert_not_includes preview, "edB dBA|G3 GAB|"
+      end
+
+      test "returns the full stored Dots for full scope" do
+        dots = "G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|ABA ABd|edd gdB|AGF G3|"
+        tune = Music::Tune.new(id: 1, title: "The Kesh Jig", dots: dots)
+        role = NotatedTune.new(tune)
+
+        assert_equal dots, role.disclose_dots(scope: DisclosureScope::FULL)
+      end
+
+      test "synthesizes M: and K: headers in renderable_abc when body-only Dots are stored" do
+        tune = Music::Tune.new(
+          id: 1,
+          title: "The Kesh Jig",
+          key_tonic: "G",
+          key_mode: "major",
+          beats_per_bar: 6,
+          beat_unit: 8,
+          dots: "G3 GAB|ABA ABd|"
+        )
+        role = NotatedTune.new(tune)
+
+        renderable = role.renderable_abc("G3 GAB|ABA ABd|")
+
+        assert_includes renderable, "M:6/8"
+        assert_includes renderable, "K:Gmaj"
+        assert_includes renderable, "G3 GAB|ABA ABd|"
+      end
+
+      test "enforces OCL preconditions on non-empty Dots and valid DisclosureScope" do
+        no_dots = Music::Tune.new(id: 1, title: "Mystery Reel", dots: nil)
+        assert_raises(Practising::ContractError) do
+          NotatedTune.new(no_dots).disclose_dots(scope: DisclosureScope::PREVIEW)
+        end
+
+        with_dots = Music::Tune.new(id: 2, title: "The Kesh Jig", dots: "G3 GAB|")
+        assert_raises(Practising::ContractError) do
+          NotatedTune.new(with_dots).disclose_dots(scope: "invalid")
+        end
+      end
+    end
+  end
+end

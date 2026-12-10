@@ -21,6 +21,10 @@ module Authentication
         raise NotImplementedError
       end
 
+      def update_dots_display_mode(musician_id, mode)
+        raise NotImplementedError
+      end
+
       def delete(musician_id)
         raise NotImplementedError
       end
