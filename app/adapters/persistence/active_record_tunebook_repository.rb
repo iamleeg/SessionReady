@@ -28,6 +28,13 @@ module Persistence
       raise Music::ContractError, "Invariant violated: Tunebook.tunes->isUnique(t | t.title)"
     end
 
+    def record_practice(tunebook_id, tune_id, last_practiced:, confidence:)
+      record = TunebookRecord.find(tunebook_id)
+      tune_record = record.tunes.find(tune_id)
+      tune_record.update!(last_practiced: last_practiced, confidence: confidence)
+      tune_to_domain(tune_record)
+    end
+
     private
 
     def to_domain(record)

@@ -111,5 +111,13 @@ module Web
         suggestion_history_repository: suggestion_history_repository(session: session)
       )
     end
+
+    def self.record_practice(session:)
+      Practising::Contexts::RecordPracticeContext.new(
+        sign_in_repository: sign_in_repository(session: session),
+        tunebook_repository: tunebook_repository,
+        suggestion_history_repository: suggestion_history_repository(session: session)
+      )
+    end
   end
 end

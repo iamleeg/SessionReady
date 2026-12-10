@@ -88,6 +88,24 @@
         </packagedElement>
         <packagedElement xmi:type="uml:UseCase" xmi:id="_63D3ABE5-8D2D-43DA-8A46-9AD594BEC80F" name="Record Practice" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
             <include xmi:type="uml:Include" xmi:id="_604BD20A-9BF1-4EE1-A126-D5CCB17C8B31" addition="_E884EC46-6BCE-4718-8896-7C2154D64B4D"></include>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_2D001599-EFD3-43CF-B616-A893AE25246D" constrainedElement="_63D3ABE5-8D2D-43DA-8A46-9AD594BEC80F">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_2D001599-EFD3-43CF-B616-A893AE25246D.spec">
+                    <language>OCL</language>
+                    <body>Practising::Suggestion.allInstances()-&gt;notEmpty()</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="precondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_664D8A06-6822-4029-93AB-55433E46D893" constrainedElement="_63D3ABE5-8D2D-43DA-8A46-9AD594BEC80F">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_664D8A06-6822-4029-93AB-55433E46D893.spec">
+                    <language>OCL</language>
+                    <body>Practising::Suggestion.allInstances()-&gt;notEmpty()</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
         </packagedElement>
         <packagedElement xmi:type="uml:UseCase" xmi:id="_078D9784-83CD-446C-AB96-6CCA02EF6274" name="Skip Suggested Tune" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
             <include xmi:type="uml:Include" xmi:id="_066BEA49-7C5B-4022-8682-C5260BD1B5B3" addition="_E884EC46-6BCE-4718-8896-7C2154D64B4D"></include>
@@ -450,6 +468,7 @@
                 </ownedOperation>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_11836FB8-F305-4136-9CCB-0C11EA5A4B8C" name="Tune">
+                <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_86F1682F-2EE2-4E9F-8614-BFA2FBF78C02" contract="_8BB0CE82-EBA2-49CB-8E36-E5309A34FADF"></interfaceRealization>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_6CC90A0A-E038-4566-9845-C921FDD1508C" name="title">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
                 </ownedAttribute>
@@ -1097,11 +1116,52 @@
             <packagedElement xmi:type="uml:Package" xmi:id="_BB6C0F42-0796-4E38-8D16-8FFB525C196B" name="Roles">
                 <packagedElement xmi:type="uml:Interface" xmi:id="_25B513A9-CCA6-4FEE-BDE1-15776C2F4766" name="PracticeCandidatePool"></packagedElement>
                 <packagedElement xmi:type="uml:Interface" xmi:id="_F0BD3CFB-2DDE-4FF4-828C-0C4CD4C8839A" name="SuggestionHistory"></packagedElement>
+                <packagedElement xmi:type="uml:Interface" xmi:id="_8BB0CE82-EBA2-49CB-8E36-E5309A34FADF" name="PracticedTune">
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_7708BA57-D799-46C2-A724-262E65C455C1" name="recordPractice">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_3C5F9A4E-5F77-473C-A9B6-124A4BCB5EDD" name="practicedAt">
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_B66D3EEF-021F-451F-B814-26D2FD25F796" name="confidence">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_B66D3EEF-021F-451F-B814-26D2FD25F796.lower" value="0"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_B66D3EEF-021F-451F-B814-26D2FD25F796.upper" value="1"></upperValue>
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_7708BA57-D799-46C2-A724-262E65C455C1.return" type="_11836FB8-F305-4136-9CCB-0C11EA5A4B8C" direction="return"></ownedParameter>
+                        <precondition xmi:type="uml:Constraint" xmi:id="_11DB5BCC-5E8B-4E18-84EF-A801ED155328" constrainedElement="_8BB0CE82-EBA2-49CB-8E36-E5309A34FADF">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_11DB5BCC-5E8B-4E18-84EF-A801ED155328.spec">
+                                <language>OCL</language>
+                                <body>confidence.oclIsUndefined() or (confidence &gt;= 1 and confidence &lt;= 3)</body>
+                            </specification>
+                        </precondition>
+                        <postcondition xmi:type="uml:Constraint" xmi:id="_398AC94E-FE48-42D8-819F-7B7705E10684" constrainedElement="_8BB0CE82-EBA2-49CB-8E36-E5309A34FADF">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_398AC94E-FE48-42D8-819F-7B7705E10684.spec">
+                                <language>OCL</language>
+                                <body>result.lastPracticed = practicedAt and (confidence.oclIsUndefined() or result.confidence = confidence)</body>
+                            </specification>
+                        </postcondition>
+                    </ownedOperation>
+                </packagedElement>
             </packagedElement>
             <packagedElement xmi:type="uml:Package" xmi:id="_ED819807-34F3-4A70-ABD9-2EB77DAFAACB" name="Contexts">
                 <packagedElement xmi:type="uml:Class" xmi:id="_80EAC5C6-2106-4403-A8EB-4433E20AB54A" name="ViewSuggestedTuneContext">
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_4A15908B-F9CF-44C2-8653-14041CF77BC8" name="candidatePool" association="_6766CC81-17F2-4DAA-AE29-9C0EF15F025D" type="_25B513A9-CCA6-4FEE-BDE1-15776C2F4766"></ownedAttribute>
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_E4B2E98F-6DAD-417E-A45C-E33026DA4176" name="suggestionHistory" association="_ED4A3F24-1443-411E-8005-E682148082B8" type="_F0BD3CFB-2DDE-4FF4-828C-0C4CD4C8839A"></ownedAttribute>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="_F60E58BD-9C3E-42E1-9119-C03436A204FE" name="RecordPracticeContext">
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_45A886DD-0BDE-4426-BEE1-6B9E095A1A60" name="practicedTune" association="_4A6E92FC-FD2D-4AA2-B427-CA36537CF13E" type="_8BB0CE82-EBA2-49CB-8E36-E5309A34FADF"></ownedAttribute>
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_90980C96-A878-46A1-8523-18B242CEAF05" name="suggestionHistory" association="_25D9D84D-D0BD-406A-B58F-971EBA2701DF" type="_F0BD3CFB-2DDE-4FF4-828C-0C4CD4C8839A"></ownedAttribute>
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_95C7FAA8-2787-4E3E-9290-FF86DEFE59FE" name="nextSuggestionContext" association="_3C5690C1-0F76-424F-92E4-9E3F77E4D739" type="_80EAC5C6-2106-4403-A8EB-4433E20AB54A"></ownedAttribute>
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_4D3B68D1-9768-402B-80D6-2D92DDF469A9" name="call">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_019A7127-062E-41DA-A4BC-1B18CC280721" name="tuneId">
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_8671231F-541A-491E-A729-F0EB8619801D" name="confidence">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_8671231F-541A-491E-A729-F0EB8619801D.lower" value="0"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_8671231F-541A-491E-A729-F0EB8619801D.upper" value="1"></upperValue>
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_4D3B68D1-9768-402B-80D6-2D92DDF469A9.return" type="_11836FB8-F305-4136-9CCB-0C11EA5A4B8C" direction="return"></ownedParameter>
+                    </ownedOperation>
                 </packagedElement>
             </packagedElement>
             <packagedElement xmi:type="uml:Class" xmi:id="_98019D43-C306-49E9-8E10-86C3945019D9" name="Suggestion">
@@ -1121,7 +1181,7 @@
             <node xmi:type="uml:OpaqueAction" xmi:id="_A2F5CB9A-1FD1-4D31-B8DD-CED2E34F5107" name="Use full Tunebook as candidate pool"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_260DC7C1-5E64-4ADD-B0E0-7E8CCFD75E52" name="Select Tune at random weighted by older Last Practiced and lower Confidence"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_85523B59-F655-4DFF-AEC3-D3D0B3F5E13B" name="Record Tune in current SignIn suggestion history"></node>
-            <node xmi:type="uml:OpaqueAction" xmi:id="_6F5F5388-2509-49CD-BE9C-B953160CCE15" name="Display Title, Key Signature, and Type/Time signature only (hide Dots)"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_6F5F5388-2509-49CD-BE9C-B953160CCE15" name="Display Title, Key Signature, Type/Time signature, Last Practiced, and Confidence if known (hide Dots)"></node>
             <edge xmi:type="uml:ControlFlow" xmi:id="_3A8340AE-B0B6-42D5-BFBE-EFBBFA2C35A5" source="_3AB09DB4-5AA3-4838-9CD8-E8B3C0D52DCB" target="_52AE8E42-EE97-424B-96D4-237169057BD9"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_A0C0024E-85E2-4900-98B1-4B4A23D95374" source="_52AE8E42-EE97-424B-96D4-237169057BD9" target="_9F068FDE-11B4-4147-84BD-BF3C9CEA1721"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_C50A5926-12D4-4EC8-B2D7-AC6C048116CF" source="_9F068FDE-11B4-4147-84BD-BF3C9CEA1721" target="_DB9B1B0B-2FE6-4144-A8AE-24803D4384F9">
@@ -1185,6 +1245,73 @@
             <memberEnd xmi:idref="_43D44B95-EBDF-4607-BA88-B76748F5153B"></memberEnd>
             <memberEnd xmi:idref="_E4B2E98F-6DAD-417E-A45C-E33026DA4176"></memberEnd>
             <ownedEnd xmi:type="uml:Property" xmi:id="_43D44B95-EBDF-4607-BA88-B76748F5153B" type="_80EAC5C6-2106-4403-A8EB-4433E20AB54A"></ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_963F0894-8604-4B8E-91B2-F1853AF72F00" name="UC06 — Record Practice">
+            <node xmi:type="uml:InitialNode" xmi:id="_2B3602A9-93C2-40DF-9929-338051BB1ED4"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_5908C57B-3ED9-4D3D-A5C3-2ABB819D6A86"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_C5E0CD39-8138-4072-AA61-BE00BD56C4D3" name="Record practice complete"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_CB9485E8-7AFB-41B1-8754-BA7E78C3E4C5" name="Record practice complete with Confidence (1-3)"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_A4E2CD14-E84E-4634-8D02-39B33892AA0D" name="Update Last Practiced (Confidence unchanged)"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_907BA1A5-C10E-4750-8460-5B0CFD2DEB9B" name="Update Last Practiced and Confidence"></node>
+            <node xmi:type="uml:MergeNode" xmi:id="_D1A5BCE6-B5FB-4720-9907-E659CEAF656A"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_503F92B6-6E9B-4575-88BC-EB60991C8C2E" name="Select and display next Suggested Tune (UC05)"></node>
+            <node xmi:type="uml:ActivityFinalNode" xmi:id="_09B63024-E5EA-419C-BFE1-F186ABDCF5CB"></node>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_EC311AD1-DC4C-484D-B3C4-2BE2FBA1727A" source="_5908C57B-3ED9-4D3D-A5C3-2ABB819D6A86" target="_CB9485E8-7AFB-41B1-8754-BA7E78C3E4C5">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_EC311AD1-DC4C-484D-B3C4-2BE2FBA1727A.guard">
+                    <body>Music::Tune.allInstances()-&gt;exists(t | not t.confidence.oclIsUndefined())</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_EBA962EF-46EC-4E3B-83D1-21635F5DD821" source="_5908C57B-3ED9-4D3D-A5C3-2ABB819D6A86" target="_C5E0CD39-8138-4072-AA61-BE00BD56C4D3">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_EBA962EF-46EC-4E3B-83D1-21635F5DD821.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_FFD2D574-99D8-456C-AF0A-9FFC30C54F31" source="_CB9485E8-7AFB-41B1-8754-BA7E78C3E4C5" target="_907BA1A5-C10E-4750-8460-5B0CFD2DEB9B"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_C8115BDA-6A14-4C91-8F8D-4156B1E7DE65" source="_C5E0CD39-8138-4072-AA61-BE00BD56C4D3" target="_A4E2CD14-E84E-4634-8D02-39B33892AA0D"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_7AA82C62-2464-4AA4-AA92-939F161F728C" source="_907BA1A5-C10E-4750-8460-5B0CFD2DEB9B" target="_D1A5BCE6-B5FB-4720-9907-E659CEAF656A"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_B6AB1EAA-E82C-4E9D-9A32-79320799E83D" source="_A4E2CD14-E84E-4634-8D02-39B33892AA0D" target="_D1A5BCE6-B5FB-4720-9907-E659CEAF656A"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_48330EBF-5B8F-45BE-96C9-8C967985D3E2" source="_D1A5BCE6-B5FB-4720-9907-E659CEAF656A" target="_503F92B6-6E9B-4575-88BC-EB60991C8C2E"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_D8D3DADA-1E95-4BDD-B672-AA485CA30F4E" source="_503F92B6-6E9B-4575-88BC-EB60991C8C2E" target="_09B63024-E5EA-419C-BFE1-F186ABDCF5CB"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_83B94AC9-7456-41E7-90FB-B34B11436DB6" source="_2B3602A9-93C2-40DF-9929-338051BB1ED4" target="_5908C57B-3ED9-4D3D-A5C3-2ABB819D6A86"></edge>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_52F296F7-20C9-483F-B159-8B7A4D240E44" name="Musician" represents="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487">
+                <node xmi:idref="_2B3602A9-93C2-40DF-9929-338051BB1ED4"></node>
+                <node xmi:idref="_C5E0CD39-8138-4072-AA61-BE00BD56C4D3"></node>
+                <node xmi:idref="_CB9485E8-7AFB-41B1-8754-BA7E78C3E4C5"></node>
+                <node xmi:idref="_5908C57B-3ED9-4D3D-A5C3-2ABB819D6A86"></node>
+            </group>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_83B70EAB-1C0D-418E-9720-8807B3F1DA13" name="SessionReady">
+                <node xmi:idref="_D1A5BCE6-B5FB-4720-9907-E659CEAF656A"></node>
+                <node xmi:idref="_503F92B6-6E9B-4575-88BC-EB60991C8C2E"></node>
+                <node xmi:idref="_09B63024-E5EA-419C-BFE1-F186ABDCF5CB"></node>
+            </group>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_363E264D-F100-4A43-B972-B077FBB4BB52" name="Tunebook" represents="_23506871-E6CA-4AF9-839D-03697D1F7CA1">
+                <node xmi:idref="_A4E2CD14-E84E-4634-8D02-39B33892AA0D"></node>
+                <node xmi:idref="_907BA1A5-C10E-4750-8460-5B0CFD2DEB9B"></node>
+            </group>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_4A6E92FC-FD2D-4AA2-B427-CA36537CF13E" name="">
+            <memberEnd xmi:idref="_277077CB-0C16-4806-88AF-B3FF4295E6D3"></memberEnd>
+            <memberEnd xmi:idref="_45A886DD-0BDE-4426-BEE1-6B9E095A1A60"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_277077CB-0C16-4806-88AF-B3FF4295E6D3" type="_F60E58BD-9C3E-42E1-9119-C03436A204FE">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_277077CB-0C16-4806-88AF-B3FF4295E6D3.lower" value="0"></lowerValue>
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_277077CB-0C16-4806-88AF-B3FF4295E6D3.upper" value="*"></upperValue>
+            </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_25D9D84D-D0BD-406A-B58F-971EBA2701DF" name="">
+            <memberEnd xmi:idref="_84B74B4C-8ADD-464C-9174-35C0C8712114"></memberEnd>
+            <memberEnd xmi:idref="_90980C96-A878-46A1-8523-18B242CEAF05"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_84B74B4C-8ADD-464C-9174-35C0C8712114" type="_F60E58BD-9C3E-42E1-9119-C03436A204FE">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_84B74B4C-8ADD-464C-9174-35C0C8712114.lower" value="0"></lowerValue>
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_84B74B4C-8ADD-464C-9174-35C0C8712114.upper" value="*"></upperValue>
+            </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_3C5690C1-0F76-424F-92E4-9E3F77E4D739" name="">
+            <memberEnd xmi:idref="_CB74C69E-D8A3-4330-89F2-5D95B552EDE7"></memberEnd>
+            <memberEnd xmi:idref="_95C7FAA8-2787-4E3E-9290-FF86DEFE59FE"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_CB74C69E-D8A3-4330-89F2-5D95B552EDE7" type="_F60E58BD-9C3E-42E1-9119-C03436A204FE">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_CB74C69E-D8A3-4330-89F2-5D95B552EDE7.lower" value="0"></lowerValue>
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_CB74C69E-D8A3-4330-89F2-5D95B552EDE7.upper" value="*"></upperValue>
+            </ownedEnd>
         </packagedElement>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229.spec">
@@ -1336,6 +1463,8 @@
                 <member xmi:idref="_25B513A9-CCA6-4FEE-BDE1-15776C2F4766"></member>
                 <member xmi:idref="_F0BD3CFB-2DDE-4FF4-828C-0C4CD4C8839A"></member>
                 <member xmi:idref="_80EAC5C6-2106-4403-A8EB-4433E20AB54A"></member>
+                <member xmi:idref="_8BB0CE82-EBA2-49CB-8E36-E5309A34FADF"></member>
+                <member xmi:idref="_F60E58BD-9C3E-42E1-9119-C03436A204FE"></member>
             </diagram>
             <diagram xmi:id="_4519C8F8-F515-49B7-A0A4-3CCBAAC349C5" name="UC03 — Add Tune to Tunebook" kind="ActivityDiagram">
                 <member xmi:idref="_59D3597E-8FB7-4A09-A3E4-6E9A8714B17B"></member>
@@ -1345,6 +1474,9 @@
             </diagram>
             <diagram xmi:id="_AB033732-D768-4AE6-866D-2AFB9385481B" name="UC05 — View Suggested Tune" kind="ActivityDiagram">
                 <member xmi:idref="_B18E5E2F-49C0-41A6-9274-827EDA103C43"></member>
+            </diagram>
+            <diagram xmi:id="_5EDCB7C6-9EF7-418E-A7F1-8CECFB16F6AD" name="UC06 — Record Practice" kind="ActivityDiagram">
+                <member xmi:idref="_963F0894-8604-4B8E-91B2-F1853AF72F00"></member>
             </diagram>
         </xmi:Extension>
     </uml:Model>

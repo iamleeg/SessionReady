@@ -1,0 +1,54 @@
+require "test_helper"
+
+class SuggestionsControllerTest < ActionDispatch::IntegrationTest
+  def sign_up_and_add_tune(username:, title:, last_practiced: nil, confidence: nil)
+    post registrations_path, params: {
+      username: username,
+      password: "secret123",
+      password_confirmation: "secret123"
+    }
+    musician = Web::Container.musician_repository.find_by_username(username)
+    Web::Container.tunebook_repository.add_tune(
+      musician.tunebook.id,
+      Music::Tune.new(title: title, last_practiced: last_practiced, confidence: confidence)
+    )
+  end
+
+  test "renders practice-shortcuts Stimulus controller and supporting confidence labels on buttons" do
+    sign_up_and_add_tune(username: "fiddler", title: "The Kesh Jig")
+
+    get suggestion_path
+    assert_response :success
+
+    assert_select "section[data-controller='practice-shortcuts'][data-action='keydown@window->practice-shortcuts#handleKeydown']"
+    assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='Space'][aria-keyshortcuts='Space']", text: "Record Practice Complete"
+    assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='1'][aria-keyshortcuts='1']", text: "Confidence 1 — Still needs work"
+    assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='2'][aria-keyshortcuts='2']", text: "Confidence 2 — Went OK"
+    assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='3'][aria-keyshortcuts='3']", text: "Confidence 3 — Nailed it!"
+    assert_select "[data-testid='practice-history']", count: 0
+  end
+
+  test "displays Last practiced date without Confidence when only Last Practiced is recorded" do
+    sign_up_and_add_tune(username: "fluter", title: "Cooley's", last_practiced: "2026-12-09T18:30:00Z")
+
+    get suggestion_path
+    assert_response :success
+
+    assert_select "[data-testid='practice-history']" do |elements|
+      text = elements.first.text.squish
+      assert_equal "Last practiced on 2026-12-09", text
+    end
+  end
+
+  test "displays Last practiced date and Confidence when both are recorded" do
+    sign_up_and_add_tune(username: "piper", title: "Drowsy Maggie", last_practiced: "2026-12-09T18:30:00Z", confidence: 2)
+
+    get suggestion_path
+    assert_response :success
+
+    assert_select "[data-testid='practice-history']" do |elements|
+      text = elements.first.text.squish
+      assert_equal "Last practiced on 2026-12-09 — Confidence: 2 (Went OK)", text
+    end
+  end
+end

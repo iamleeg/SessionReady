@@ -14,20 +14,20 @@ done. SessionReady updates the Tune's Last Practiced, then suggests another Tune
 - A Tune is currently suggested (UC05).
 
 ## Basic flow
-1. The Musician indicates they have finished practicing the suggested Tune.
-2. The system asks, optionally, for a Confidence from 1 to 3.
-3. The Musician declines to give a Confidence.
-4. The system records the current time as the Tune's Last Practiced. The Tune's
+1. The Musician indicates they have finished practicing the suggested Tune without supplying a Confidence.
+2. The system records the current time as the Tune's Last Practiced. The Tune's
    Confidence is unchanged.
-5. The system selects and displays the next suggested Tune (included use case
+3. The system selects and displays the next suggested Tune (included use case
    UC05).
 
 ## Alternative flows
-- **A1 — Confidence supplied** (at step 3): the Musician provides a Confidence
-  from 1 to 3; the system records the current time as the Tune's Last Practiced
-  and stores the Confidence as the Tune's Confidence (replacing any previous
-  Confidence); the flow resumes at step 5.
-- **A2 — No unsuggested Tunes remain** (at step 5): if every Tune in the
+- **A1 — Confidence supplied** (at step 1): the Musician indicates they have
+  finished practicing the suggested Tune and provides a Confidence from 1 to 3
+  (each presented with descriptive supporting text); the system records the
+  current time as the Tune's Last Practiced and stores the Confidence as the
+  Tune's Confidence (replacing any previous Confidence); the flow resumes at
+  step 3.
+- **A2 — No unsuggested Tunes remain** (at step 3): if every Tune in the
   Tunebook has already been suggested in the current SignIn, the system suggests a previously
   suggested Tune.
 

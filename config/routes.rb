@@ -19,4 +19,5 @@ Rails.application.routes.draw do
   resource :tunebook, only: %i[show]
   resources :tunes, only: %i[new create]
   resource :suggestion, only: %i[show]
+  resource :practice, only: %i[create]
 end

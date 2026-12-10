@@ -106,5 +106,25 @@ module Persistence
       assert_not @musician_repo.exists_with_username?("bodhran")
       assert_nil tunebook_repo.find_by_id(saved.tunebook.id)
     end
+
+    test "records Last Practiced and Confidence for a Tune in a Tunebook" do
+      tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
+      saved = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+      tune = tunebook_repo.add_tune(saved.tunebook.id, Music::Tune.new(title: "The Kesh Jig"))
+
+      updated = tunebook_repo.record_practice(
+        saved.tunebook.id,
+        tune.id,
+        last_practiced: "2026-12-10T09:30:00Z",
+        confidence: 3
+      )
+
+      assert_equal "2026-12-10T09:30:00Z", updated.last_practiced
+      assert_equal 3, updated.confidence
+
+      reloaded = tunebook_repo.find_by_id(saved.tunebook.id).tunes.first
+      assert_equal "2026-12-10T09:30:00Z", reloaded.last_practiced
+      assert_equal 3, reloaded.confidence
+    end
   end
 end

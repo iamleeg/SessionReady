@@ -3,8 +3,9 @@
 ## Brief description
 SessionReady shows the Musician a Suggestion, chosen at random from their
 Tunebook and weighted towards Tunes they have not practiced recently and Tunes
-that have low Confidence. The Suggestion shows only the Title, Key Signature, and
-Time signature (or Type), because Musicians typically play in Sessions without
+that have low Confidence. The Suggestion shows the Title, Key Signature, and
+Time signature (or Type) if known, along with Last Practiced and Confidence if
+previously recorded, because Musicians typically play in Sessions without
 the music; the Dots are shown only if the Musician asks for them.
 
 ## Actors
@@ -20,8 +21,9 @@ the music; the Dots are shown only if the Musician asks for them.
    with an older Last Practiced and lower Confidence. The system avoids Tunes it
    has already suggested in the current SignIn, unless the Tunebook contains no
    more unsuggested Tunes.
-3. The system displays the Tune's Title, and its Key Signature and Time signature
-   or Type if they are known.
+3. The system displays the Tune's Title, its Key Signature and Time signature
+   or Type if they are known, and its Last Practiced date (and Confidence, if
+   recorded) if the Tune has previously been practiced.
 
 ## Alternative flows
 - **A1 — Empty Tunebook**: if the Tunebook is empty, the system invites the
@@ -34,6 +36,7 @@ the music; the Dots are shown only if the Musician asks for them.
   the Dots.
 
 ## Postconditions
-- A Suggestion is displayed with Title, Key Signature, and Time signature/Type
-  only, unless the Musician invokes UC08 to see the Dots.
+- A Suggestion is displayed with Title, known metadata (Key Signature, Time
+  signature/Type), and prior practice history (Last Practiced and Confidence,
+  if recorded), without showing the Dots unless the Musician invokes UC08.
 - The Musician may then record practice (UC06) or skip the Tune (UC07).

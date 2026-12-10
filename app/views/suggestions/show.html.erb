@@ -20,4 +20,33 @@
   <% elsif ts_label %>
     <p>Time Signature: <%= ts_label %></p>
   <% end %>
+
+  <% if @suggested_tune.last_practiced.present? %>
+    <p data-testid="practice-history">
+      Last practiced on <%= format_practice_date(@suggested_tune.last_practiced) %><% if @suggested_tune.confidence %> — Confidence: <%= @suggested_tune.confidence %> (<%= Music::Tune::CONFIDENCE_LABELS.fetch(@suggested_tune.confidence) %>)<% end %>
+    </p>
+  <% end %>
+
+  <section
+    aria-label="Record practice"
+    data-controller="practice-shortcuts"
+    data-action="keydown@window->practice-shortcuts#handleKeydown"
+  >
+    <%= button_to "Record Practice Complete",
+                  practice_path(tune_id: @suggested_tune.id),
+                  method: :post,
+                  aria: { keyshortcuts: "Space" },
+                  data: { practice_shortcuts_target: "action", shortcut: "Space" } %>
+    <p>Or record practice complete with Confidence:</p>
+    <div>
+      <% Music::Tune::CONFIDENCE_LABELS.each do |level, label| %>
+        <%= button_to "Confidence #{level} — #{label}",
+                      practice_path(tune_id: @suggested_tune.id, confidence: level),
+                      method: :post,
+                      aria: { keyshortcuts: level.to_s },
+                      data: { practice_shortcuts_target: "action", shortcut: level.to_s } %>
+      <% end %>
+    </div>
+    <p><small>Keyboard shortcuts: <kbd>Space</kbd> to record practice complete, <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to record with Confidence.</small></p>
+  </section>
 <% end %>

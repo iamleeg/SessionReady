@@ -1,5 +1,11 @@
 module Music
   class Tune
+    CONFIDENCE_LABELS = {
+      1 => "Still needs work",
+      2 => "Went OK",
+      3 => "Nailed it!"
+    }.freeze
+
     attr_reader :id, :title, :key_tonic, :key_mode, :tune_type, :beats_per_bar, :beat_unit,
                 :length, :dots, :last_practiced, :confidence
 
