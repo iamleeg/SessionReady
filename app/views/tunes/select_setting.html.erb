@@ -1,8 +1,10 @@
+<% content_for :title, "Choose Setting" %>
+
 <h1>Choose ABC Setting for <%= @tune_entry.name %></h1>
 
 <p>This tune has multiple ABC settings on thesession.org. Choose the setting you want to import:</p>
 
-<%= form_with url: tunes_path, method: :post, local: true do %>
+<%= form_with url: tunes_path, method: :post, local: true, class: "form" do %>
   <%= hidden_field_tag :source, "thesession" %>
   <%= hidden_field_tag :thesession_url, @source_url %>
 
@@ -16,7 +18,7 @@
     </fieldset>
   <% end %>
 
-  <div>
+  <div class="row">
     <%= submit_tag "Import Selected Setting" %>
     <%= link_to "Cancel", tunebook_path %>
   </div>

@@ -32,7 +32,7 @@ module Music
             beat_unit: tune.beat_unit,
             length: tune.length,
             dots: tune.dots,
-            last_practiced: tune.last_practiced,
+            last_practised: tune.last_practised,
             confidence: tune.confidence
           )
           @tunes_by_tunebook[tunebook_id] << saved
@@ -61,7 +61,7 @@ module Music
         )
       end
 
-      test "basic flow adds a Tune with full enum and integer details and no Last Practiced or Confidence" do
+      test "basic flow adds a Tune with full enum and integer details and no Last Practised or Confidence" do
         result = @context.call(
           title: "The Kesh Jig",
           key_tonic: "G",
@@ -83,7 +83,7 @@ module Music
         assert_equal 8, result.tune.beat_unit
         assert_equal 32, result.tune.length
         assert_equal "G3 GAB|ABA ABd|", result.tune.dots
-        assert_nil result.tune.last_practiced
+        assert_nil result.tune.last_practised
         assert_nil result.tune.confidence
         assert_equal 1, @tunebook_repo.tunes_for(10).size
       end
@@ -144,10 +144,10 @@ module Music
         end
       end
 
-      test "enforces UC03 OCL postcondition when a broken repository sets Last Practiced or Confidence" do
+      test "enforces UC03 OCL postcondition when a broken repository sets Last Practised or Confidence" do
         broken_repo = Class.new(InMemoryTunebookRepository) do
           def add_tune(_tunebook_id, tune)
-            Music::Tune.new(id: 99, title: tune.title, last_practiced: "2026-12-09", confidence: 2)
+            Music::Tune.new(id: 99, title: tune.title, last_practised: "2026-12-09", confidence: 2)
           end
         end.new
 
@@ -190,7 +190,7 @@ module Music
         assert_equal "Cooley's", result.tune.title
         assert_equal "dorian", result.tune.key_mode
         assert_equal 32, result.tune.length
-        assert_nil result.tune.last_practiced
+        assert_nil result.tune.last_practised
         assert_nil result.tune.confidence
       end
 

@@ -4,10 +4,10 @@ require "time"
 module Practising
   module Roles
     # DCI Role played by Music::Tunebook during UC05 (View Suggested Tune).
-    # Selects a Tune at random weighted towards older Last Practiced and lower Confidence,
+    # Selects a Tune at random weighted towards older Last Practised and lower Confidence,
     # avoiding Tunes already suggested in the current SignIn unless none remain.
     class PracticeCandidatePool < SimpleDelegator
-      NEVER_PRACTICED_RECENCY_WEIGHT = 30.0
+      NEVER_PRACTISED_RECENCY_WEIGHT = 30.0
 
       def initialize(tunebook, rng: Random.new, now: Time.now)
         super(tunebook)
@@ -50,7 +50,7 @@ module Practising
       end
 
       def weight_for(tune)
-        confidence_factor(tune.confidence) * recency_factor(tune.last_practiced)
+        confidence_factor(tune.confidence) * recency_factor(tune.last_practised)
       end
 
       private
@@ -63,14 +63,14 @@ module Practising
         end
       end
 
-      def recency_factor(last_practiced)
-        return NEVER_PRACTICED_RECENCY_WEIGHT if last_practiced.nil? || last_practiced.to_s.strip.empty?
+      def recency_factor(last_practised)
+        return NEVER_PRACTISED_RECENCY_WEIGHT if last_practised.nil? || last_practised.to_s.strip.empty?
 
-        practiced_time = last_practiced.is_a?(Time) ? last_practiced : Time.parse(last_practiced.to_s)
-        days = [ (@now - practiced_time) / 86_400.0, 0.0 ].max
+        practised_time = last_practised.is_a?(Time) ? last_practised : Time.parse(last_practised.to_s)
+        days = [ (@now - practised_time) / 86_400.0, 0.0 ].max
         1.0 + days
       rescue ArgumentError
-        NEVER_PRACTICED_RECENCY_WEIGHT
+        NEVER_PRACTISED_RECENCY_WEIGHT
       end
 
       def weighted_pick(candidates)

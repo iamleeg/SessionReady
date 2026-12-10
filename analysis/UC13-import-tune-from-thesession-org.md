@@ -33,7 +33,7 @@ Musician to pick one.
    and Dots from the Tune's ABC Notation.
 5. The system validates the entry: the Title is non-empty and does not duplicate
    an existing Title in the Tunebook.
-6. The system adds the Tune to the Tunebook with no Last Practiced and no
+6. The system adds the Tune to the Tunebook with no Last Practised and no
    Confidence.
 
 ## Alternative flows
@@ -56,5 +56,5 @@ Musician to pick one.
   added to the Tunebook.
 
 ## Postconditions
-- The Tunebook contains the imported Tune, with no Last Practiced and no
+- The Tunebook contains the imported Tune, with no Last Practised and no
   Confidence.

@@ -9,7 +9,7 @@ Feature: UC13 — Import Tune from thesession.org
     When I ask to add a Tune to my Tunebook
     And I submit thesession.org URL "https://thesession.org/tunes/10935"
     Then my Tunebook should include "The Banshee"
-    And "The Banshee" should have key "G" "major", type "reel", time signature 4/4, length 32, and no Last Practiced or Confidence
+    And "The Banshee" should have key "G" "major", type "reel", time signature 4/4, length 32, and no Last Practised or Confidence
 
   Scenario: Alternative flow A1 — URL does not point to thesession.org
     Given I am signed in as "fiddler" with password "secret123"
@@ -34,7 +34,7 @@ Feature: UC13 — Import Tune from thesession.org
     Then I should be asked to choose an ABC setting for "Cooley's"
     When I choose the "Gmaj" setting
     Then my Tunebook should include "Cooley's"
-    And "Cooley's" should have key "G" "major", type "reel", time signature 4/4, length 32, and no Last Practiced or Confidence
+    And "Cooley's" should have key "G" "major", type "reel", time signature 4/4, length 32, and no Last Practised or Confidence
 
   Scenario: Alternative flow A4 — Duplicate Title on import
     Given the local thesession.org cache contains tune 10935 "The Banshee" (reel) with 1 setting in "Gmaj"

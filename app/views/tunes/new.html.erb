@@ -1,3 +1,5 @@
+<% content_for :title, "Add Tune" %>
+
 <h1>Add Tune to Tunebook</h1>
 
 <% if @error_message.present? %>
@@ -6,13 +8,13 @@
 
 <section>
   <h2>Import from thesession.org</h2>
-  <%= form_with url: tunes_path, method: :post, local: true, data: { turbo: false } do %>
+  <%= form_with url: tunes_path, method: :post, local: true, class: "form", data: { turbo: false } do %>
     <%= hidden_field_tag :source, "thesession" %>
-    <div>
+    <div class="field">
       <%= label_tag :thesession_url, "thesession.org URL" %>
       <%= url_field_tag :thesession_url, @thesession_url, placeholder: "https://thesession.org/tunes/10935" %>
     </div>
-    <div>
+    <div class="row">
       <%= submit_tag "Import from thesession.org" %>
     </div>
   <% end %>
@@ -20,13 +22,13 @@
 
 <section>
   <h2>Add from ABC Notation</h2>
-  <%= form_with url: tunes_path, method: :post, local: true do %>
+  <%= form_with url: tunes_path, method: :post, local: true, class: "form" do %>
     <%= hidden_field_tag :source, "abc" %>
-    <div>
+    <div class="field">
       <%= label_tag :abc_notation, "ABC Notation" %>
       <%= text_area_tag :abc_notation, @abc_notation, rows: 8 %>
     </div>
-    <div>
+    <div class="row">
       <%= submit_tag "Add from ABC" %>
     </div>
   <% end %>
@@ -34,25 +36,25 @@
 
 <section>
   <h2>Enter Details Manually</h2>
-<%= form_with url: tunes_path, method: :post, local: true,
+<%= form_with url: tunes_path, method: :post, local: true, class: "form",
               data: {
                 controller: "tune-form",
                 tune_form_time_signatures_value: Music::TuneType::DEFAULT_TIME_SIGNATURES.to_json
               } do %>
-  <div>
+  <div class="field">
     <%= label_tag :title, "Title" %>
     <%= text_field_tag :title, @form[:title] %>
   </div>
 
   <fieldset>
     <legend>Key Signature</legend>
-    <div>
+    <div class="field">
       <%= label_tag :key_tonic, "Tonic Note" %>
       <%= select_tag :key_tonic,
                      options_for_select(Music::TonicNote.options_for_select, @form[:key_tonic]),
                      include_blank: "— Select tonic —" %>
     </div>
-    <div>
+    <div class="field">
       <%= label_tag :key_mode, "Mode" %>
       <%= select_tag :key_mode,
                      options_for_select(Music::Mode.options_for_select, @form[:key_mode]),
@@ -62,45 +64,46 @@
 
   <fieldset>
     <legend>Type &amp; Time Signature</legend>
-    <div>
+    <div class="field">
       <%= label_tag :tune_type, "Type" %>
       <%= select_tag :tune_type,
                      options_for_select(Music::TuneType.options_for_select, @form[:tune_type]),
                      include_blank: "— Select type —",
                      data: { action: "change->tune-form#typeChanged" } %>
     </div>
-    <div>
+    <div class="inline-fields"><div class="field">
       <%= label_tag :beats_per_bar, "Beats per Bar" %>
       <%= number_field_tag :beats_per_bar, @form[:beats_per_bar], min: 1,
                            data: { tune_form_target: "beatsPerBar" } %>
-      /
+      </div>
+      <div class="field">
       <%= label_tag :beat_unit, "Beat Unit" %>
       <%= number_field_tag :beat_unit, @form[:beat_unit], min: 1,
                            data: { tune_form_target: "beatUnit" } %>
-    </div>
+    </div></div>
   </fieldset>
 
   <fieldset>
     <legend>Length</legend>
-    <div>
+    <div class="field">
       <%= label_tag :length_preset, "Length" %>
       <%= select_tag :length_preset,
                      options_for_select([ [ "16", "16" ], [ "32", "32" ], [ "48", "48" ], [ "64", "64" ], [ "Custom", "custom" ] ], @form[:length_preset]),
                      include_blank: "— Select length —",
                      data: { tune_form_target: "lengthPreset", action: "change->tune-form#lengthChanged" } %>
     </div>
-    <div data-tune-form-target="customLengthWrapper">
+    <div class="field" data-tune-form-target="customLengthWrapper">
       <%= label_tag :custom_length, "Custom Length" %>
       <%= number_field_tag :custom_length, @form[:custom_length], min: 1 %>
     </div>
   </fieldset>
 
-  <div>
+  <div class="field">
     <%= label_tag :dots, "Dots" %>
     <%= text_area_tag :dots, @form[:dots] %>
   </div>
 
-  <div>
+  <div class="row">
     <%= submit_tag "Add Tune" %>
     <%= link_to "Cancel", tunebook_path %>
   </div>

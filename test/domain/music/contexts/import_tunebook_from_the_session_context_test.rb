@@ -123,7 +123,7 @@ module Music
       end
 
       test "imports new Tunes, enriches title-only Tunes preserving practice history, and skips populated duplicates" do
-        title_only_tune = Music::Tune.new(id: 1, title: "Princess Royal", last_practiced: "2026-12-01T10:00:00Z", confidence: 2)
+        title_only_tune = Music::Tune.new(id: 1, title: "Princess Royal", last_practised: "2026-12-01T10:00:00Z", confidence: 2)
         populated_tune = Music::Tune.new(id: 2, title: "Cooley's", key_tonic: "E", key_mode: "dorian", dots: "custom")
         tunebook = Music::Tunebook.new(id: 5, tunes: [ title_only_tune, populated_tune ])
         musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: tunebook)
@@ -171,7 +171,7 @@ module Music
         assert_equal 0, result.failed_count
         assert_equal [ "The Kesh Jig" ], @tunebook_repo.added.map(&:title)
         assert_equal [ "Princess Royal" ], @tunebook_repo.updated.map(&:title)
-        assert_equal "2026-12-01T10:00:00Z", @tunebook_repo.updated.first.last_practiced
+        assert_equal "2026-12-01T10:00:00Z", @tunebook_repo.updated.first.last_practised
         assert_equal 2, @tunebook_repo.updated.first.confidence
       end
     end

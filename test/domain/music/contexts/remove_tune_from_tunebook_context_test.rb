@@ -35,7 +35,7 @@ module Music
       end
 
       setup do
-        @tune_a = Music::Tune.new(id: 1, title: "The Kesh Jig", last_practiced: "2026-12-01T10:00:00Z", confidence: 2)
+        @tune_a = Music::Tune.new(id: 1, title: "The Kesh Jig", last_practised: "2026-12-01T10:00:00Z", confidence: 2)
         @tune_b = Music::Tune.new(id: 2, title: "Cooley's")
         @tunebook = Music::Tunebook.new(id: 5, tunes: [ @tune_a, @tune_b ])
         @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: @tunebook)

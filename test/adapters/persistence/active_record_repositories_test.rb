@@ -107,7 +107,7 @@ module Persistence
       assert_nil tunebook_repo.find_by_id(saved.tunebook.id)
     end
 
-    test "records Last Practiced and Confidence for a Tune in a Tunebook" do
+    test "records Last Practised and Confidence for a Tune in a Tunebook" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
       tune = tunebook_repo.add_tune(saved.tunebook.id, Music::Tune.new(title: "The Kesh Jig"))
@@ -115,32 +115,32 @@ module Persistence
       updated = tunebook_repo.record_practice(
         saved.tunebook.id,
         tune.id,
-        last_practiced: "2026-12-10T09:30:00Z",
+        last_practised: "2026-12-10T09:30:00Z",
         confidence: 3
       )
 
-      assert_equal "2026-12-10T09:30:00Z", updated.last_practiced
+      assert_equal "2026-12-10T09:30:00Z", updated.last_practised
       assert_equal 3, updated.confidence
 
       reloaded = tunebook_repo.find_by_id(saved.tunebook.id).tunes.first
-      assert_equal "2026-12-10T09:30:00Z", reloaded.last_practiced
+      assert_equal "2026-12-10T09:30:00Z", reloaded.last_practised
       assert_equal 3, reloaded.confidence
     end
 
-    test "sorts Tunebook Tunes by last_practiced, title, length, and confidence and paginates at 100 per page" do
+    test "sorts Tunebook Tunes by last_practised, title, length, and confidence and paginates at 100 per page" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "sorter", credentials: "digest"))
       tb_id = saved.tunebook.id
 
-      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Zebra Reel", length: 64, last_practiced: "2026-12-09T10:00:00Z", confidence: 3))
-      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Apple Jig", length: 32, last_practiced: "2026-12-01T10:00:00Z", confidence: 1))
-      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Middle Polka", length: 16, last_practiced: nil, confidence: nil))
+      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Zebra Reel", length: 64, last_practised: "2026-12-09T10:00:00Z", confidence: 3))
+      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Apple Jig", length: 32, last_practised: "2026-12-01T10:00:00Z", confidence: 1))
+      tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Middle Polka", length: 16, last_practised: nil, confidence: nil))
 
-      by_last_practiced = tunebook_repo.list_tunes(tb_id, sort_by: "last_practiced", direction: "asc", page: 1, per_page: 100)
-      assert_equal [ "Middle Polka", "Apple Jig", "Zebra Reel" ], by_last_practiced.tunes.map(&:title)
+      by_last_practised = tunebook_repo.list_tunes(tb_id, sort_by: "last_practised", direction: "asc", page: 1, per_page: 100)
+      assert_equal [ "Middle Polka", "Apple Jig", "Zebra Reel" ], by_last_practised.tunes.map(&:title)
 
-      by_last_practiced_desc = tunebook_repo.list_tunes(tb_id, sort_by: "last_practiced", direction: "desc", page: 1, per_page: 100)
-      assert_equal [ "Zebra Reel", "Apple Jig", "Middle Polka" ], by_last_practiced_desc.tunes.map(&:title)
+      by_last_practised_desc = tunebook_repo.list_tunes(tb_id, sort_by: "last_practised", direction: "desc", page: 1, per_page: 100)
+      assert_equal [ "Zebra Reel", "Apple Jig", "Middle Polka" ], by_last_practised_desc.tunes.map(&:title)
 
       by_title = tunebook_repo.list_tunes(tb_id, sort_by: "title", direction: "asc", page: 1, per_page: 100)
       assert_equal [ "Apple Jig", "Middle Polka", "Zebra Reel" ], by_title.tunes.map(&:title)
@@ -179,12 +179,12 @@ module Persistence
       assert_equal [], tunebook_repo.find_by_id(m1.tunebook.id).tunes
     end
 
-    test "updates a Tune's metadata and Dots while preserving Last Practiced and Confidence" do
+    test "updates a Tune's metadata and Dots while preserving Last Practised and Confidence" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "editor", credentials: "digest"))
       tune = tunebook_repo.add_tune(
         saved.tunebook.id,
-        Music::Tune.new(title: "Old Title", last_practiced: "2026-12-01T10:00:00Z", confidence: 2)
+        Music::Tune.new(title: "Old Title", last_practised: "2026-12-01T10:00:00Z", confidence: 2)
       )
 
       updated = tunebook_repo.update_tune(
@@ -204,7 +204,7 @@ module Persistence
 
       assert_equal "New Title", updated.title
       assert_equal "G", updated.key_tonic
-      assert_equal "2026-12-01T10:00:00Z", updated.last_practiced
+      assert_equal "2026-12-01T10:00:00Z", updated.last_practised
       assert_equal 2, updated.confidence
     end
   end

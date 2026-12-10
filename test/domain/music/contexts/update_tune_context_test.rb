@@ -51,7 +51,7 @@ module Music
           beat_unit: 8,
           length: 32,
           dots: "X:1\nT:The Kesh Jig\nM:6/8\nK:Gmaj\n|:G3 GAB:|",
-          last_practiced: "2026-12-01T10:00:00Z",
+          last_practised: "2026-12-01T10:00:00Z",
           confidence: 2
         )
         @tune_b = Music::Tune.new(id: 2, title: "Cooley's")
@@ -79,7 +79,7 @@ module Music
         assert_raises(Music::ContractError) { signed_in.call(tune_id: 999, title: "New Title") }
       end
 
-      test "updates Tune metadata manually and preserves Last Practiced and Confidence" do
+      test "updates Tune metadata manually and preserves Last Practised and Confidence" do
         context = UpdateTuneContext.new(
           sign_in_repository: @sign_in_repo,
           tunebook_repository: @tunebook_repo,
@@ -102,7 +102,7 @@ module Music
         assert_equal 6, result.tune.beats_per_bar
         assert_equal 8, result.tune.beat_unit
         assert_nil result.tune.dots
-        assert_equal "2026-12-01T10:00:00Z", result.tune.last_practiced
+        assert_equal "2026-12-01T10:00:00Z", result.tune.last_practised
         assert_equal 2, result.tune.confidence
       end
 
@@ -139,7 +139,7 @@ module Music
         assert_equal "E", result.tune.key_tonic
         assert_equal "dorian", result.tune.key_mode
         assert_equal "reel", result.tune.tune_type
-        assert_equal "2026-12-01T10:00:00Z", result.tune.last_practiced
+        assert_equal "2026-12-01T10:00:00Z", result.tune.last_practised
         assert_equal 2, result.tune.confidence
       end
 

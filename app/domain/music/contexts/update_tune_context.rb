@@ -3,7 +3,7 @@ module Music
     # DCI Context for UC10 — Update Tune.
     # Re-derives metadata from ABC Notation when present (A2 on malformed ABC),
     # keeps manual metadata when ABC is absent/cleared (A3), rejects duplicate Titles (A1),
-    # and preserves Last Practiced and Confidence.
+    # and preserves Last Practised and Confidence.
     class UpdateTuneContext
       Result = Data.define(:status, :tune, :error_message) do
         def success?
@@ -114,7 +114,7 @@ module Music
             beat_unit: attrs[:beat_unit],
             length: attrs[:length],
             dots: attrs[:dots],
-            last_practiced: existing_tune.last_practiced,
+            last_practised: existing_tune.last_practised,
             confidence: existing_tune.confidence
           )
         rescue Music::ContractError => e

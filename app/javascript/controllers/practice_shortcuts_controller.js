@@ -13,6 +13,11 @@ export default class extends Controller {
     }
 
     const shortcut = event.key === " " || event.code === "Space" ? "Space" : event.key.toLowerCase()
+    if (shortcut === "Space" && event.target.closest?.("button, summary")) {
+      // Space must activate whichever button has focus
+      return
+    }
+
     const button = this.actionTargets.find((el) => el.dataset.shortcut === shortcut)
     if (!button) {
       return

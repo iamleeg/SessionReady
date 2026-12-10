@@ -48,7 +48,7 @@ Then("my Tunebook should include {string}") do |title|
   assert page.has_content?(title), "Expected Tunebook to include '#{title}'"
 end
 
-Then("{string} should have key {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, and no Last Practiced or Confidence") do |title, tonic, mode, tune_type, beats, unit, length|
+Then("{string} should have key {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, and no Last Practised or Confidence") do |title, tonic, mode, tune_type, beats, unit, length|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   tune = musician.tunebook.tunes.find { |t| t.title == title }
   assert_not_nil tune, "Expected Tune '#{title}' in Tunebook"
@@ -58,7 +58,7 @@ Then("{string} should have key {string} {string}, type {string}, time signature 
   assert_equal beats, tune.beats_per_bar
   assert_equal unit, tune.beat_unit
   assert_equal length, tune.length
-  assert_nil tune.last_practiced, "Expected no Last Practiced on newly added Tune"
+  assert_nil tune.last_practised, "Expected no Last Practised on newly added Tune"
   assert_nil tune.confidence, "Expected no Confidence on newly added Tune"
 end
 

@@ -3,18 +3,18 @@ Feature: UC10 — Update Tune
   I want to edit an existing Tune in my Tunebook
   So that I can correct metadata, update ABC Notation, or remove ABC Notation while keeping practice history
 
-  Scenario: Basic flow — Update Tune metadata manually while preserving Last Practiced and Confidence
+  Scenario: Basic flow — Update Tune metadata manually while preserving Last Practised and Confidence
     Given I am signed in as "fiddler" with password "secret123"
-    And my Tunebook contains a Tune titled "The Kesh Jig" practiced on "2026-12-01T10:00:00Z" with Confidence 2
+    And my Tunebook contains a Tune titled "The Kesh Jig" practised on "2026-12-01T10:00:00Z" with Confidence 2
     When I view my Tunebook
     And I ask to edit "The Kesh Jig"
     And I update the Tune details with Title "Kesh Jig (G)", Tonic "G", Mode "Major", Type "Jig", Length "32"
     Then my Tunebook should include "Kesh Jig (G)"
-    And "Kesh Jig (G)" should have key "G" "major", type "jig", time signature 6/8, length 32, Last Practiced "2026-12-01T10:00:00Z", and Confidence 2
+    And "Kesh Jig (G)" should have key "G" "major", type "jig", time signature 6/8, length 32, Last Practised "2026-12-01T10:00:00Z", and Confidence 2
 
   Scenario: Basic flow — Providing ABC Notation re-derives metadata and overrides manual fields
     Given I am signed in as "fiddler" with password "secret123"
-    And my Tunebook contains a Tune titled "Cooley's" practiced on "2026-12-01T10:00:00Z" with Confidence 1
+    And my Tunebook contains a Tune titled "Cooley's" practised on "2026-12-01T10:00:00Z" with Confidence 1
     When I view my Tunebook
     And I ask to edit "Cooley's"
     And I update the Tune with ABC Notation:
@@ -29,7 +29,7 @@ Feature: UC10 — Update Tune
       |:gf|eB~B2 eBgf|eB~B2 gedB|A2FA DAFA|A2FA defg|
       eB~B2 eBgf|eB~B2 defg|afec dBAF|DEFD E2:|
       """
-    Then "Cooley's" should have key "E" "dorian", type "reel", time signature 4/4, length 32, Last Practiced "2026-12-01T10:00:00Z", and Confidence 1
+    Then "Cooley's" should have key "E" "dorian", type "reel", time signature 4/4, length 32, Last Practised "2026-12-01T10:00:00Z", and Confidence 1
 
   Scenario: Alternative flow A1 — Duplicate Title
     Given I am signed in as "fiddler" with password "secret123"
@@ -57,11 +57,11 @@ Feature: UC10 — Update Tune
 
   Scenario: Alternative flow A3 — Removing ABC Notation keeps existing metadata
     Given I am signed in as "fiddler" with password "secret123"
-    And my Tunebook contains a full Tune "The Kesh Jig" in "G" "major", type "jig", time signature 6/8, length 32, Dots "X:1\nT:The Kesh Jig\nM:6/8\nK:Gmaj\n|:G3 GAB|ABA ABd:|", practiced on "2026-12-09T18:30:00Z", Confidence 2
+    And my Tunebook contains a full Tune "The Kesh Jig" in "G" "major", type "jig", time signature 6/8, length 32, Dots "X:1\nT:The Kesh Jig\nM:6/8\nK:Gmaj\n|:G3 GAB|ABA ABd:|", practised on "2026-12-09T18:30:00Z", Confidence 2
     When I view my Tunebook
     And I ask to edit "The Kesh Jig"
     And I clear the ABC Notation and save
-    Then "The Kesh Jig" should have key "G" "major", type "jig", time signature 6/8, length 32, Last Practiced "2026-12-09T18:30:00Z", and Confidence 2
+    Then "The Kesh Jig" should have key "G" "major", type "jig", time signature 6/8, length 32, Last Practised "2026-12-09T18:30:00Z", and Confidence 2
     And "The Kesh Jig" should have no Dots
 
   Scenario: Alternative flow A4 — Cancel

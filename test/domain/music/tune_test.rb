@@ -22,7 +22,7 @@ module Music
       assert_equal 8, tune.beat_unit
       assert_equal 32, tune.length
       assert_equal "G3 GAB|ABA ABd|", tune.dots
-      assert_nil tune.last_practiced
+      assert_nil tune.last_practised
       assert_nil tune.confidence
     end
 

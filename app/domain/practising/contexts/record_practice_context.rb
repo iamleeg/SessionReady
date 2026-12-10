@@ -1,7 +1,7 @@
 module Practising
   module Contexts
     # DCI Context for UC06 — Record Practice.
-    # Binds the Musician's SignIn to SuggestionHistory and the suggested Tune to PracticedTune.
+    # Binds the Musician's SignIn to SuggestionHistory and the suggested Tune to PractisedTune.
     class RecordPracticeContext
       Result = Data.define(:status, :tune) do
         def success?
@@ -43,14 +43,14 @@ module Practising
           raise ContractError, "Precondition violated: suggested Tune must belong to the Musician's Tunebook"
         end
 
-        practiced_tune = Practising::Roles::PracticedTune.new(
+        practised_tune = Practising::Roles::PractisedTune.new(
           tune,
           tunebook_id: tunebook.id,
           tunebook_repository: @tunebook_repository
         )
 
-        practiced_at = @clock.call.utc.iso8601
-        updated_tune = practiced_tune.record_practice(practiced_at: practiced_at, confidence: confidence)
+        practised_at = @clock.call.utc.iso8601
+        updated_tune = practised_tune.record_practice(practised_at: practised_at, confidence: confidence)
         Result.success(tune: updated_tune)
       end
     end

@@ -33,7 +33,7 @@ When("I cancel editing the Tune") do
   click_link "Cancel"
 end
 
-Then("{string} should have key {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, Last Practiced {string}, and Confidence {int}") do |title, tonic, mode, tune_type, beats, unit, length, last_practiced, confidence|
+Then("{string} should have key {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, Last Practised {string}, and Confidence {int}") do |title, tonic, mode, tune_type, beats, unit, length, last_practised, confidence|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   tune = musician.tunebook.tunes.find { |t| t.title == title }
   assert_not_nil tune, "Expected Tune '#{title}' in Tunebook"
@@ -43,7 +43,7 @@ Then("{string} should have key {string} {string}, type {string}, time signature 
   assert_equal beats, tune.beats_per_bar
   assert_equal unit, tune.beat_unit
   assert_equal length, tune.length
-  assert_equal last_practiced, tune.last_practiced
+  assert_equal last_practised, tune.last_practised
   assert_equal confidence, tune.confidence
 end
 

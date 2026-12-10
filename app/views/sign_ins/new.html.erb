@@ -1,21 +1,23 @@
+<% content_for :title, "Log In" %>
+
 <h1>Log In</h1>
 
 <% if @error_message.present? %>
   <p role="alert"><%= @error_message %></p>
 <% end %>
 
-<%= form_with url: sign_in_path, method: :post, local: true do %>
-  <div>
+<%= form_with url: sign_in_path, method: :post, local: true, class: "form" do %>
+  <div class="field">
     <%= label_tag :username, "Username" %>
     <%= text_field_tag :username, @username, autocomplete: "username" %>
   </div>
 
-  <div>
+  <div class="field">
     <%= label_tag :password, "Password" %>
     <%= password_field_tag :password, nil, autocomplete: "current-password" %>
   </div>
 
-  <div>
+  <div class="row">
     <%= submit_tag "Log In" %>
   </div>
 <% end %>

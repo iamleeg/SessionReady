@@ -43,9 +43,9 @@ Then("I should not be offered to see the Dots") do
   assert_not page.has_button?("Show Dots"), "Expected 'Show Dots' not to be offered when Tune has no Dots"
 end
 
-Then("{string} should have Last Practiced recorded") do |title|
+Then("{string} should have Last Practised recorded") do |title|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   tune = musician.tunebook.tunes.find { |t| t.title == title }
   assert_not_nil tune, "Expected Tune '#{title}' in Tunebook"
-  assert_not_nil tune.last_practiced, "Expected Last Practiced to be recorded for '#{title}'"
+  assert_not_nil tune.last_practised, "Expected Last Practised to be recorded for '#{title}'"
 end

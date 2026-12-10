@@ -7,7 +7,7 @@ module Music
     }.freeze
 
     attr_reader :id, :title, :key_tonic, :key_mode, :tune_type, :beats_per_bar, :beat_unit,
-                :length, :dots, :last_practiced, :confidence
+                :length, :dots, :last_practised, :confidence
 
     def initialize(
       title:,
@@ -18,7 +18,7 @@ module Music
       beat_unit: nil,
       length: nil,
       dots: nil,
-      last_practiced: nil,
+      last_practised: nil,
       confidence: nil,
       id: nil
     )
@@ -31,7 +31,7 @@ module Music
       @beat_unit = beat_unit
       @length = length
       @dots = dots
-      @last_practiced = last_practiced
+      @last_practised = last_practised
       @confidence = confidence
       check_invariants!
     end

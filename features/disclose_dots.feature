@@ -25,7 +25,7 @@ Feature: UC08 — Disclose Dots
     Then I should see the first four bars "G3 GAB|ABA ABd|edd gdd|edB dBA|"
     And I should not yet see the rest of the Dots "edd gdB|AGF G3|"
     When I record practice complete without a Confidence
-    Then "The Kesh Jig" should have Last Practiced recorded
+    Then "The Kesh Jig" should have Last Practised recorded
 
   Scenario: One-off reveal — Disclosing Dots is not remembered for the next Suggestion
     Given I am signed in as "fiddler" with password "secret123"

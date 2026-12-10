@@ -26,7 +26,7 @@ are derived), or by giving the URL of the Tune on thesession.org.
    count), and the Dots.
 4. The system validates the entry: the Title is non-empty and does not duplicate
    an existing Title in the Tunebook.
-5. The system adds the Tune to the Tunebook with no Last Practiced and no
+5. The system adds the Tune to the Tunebook with no Last Practised and no
    Confidence.
 
 ## Alternative flows
@@ -45,4 +45,4 @@ are derived), or by giving the URL of the Tune on thesession.org.
 - **A5 — Cancel**: the Musician abandons the add at any point; nothing is added.
 
 ## Postconditions
-- The Tunebook contains the new Tune, with no Last Practiced and no Confidence.
+- The Tunebook contains the new Tune, with no Last Practised and no Confidence.

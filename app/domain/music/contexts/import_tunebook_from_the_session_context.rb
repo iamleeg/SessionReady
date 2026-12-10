@@ -159,7 +159,7 @@ module Music
               beat_unit: derived[:beat_unit],
               length: derived[:length],
               dots: derived[:dots],
-              last_practiced: existing.last_practiced,
+              last_practised: existing.last_practised,
               confidence: existing.confidence
             )
             collection = Music::Roles::TunebookCollection.new(

@@ -1,7 +1,7 @@
 Feature: UC05 — View Suggested Tune
   As a signed-in Musician
   I want SessionReady to suggest a Tune from my Tunebook
-  So that I can practice without looking at the Dots unless I ask for them
+  So that I can practise without looking at the Dots unless I ask for them
 
   Scenario: Basic flow — Displays Title, Key Signature, and Type/Time signature, and hides Dots
     Given I am signed in as "fiddler" with password "secret123"

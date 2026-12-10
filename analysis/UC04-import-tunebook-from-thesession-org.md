@@ -31,7 +31,7 @@ populates the Musician's Tunebook from it.
    parses the ABC Notation, and imports it into the Tunebook (included use case
    UC13). If a Tune with the same Title already exists with only a Title (no
    other metadata or Dots), the system enriches it with the imported metadata
-   and Dots while preserving its Last Practiced and Confidence; if it already
+   and Dots while preserving its Last Practised and Confidence; if it already
    has metadata or Dots, it is skipped.
 6. The system confirms that the import has started (with the number of Tunes
    being imported).
@@ -45,5 +45,5 @@ populates the Musician's Tunebook from it.
 
 ## Postconditions
 - The Musician's Tunebook contains the newly imported Tunes (each with no Last
-  Practiced and no Confidence), and any previously title-only matching Tunes
+  Practised and no Confidence), and any previously title-only matching Tunes
   are enriched with metadata and Dots while preserving their practice history.

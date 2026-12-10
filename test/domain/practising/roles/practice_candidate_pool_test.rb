@@ -16,22 +16,22 @@ module Practising
         end
       end
 
-      test "weights never-practiced and older Tunes higher than recently practiced Tunes" do
-        never_practiced = Music::Tune.new(id: 1, title: "Never", last_practiced: nil, confidence: 2)
-        old_tune = Music::Tune.new(id: 2, title: "Old", last_practiced: "2026-11-29T12:00:00Z", confidence: 2)
-        recent_tune = Music::Tune.new(id: 3, title: "Recent", last_practiced: "2026-12-09T11:00:00Z", confidence: 2)
+      test "weights never-practised and older Tunes higher than recently practised Tunes" do
+        never_practised = Music::Tune.new(id: 1, title: "Never", last_practised: nil, confidence: 2)
+        old_tune = Music::Tune.new(id: 2, title: "Old", last_practised: "2026-11-29T12:00:00Z", confidence: 2)
+        recent_tune = Music::Tune.new(id: 3, title: "Recent", last_practised: "2026-12-09T11:00:00Z", confidence: 2)
 
-        tunebook = Music::Tunebook.new(id: 1, tunes: [ never_practiced, old_tune, recent_tune ])
+        tunebook = Music::Tunebook.new(id: 1, tunes: [ never_practised, old_tune, recent_tune ])
         pool = PracticeCandidatePool.new(tunebook, now: @now)
 
-        assert_operator pool.weight_for(never_practiced), :>, pool.weight_for(old_tune)
+        assert_operator pool.weight_for(never_practised), :>, pool.weight_for(old_tune)
         assert_operator pool.weight_for(old_tune), :>, pool.weight_for(recent_tune)
       end
 
       test "weights lower confidence higher than higher confidence" do
-        low = Music::Tune.new(id: 1, title: "Low", last_practiced: "2026-12-01T12:00:00Z", confidence: 1)
-        mid = Music::Tune.new(id: 2, title: "Mid", last_practiced: "2026-12-01T12:00:00Z", confidence: 2)
-        high = Music::Tune.new(id: 3, title: "High", last_practiced: "2026-12-01T12:00:00Z", confidence: 3)
+        low = Music::Tune.new(id: 1, title: "Low", last_practised: "2026-12-01T12:00:00Z", confidence: 1)
+        mid = Music::Tune.new(id: 2, title: "Mid", last_practised: "2026-12-01T12:00:00Z", confidence: 2)
+        high = Music::Tune.new(id: 3, title: "High", last_practised: "2026-12-01T12:00:00Z", confidence: 3)
 
         tunebook = Music::Tunebook.new(id: 1, tunes: [ low, mid, high ])
         pool = PracticeCandidatePool.new(tunebook, now: @now)
@@ -91,9 +91,9 @@ module Practising
         assert reset_needed
       end
 
-      test "statistically favours older, lower-confidence Tune over recently practiced high-confidence Tune" do
-        rusty = Music::Tune.new(id: 1, title: "Rusty", last_practiced: nil, confidence: 1)
-        polished = Music::Tune.new(id: 2, title: "Polished", last_practiced: "2026-12-09T12:00:00Z", confidence: 3)
+      test "statistically favours older, lower-confidence Tune over recently practised high-confidence Tune" do
+        rusty = Music::Tune.new(id: 1, title: "Rusty", last_practised: nil, confidence: 1)
+        polished = Music::Tune.new(id: 2, title: "Polished", last_practised: "2026-12-09T12:00:00Z", confidence: 3)
         tunebook = Music::Tunebook.new(id: 1, tunes: [ rusty, polished ])
         pool = PracticeCandidatePool.new(tunebook, rng: Random.new(1234), now: @now)
 

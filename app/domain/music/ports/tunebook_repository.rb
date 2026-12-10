@@ -11,7 +11,7 @@ module Music
         raise NotImplementedError
       end
 
-      def record_practice(tunebook_id, tune_id, last_practiced:, confidence:)
+      def record_practice(tunebook_id, tune_id, last_practised:, confidence:)
         raise NotImplementedError
       end
 

@@ -24,7 +24,7 @@ it.
    from the ABC, overriding any manually entered values for those fields.
 5. The system validates the entry: the Title is non-empty and does not duplicate
    another Tune's Title in the Tunebook.
-6. The system saves the updated Tune. The Tune's Last Practiced and Confidence
+6. The system saves the updated Tune. The Tune's Last Practised and Confidence
    are unchanged.
 
 ## Alternative flows
@@ -40,4 +40,4 @@ it.
 
 ## Postconditions
 - The Tune in the Tunebook reflects the Musician's changes, with metadata derived
-  from ABC Notation where present. Last Practiced and Confidence are preserved.
+  from ABC Notation where present. Last Practised and Confidence are preserved.

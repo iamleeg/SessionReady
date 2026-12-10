@@ -1,7 +1,7 @@
 module Music
   module Contexts
     # DCI Context for UC09 — View Tunebook.
-    # Supports sorting by any Tunebook column (default: last_practiced) and pagination (default: 100/page).
+    # Supports sorting by any Tunebook column (default: last_practised) and pagination (default: 100/page).
     class ViewTunebookContext
       DEFAULT_PER_PAGE = 100
 

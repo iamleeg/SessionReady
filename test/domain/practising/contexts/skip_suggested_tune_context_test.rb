@@ -40,7 +40,7 @@ module Practising
       end
 
       setup do
-        @tune_a = Music::Tune.new(id: 1, title: "The Kesh Jig", last_practiced: "2026-12-01T10:00:00Z", confidence: 2)
+        @tune_a = Music::Tune.new(id: 1, title: "The Kesh Jig", last_practised: "2026-12-01T10:00:00Z", confidence: 2)
         @tune_b = Music::Tune.new(id: 2, title: "Cooley's")
         @tunebook = Music::Tunebook.new(id: 3, tunes: [ @tune_a, @tune_b ])
         @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: @tunebook)
@@ -89,7 +89,7 @@ module Practising
 
         assert result.success?
         assert_equal @tune_a, result.skipped_tune
-        assert_equal "2026-12-01T10:00:00Z", result.skipped_tune.last_practiced
+        assert_equal "2026-12-01T10:00:00Z", result.skipped_tune.last_practised
         assert_equal 2, result.skipped_tune.confidence
         assert_equal [ 1 ], @history_repo.suggested_tune_ids(10)
       end

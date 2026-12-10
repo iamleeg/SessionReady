@@ -144,7 +144,7 @@ module Music
           beat_unit: parsed_unit,
           length: parsed_length,
           dots: present_or_nil(dots),
-          last_practiced: nil,
+          last_practised: nil,
           confidence: nil
         )
 

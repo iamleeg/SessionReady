@@ -28,16 +28,16 @@ module Practising
           @tunes = tunes.each_with_object({}) { |t, h| h[t.id] = t }
         end
 
-        def record_practice(tunebook_id, tune_id, last_practiced:, confidence:)
+        def record_practice(tunebook_id, tune_id, last_practised:, confidence:)
           original = @tunes.fetch(tune_id)
           updated = Music::Tune.new(
             id: original.id,
             title: original.title,
-            last_practiced: last_practiced,
+            last_practised: last_practised,
             confidence: confidence
           )
           @tunes[tune_id] = updated
-          @recorded = { tunebook_id: tunebook_id, tune_id: tune_id, last_practiced: last_practiced, confidence: confidence }
+          @recorded = { tunebook_id: tunebook_id, tune_id: tune_id, last_practised: last_practised, confidence: confidence }
           updated
         end
       end
@@ -94,7 +94,7 @@ module Practising
         assert_raises(Practising::ContractError) { context.call(tune_id: 7) }
       end
 
-      test "basic flow records Last Practiced and leaves Confidence unchanged when omitted" do
+      test "basic flow records Last Practised and leaves Confidence unchanged when omitted" do
         context = RecordPracticeContext.new(
           sign_in_repository: @sign_in_repo,
           tunebook_repository: @tunebook_repo,
@@ -105,11 +105,11 @@ module Practising
         result = context.call(tune_id: 7)
 
         assert result.success?
-        assert_equal "2026-12-10T09:30:00Z", result.tune.last_practiced
+        assert_equal "2026-12-10T09:30:00Z", result.tune.last_practised
         assert_equal 2, result.tune.confidence
       end
 
-      test "alternative flow A1 records Last Practiced and replaces Confidence when supplied" do
+      test "alternative flow A1 records Last Practised and replaces Confidence when supplied" do
         context = RecordPracticeContext.new(
           sign_in_repository: @sign_in_repo,
           tunebook_repository: @tunebook_repo,
@@ -120,7 +120,7 @@ module Practising
         result = context.call(tune_id: 7, confidence: 3)
 
         assert result.success?
-        assert_equal "2026-12-10T09:30:00Z", result.tune.last_practiced
+        assert_equal "2026-12-10T09:30:00Z", result.tune.last_practised
         assert_equal 3, result.tune.confidence
       end
 

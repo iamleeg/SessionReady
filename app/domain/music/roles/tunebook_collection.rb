@@ -15,7 +15,7 @@ module Music
 
       # Enforces Tunebook::addTune OCL pre and postconditions:
       # - pre:  not self.tunes->exists(t | t.title = tune.title)
-      # - post: self.tunes->includes(tune) and tune.lastPracticed.oclIsUndefined() and tune.confidence.oclIsUndefined()
+      # - post: self.tunes->includes(tune) and tune.lastPractised.oclIsUndefined() and tune.confidence.oclIsUndefined()
       def add_tune(tune)
         if includes_title?(tune.title)
           raise ContractError, "Precondition violated: not self.tunes->exists(t | t.title = tune.title)"
@@ -48,7 +48,7 @@ module Music
 
       # Enforces Tunebook::updateTune OCL pre and postconditions:
       # - pre:  tune.title.size() > 0 and no other Tune in Tunebook shares tune.title
-      # - post: result.title = tune.title and result.lastPracticed = existing.lastPracticed
+      # - post: result.title = tune.title and result.lastPractised = existing.lastPractised
       #         and result.confidence = existing.confidence
       def update_tune(existing_tune, updated_tune)
         unless existing_tune.is_a?(Music::Tune) && tunes.any? { |t| t.id == existing_tune.id }
@@ -62,9 +62,9 @@ module Music
         saved = @tunebook_repository.update_tune(id, updated_tune)
         unless saved.is_a?(Music::Tune) &&
                saved.title == updated_tune.title &&
-               saved.last_practiced == existing_tune.last_practiced &&
+               saved.last_practised == existing_tune.last_practised &&
                saved.confidence == existing_tune.confidence
-          raise ContractError, "Postcondition violated: updated Tune must preserve Last Practiced and Confidence"
+          raise ContractError, "Postcondition violated: updated Tune must preserve Last Practised and Confidence"
         end
 
         saved
@@ -77,8 +77,8 @@ module Music
           raise ContractError, "Postcondition violated: newly added Tune must be persisted"
         end
 
-        unless saved_tune.last_practiced.nil? && saved_tune.confidence.nil?
-          raise ContractError, "Postcondition violated: new Tune must have no Last Practiced and no Confidence"
+        unless saved_tune.last_practised.nil? && saved_tune.confidence.nil?
+          raise ContractError, "Postcondition violated: new Tune must have no Last Practised and no Confidence"
         end
       end
     end

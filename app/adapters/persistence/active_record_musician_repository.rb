@@ -71,7 +71,7 @@ module Persistence
           beat_unit: t.beat_unit,
           length: t.length,
           dots: t.dots,
-          last_practiced: t.last_practiced,
+          last_practised: t.last_practised,
           confidence: t.confidence
         )
       end

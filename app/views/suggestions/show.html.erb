@@ -1,100 +1,100 @@
-<p>Signed in as <strong><%= @musician.username %></strong></p>
-
-<h1>Suggested Tune</h1>
+<% content_for :full_width, "true" %>
+<% content_for :title, @empty_tunebook ? "Suggested Tune" : @suggested_tune.title %>
 
 <% if @empty_tunebook %>
-  <p>Your Tunebook is empty. <%= link_to "Add Tune", new_tune_path %> manually, by ABC Notation, or <%= link_to "import from thesession.org", new_tunebook_import_path %> to start practising.</p>
+  <div class="stand">
+    <div class="stage">
+      <h1>Suggested Tune</h1>
+      <p class="prose">Your Tunebook is empty. <%= link_to "Add Tune", new_tune_path %> manually, by ABC Notation, or <%= link_to "import from thesession.org", new_tunebook_import_path %> to start practising.</p>
+    </div>
+  </div>
 <% else %>
-  <h2 data-testid="suggested-tune-title"><%= @suggested_tune.title %></h2>
-
-  <% if @suggested_tune.key_tonic && @suggested_tune.key_mode %>
-    <p>Key: <%= Music::TonicNote::LABELS.fetch(@suggested_tune.key_tonic) %> <%= Music::Mode::LABELS.fetch(@suggested_tune.key_mode) %></p>
-  <% end %>
-
-  <% type_label = @suggested_tune.tune_type ? Music::TuneType::LABELS.fetch(@suggested_tune.tune_type) : nil %>
-  <% ts_label = (@suggested_tune.beats_per_bar && @suggested_tune.beat_unit) ? "#{@suggested_tune.beats_per_bar}/#{@suggested_tune.beat_unit}" : nil %>
-  <% if type_label && ts_label %>
-    <p>Meter: <%= type_label %> (<%= ts_label %>)</p>
-  <% elsif type_label %>
-    <p>Type: <%= type_label %></p>
-  <% elsif ts_label %>
-    <p>Time Signature: <%= ts_label %></p>
-  <% end %>
-
-  <% if @suggested_tune.last_practiced.present? %>
-    <p data-testid="practice-history">
-      Last practiced on <%= format_practice_date(@suggested_tune.last_practiced) %><% if @suggested_tune.confidence %> — Confidence: <%= @suggested_tune.confidence %> (<%= Music::Tune::CONFIDENCE_LABELS.fetch(@suggested_tune.confidence) %>)<% end %>
-    </p>
-  <% end %>
-
   <section
-    aria-label="Record practice"
+    class="stand<%= " with-dots" if @disclosed_dots.present? %>"
+    aria-labelledby="suggested-tune-title"
     data-controller="practice-shortcuts"
     data-action="keydown@window->practice-shortcuts#handleKeydown"
   >
-    <%= button_to "Record Practice Complete",
-                  practice_path(tune_id: @suggested_tune.id),
-                  method: :post,
-                  aria: { keyshortcuts: "Space" },
-                  data: { practice_shortcuts_target: "action", shortcut: "Space" } %>
-    <p>Or record practice complete with Confidence:</p>
-    <div>
-      <% Music::Tune::CONFIDENCE_LABELS.each do |level, label| %>
-        <%= button_to "Confidence #{level} — #{label}",
-                      practice_path(tune_id: @suggested_tune.id, confidence: level),
-                      method: :post,
-                      aria: { keyshortcuts: level.to_s },
-                      data: { practice_shortcuts_target: "action", shortcut: level.to_s } %>
-      <% end %>
-    </div>
-    <% if @musician.tunebook.tunes.size > 1 %>
-      <div>
-        <%= button_to "Skip",
-                      skip_path(tune_id: @suggested_tune.id),
-                      method: :post,
-                      aria: { keyshortcuts: "s" },
-                      data: { practice_shortcuts_target: "action", shortcut: "s" } %>
+    <div class="stage">
+      <p class="teaser">Your next tune to practise:</p>
+      <div class="title-box">
+        <h1 id="suggested-tune-title" class="tune-title" style="<%= tune_title_style(@suggested_tune.title) %>" data-testid="suggested-tune-title"><%= @suggested_tune.title %></h1>
       </div>
-    <% end %>
 
-    <% if @suggested_tune.dots.present? %>
-      <div>
-        <% if @disclosure_scope.nil? %>
-          <%= link_to "Show Dots",
-                      dots_path(tune_id: @suggested_tune.id, scope: Practising::DisclosureScope::PREVIEW),
-                      aria: { keyshortcuts: "d" },
-                      data: { practice_shortcuts_target: "action", shortcut: "d" } %>
-        <% elsif @disclosure_scope == Practising::DisclosureScope::PREVIEW %>
-          <%= link_to "Show the Rest",
-                      dots_path(tune_id: @suggested_tune.id, scope: Practising::DisclosureScope::FULL),
-                      aria: { keyshortcuts: "d" },
-                      data: { practice_shortcuts_target: "action", shortcut: "d" } %>
-        <% elsif @disclosure_scope == Practising::DisclosureScope::FULL %>
-          <%= link_to "Hide Dots",
-                      dots_path(tune_id: @suggested_tune.id, scope: "hidden"),
+      <% meta = [ tune_key_label(@suggested_tune), tune_meter_label(@suggested_tune) ].compact %>
+      <% if meta.any? %>
+        <p class="tune-meta"><%= meta.join(", ") %></p>
+      <% end %>
+
+      <% if @suggested_tune.last_practised.present? %>
+        <p class="history" data-testid="practice-history">
+          <span class="nowrap">Last practised on <%= format_practice_date(@suggested_tune.last_practised) %></span>
+          <% if @suggested_tune.confidence %>
+            <span class="nowrap">— Confidence: <%= @suggested_tune.confidence %> (<%= Music::Tune::CONFIDENCE_LABELS.fetch(@suggested_tune.confidence) %>)</span>
+          <% end %>
+        </p>
+      <% end %>
+
+      <div class="row">
+        <% if @suggested_tune.dots.present? %>
+          <% dots_label, next_scope =
+               case @disclosure_scope
+               when Practising::DisclosureScope::PREVIEW then [ "Show the Rest", Practising::DisclosureScope::FULL ]
+               when Practising::DisclosureScope::FULL then [ "Hide Dots", "hidden" ]
+               else [ "Show Dots", Practising::DisclosureScope::PREVIEW ]
+               end %>
+          <%= link_to dots_label,
+                      dots_path(tune_id: @suggested_tune.id, scope: next_scope),
+                      class: "btn",
+                      autofocus: controller_name == "dots",
                       aria: { keyshortcuts: "d" },
                       data: { practice_shortcuts_target: "action", shortcut: "d" } %>
         <% end %>
+        <% if @musician.tunebook.tunes.size > 1 %>
+          <%= button_to "Skip",
+                        skip_path(tune_id: @suggested_tune.id),
+                        method: :post,
+                        aria: { keyshortcuts: "s" },
+                        data: { practice_shortcuts_target: "action", shortcut: "s" } %>
+        <% end %>
       </div>
-    <% end %>
 
-    <p><small>Keyboard shortcuts: <kbd>Space</kbd> to record practice complete, <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to record with Confidence<% if @musician.tunebook.tunes.size > 1 %>, <kbd>s</kbd> to skip<% end %><% if @suggested_tune.dots.present? %>, <kbd>d</kbd> to cycle dots<% end %>.</small></p>
-  </section>
-
-  <% if @disclosed_dots.present? %>
-    <section aria-label="Disclosed Dots">
-      <% if @musician.dots_display_mode == "sheet_music" %>
-        <div
-          data-controller="abc-renderer"
-          data-abc-renderer-abc-value="<%= @renderable_abc %>"
-          data-testid="sheet-music-score"
-        >
-          <div data-abc-renderer-target="canvas"></div>
-          <pre data-abc-renderer-target="fallback" data-testid="disclosed-dots"><%= @disclosed_dots %></pre>
-        </div>
-      <% else %>
-        <pre data-testid="disclosed-dots"><%= @disclosed_dots %></pre>
+      <% if @disclosed_dots.present? %>
+        <section class="score" aria-label="Disclosed Dots">
+          <% if @musician.dots_display_mode == "sheet_music" %>
+            <div
+              data-controller="abc-renderer"
+              data-abc-renderer-abc-value="<%= @renderable_abc %>"
+              data-testid="sheet-music-score"
+            >
+              <div data-abc-renderer-target="canvas"></div>
+              <pre data-abc-renderer-target="fallback" data-testid="disclosed-dots"><%= @disclosed_dots %></pre>
+            </div>
+          <% else %>
+            <pre data-testid="disclosed-dots"><%= @disclosed_dots %></pre>
+          <% end %>
+        </section>
       <% end %>
-    </section>
-  <% end %>
+    </div>
+
+    <div class="dock" role="group" aria-label="Record practice">
+      <div class="dock-in">
+        <%= button_to "Record Practice Complete",
+                      practice_path(tune_id: @suggested_tune.id),
+                      method: :post,
+                      class: "primary",
+                      aria: { keyshortcuts: "Space" },
+                      data: { practice_shortcuts_target: "action", shortcut: "Space" } %>
+        <% Music::Tune::CONFIDENCE_LABELS.each do |level, label| %>
+          <%= button_to practice_path(tune_id: @suggested_tune.id, confidence: level),
+                        method: :post,
+                        class: "conf",
+                        aria: { keyshortcuts: level.to_s },
+                        data: { practice_shortcuts_target: "action", shortcut: level.to_s } do %>
+            <%= confidence_pips(level) %><span><span class="visually-hidden">Confidence <%= level %> — </span><%= label %></span>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </section>
 <% end %>

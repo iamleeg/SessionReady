@@ -1,26 +1,28 @@
-<h1>Profile</h1>
+<% content_for :title, "Profile" %>
 
-<p>Signed in as <strong><%= @musician.username %></strong></p>
+<h1>Profile</h1>
 
 <section aria-label="Dots display preference">
   <h2>Dots Display</h2>
-  <%= form_with url: profile_path, method: :patch, local: true do |f| %>
+  <%= form_with url: profile_path, method: :patch, local: true, class: "form" do |f| %>
     <fieldset>
       <legend>How should disclosed Dots be displayed?</legend>
       <% Authentication::DotsDisplayMode::LABELS.each do |value, label| %>
-        <label>
+        <label class="choice">
           <%= radio_button_tag :dots_display_mode, value, @musician.dots_display_mode == value %>
           <%= label %>
         </label>
       <% end %>
     </fieldset>
-    <%= f.submit "Save Preferences" %>
+    <div class="row"><%= f.submit "Save Preferences" %></div>
   <% end %>
 </section>
 
 <section aria-label="Account management">
   <h2>Account</h2>
-  <p><%= link_to "Update Credentials", edit_credentials_path %></p>
-  <p><%= button_to "Log Out", sign_in_path, method: :delete %></p>
-  <p><%= link_to "Delete Account", new_account_deletion_path %></p>
+  <div class="row">
+    <%= link_to "Update Credentials", edit_credentials_path, class: "btn" %>
+    <%= button_to "Log Out", sign_in_path, method: :delete %>
+    <%= link_to "Delete Account", new_account_deletion_path %>
+  </div>
 </section>

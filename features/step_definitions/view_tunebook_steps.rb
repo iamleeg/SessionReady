@@ -1,4 +1,4 @@
-Given("my Tunebook contains a full Tune {string} in {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, Dots {string}, practiced on {string}, Confidence {int}") do |title, tonic, mode, tune_type, beats, unit, length, dots, last_practiced, confidence|
+Given("my Tunebook contains a full Tune {string} in {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, Dots {string}, practised on {string}, Confidence {int}") do |title, tonic, mode, tune_type, beats, unit, length, dots, last_practised, confidence|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   assert_not_nil musician, "Expected Musician 'fiddler' to exist"
   Web::Container.tunebook_repository.add_tune(
@@ -12,7 +12,7 @@ Given("my Tunebook contains a full Tune {string} in {string} {string}, type {str
       beat_unit: unit,
       length: length,
       dots: dots,
-      last_practiced: last_practiced,
+      last_practised: last_practised,
       confidence: confidence
     )
   )
@@ -22,21 +22,21 @@ When("I view my Tunebook") do
   visit tunebook_path
 end
 
-Then("the Tunebook row for {string} should show key {string}, meter {string}, length {string}, Dots {string}, Last Practiced {string}, and Confidence {string}") do |title, key_label, meter_label, length_label, dots, last_practiced, confidence|
+Then("the Tunebook row for {string} should show key {string}, meter {string}, length {string}, Dots {string}, Last Practised {string}, and Confidence {string}") do |title, key_label, meter_label, length_label, dots, last_practised, confidence|
   row = find("[data-testid='tunebook-tune']", text: title)
   assert_includes row.text, key_label
   assert_includes row.text, meter_label
   assert_includes row.text, length_label
   assert_includes row.text, dots
-  assert_includes row.text, last_practiced
+  assert_includes row.text, last_practised
   assert_includes row.text, confidence
 end
 
-Then("the Tunebook row for {string} should have an empty Last Practiced and no Confidence") do |title|
+Then("the Tunebook row for {string} should have an empty Last Practised and no Confidence") do |title|
   row = find("[data-testid='tunebook-tune']", text: title)
-  last_practiced_cell = row.find("[data-testid='tune-last-practiced']")
+  last_practised_cell = row.find("[data-testid='tune-last-practised']")
   confidence_cell = row.find("[data-testid='tune-confidence']")
-  assert_equal "", last_practiced_cell.text.strip
+  assert_equal "", last_practised_cell.text.strip
   assert_equal "", confidence_cell.text.strip
 end
 
@@ -68,7 +68,7 @@ When("I go to the next page of my Tunebook") do
 end
 
 Then("the Tunebook should list Tunes in order: {string}, {string}, {string}") do |t1, t2, t3|
-  titles = all("[data-testid='tunebook-tune'] td:first-child").map { |cell| cell.text.strip }
+  titles = all("[data-testid='tunebook-tune'] th[scope='row']").map { |cell| cell.text.strip }
   assert_equal [ t1, t2, t3 ], titles
 end
 

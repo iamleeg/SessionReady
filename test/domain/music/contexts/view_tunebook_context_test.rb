@@ -78,12 +78,12 @@ module Music
         assert result.empty_tunebook?
         refute result.success?
         assert_equal [], result.tunes
-        assert_equal "last_practiced", result.sort_by
+        assert_equal "last_practised", result.sort_by
         assert_equal "asc", result.direction
         assert_equal 100, result.per_page
       end
 
-      test "defaults to sorting by last_practiced asc with 100 per page and falls back on invalid sort params" do
+      test "defaults to sorting by last_practised asc with 100 per page and falls back on invalid sort params" do
         tunes = [ Music::Tune.new(id: 1, title: "The Kesh Jig") ]
         musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: Music::Tunebook.new(id: 5, tunes: tunes))
         sign_in = Authentication::SignIn.new(id: 10, musician: musician)
@@ -96,7 +96,7 @@ module Music
         result = context.call(sort_by: "bogus", direction: "sideways")
 
         assert result.success?
-        assert_equal "last_practiced", result.sort_by
+        assert_equal "last_practised", result.sort_by
         assert_equal "asc", result.direction
         assert_equal 100, repo.last_query[:per_page]
       end

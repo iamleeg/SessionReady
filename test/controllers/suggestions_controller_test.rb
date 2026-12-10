@@ -1,7 +1,7 @@
 require "test_helper"
 
 class SuggestionsControllerTest < ActionDispatch::IntegrationTest
-  def sign_up_and_add_tune(username:, title:, last_practiced: nil, confidence: nil)
+  def sign_up_and_add_tune(username:, title:, last_practised: nil, confidence: nil)
     post registrations_path, params: {
       username: username,
       password: "secret123",
@@ -10,7 +10,7 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
     musician = Web::Container.musician_repository.find_by_username(username)
     Web::Container.tunebook_repository.add_tune(
       musician.tunebook.id,
-      Music::Tune.new(title: title, last_practiced: last_practiced, confidence: confidence)
+      Music::Tune.new(title: title, last_practised: last_practised, confidence: confidence)
     )
   end
 
@@ -40,27 +40,27 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "button[data-practice-shortcuts-target='action'][data-shortcut='s'][aria-keyshortcuts='s']", text: "Skip"
   end
 
-  test "displays Last practiced date without Confidence when only Last Practiced is recorded" do
-    sign_up_and_add_tune(username: "fluter", title: "Cooley's", last_practiced: "2026-12-09T18:30:00Z")
+  test "displays Last practised date without Confidence when only Last Practised is recorded" do
+    sign_up_and_add_tune(username: "fluter", title: "Cooley's", last_practised: "2026-12-09T18:30:00Z")
 
     get suggestion_path
     assert_response :success
 
     assert_select "[data-testid='practice-history']" do |elements|
       text = elements.first.text.squish
-      assert_equal "Last practiced on 2026-12-09", text
+      assert_equal "Last practised on 2026-12-09", text
     end
   end
 
-  test "displays Last practiced date and Confidence when both are recorded" do
-    sign_up_and_add_tune(username: "piper", title: "Drowsy Maggie", last_practiced: "2026-12-09T18:30:00Z", confidence: 2)
+  test "displays Last practised date and Confidence when both are recorded" do
+    sign_up_and_add_tune(username: "piper", title: "Drowsy Maggie", last_practised: "2026-12-09T18:30:00Z", confidence: 2)
 
     get suggestion_path
     assert_response :success
 
     assert_select "[data-testid='practice-history']" do |elements|
       text = elements.first.text.squish
-      assert_equal "Last practiced on 2026-12-09 — Confidence: 2 (Went OK)", text
+      assert_equal "Last practised on 2026-12-09 — Confidence: 2 (Went OK)", text
     end
   end
 end

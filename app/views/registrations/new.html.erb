@@ -1,26 +1,28 @@
+<% content_for :title, "Create Account" %>
+
 <h1>Create Account</h1>
 
 <% if @error_message.present? %>
   <p role="alert"><%= @error_message %></p>
 <% end %>
 
-<%= form_with url: registrations_path, method: :post, local: true do %>
-  <div>
+<%= form_with url: registrations_path, method: :post, local: true, class: "form" do %>
+  <div class="field">
     <%= label_tag :username, "Username" %>
     <%= text_field_tag :username, @username, autocomplete: "username" %>
   </div>
 
-  <div>
+  <div class="field">
     <%= label_tag :password, "Password" %>
     <%= password_field_tag :password, nil, autocomplete: "new-password" %>
   </div>
 
-  <div>
+  <div class="field">
     <%= label_tag :password_confirmation, "Confirm Password" %>
     <%= password_field_tag :password_confirmation, nil, autocomplete: "new-password" %>
   </div>
 
-  <div>
+  <div class="row">
     <%= submit_tag "Create Account" %>
   </div>
 <% end %>

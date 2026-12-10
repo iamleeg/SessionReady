@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_101500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_140000) do
   create_table "musicians", force: :cascade do |t|
     t.string "username", null: false
     t.string "credential_digest", null: false
@@ -62,7 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_101500) do
     t.datetime "updated_at", null: false
     t.integer "length"
     t.text "dots"
-    t.string "last_practiced"
+    t.string "last_practised"
     t.integer "confidence"
     t.integer "key_tonic"
     t.integer "key_mode"

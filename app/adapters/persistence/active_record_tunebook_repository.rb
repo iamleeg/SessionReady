@@ -20,7 +20,7 @@ module Persistence
         beat_unit: tune.beat_unit,
         length: tune.length,
         dots: tune.dots,
-        last_practiced: tune.last_practiced,
+        last_practised: tune.last_practised,
         confidence: tune.confidence
       )
       tune_to_domain(tune_record)
@@ -28,16 +28,16 @@ module Persistence
       raise Music::ContractError, "Invariant violated: Tunebook.tunes->isUnique(t | t.title)"
     end
 
-    def record_practice(tunebook_id, tune_id, last_practiced:, confidence:)
+    def record_practice(tunebook_id, tune_id, last_practised:, confidence:)
       record = TunebookRecord.find(tunebook_id)
       tune_record = record.tunes.find(tune_id)
-      tune_record.update!(last_practiced: last_practiced, confidence: confidence)
+      tune_record.update!(last_practised: last_practised, confidence: confidence)
       tune_to_domain(tune_record)
     end
 
     ORDER_CLAUSES = {
-      [ "last_practiced", "asc" ] => "CASE WHEN last_practiced IS NULL THEN 0 ELSE 1 END ASC, last_practiced ASC, LOWER(title) ASC, id ASC",
-      [ "last_practiced", "desc" ] => "CASE WHEN last_practiced IS NULL THEN 1 ELSE 0 END ASC, last_practiced DESC, LOWER(title) ASC, id ASC",
+      [ "last_practised", "asc" ] => "CASE WHEN last_practised IS NULL THEN 0 ELSE 1 END ASC, last_practised ASC, LOWER(title) ASC, id ASC",
+      [ "last_practised", "desc" ] => "CASE WHEN last_practised IS NULL THEN 1 ELSE 0 END ASC, last_practised DESC, LOWER(title) ASC, id ASC",
       [ "title", "asc" ] => "LOWER(title) ASC, id ASC",
       [ "title", "desc" ] => "LOWER(title) DESC, id DESC",
       [ "key", "asc" ] => "CASE WHEN key_tonic IS NULL THEN 1 ELSE 0 END ASC, key_tonic ASC, key_mode ASC, LOWER(title) ASC, id ASC",
@@ -113,7 +113,7 @@ module Persistence
         beat_unit: t.beat_unit,
         length: t.length,
         dots: t.dots,
-        last_practiced: t.last_practiced,
+        last_practised: t.last_practised,
         confidence: t.confidence
       )
     end

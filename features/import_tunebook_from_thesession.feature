@@ -19,7 +19,7 @@ Feature: UC04 — Import Tunebook from thesession.org
 
   Scenario: Enriches existing title-only Tune and preserves practice history while skipping fully populated duplicates
     Given I am signed in as "fiddler" with password "secret123"
-    And my Tunebook contains a Tune titled "The Kesh Jig" practiced on "2026-12-01T10:00:00Z" with Confidence 2
+    And my Tunebook contains a Tune titled "The Kesh Jig" practised on "2026-12-01T10:00:00Z" with Confidence 2
     And my Tunebook contains "Cooley's" in "E" "dorian", type "reel", time signature 4/4, with Dots "custom dots"
     And the local thesession.org cache contains tune 10935 "The Kesh Jig" with 1 setting
     And the local thesession.org cache contains tune 20001 "Cooley's" with 1 setting
@@ -27,7 +27,7 @@ Feature: UC04 — Import Tunebook from thesession.org
     When I ask to import my Tunebook from thesession.org
     And I submit thesession.org Tunebook "56194"
     And I confirm importing the Tunebook
-    Then "The Kesh Jig" should have key "G" "major", type "jig", time signature 6/8, length 32, Last Practiced "2026-12-01T10:00:00Z", and Confidence 2
+    Then "The Kesh Jig" should have key "G" "major", type "jig", time signature 6/8, length 32, Last Practised "2026-12-01T10:00:00Z", and Confidence 2
     And "Cooley's" should still have Dots "custom dots"
 
   Scenario: Alternative flow A1 — Member not found or fetch fails

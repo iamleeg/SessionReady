@@ -8,14 +8,14 @@ Feature: UC03 — Add Tune to Tunebook
     When I ask to add a Tune to my Tunebook
     And I enter Tune details with Title "The Kesh Jig", Tonic "G", Mode "Major", Type "Jig", Length "32", and Dots "G3 GAB|ABA ABd|"
     Then my Tunebook should include "The Kesh Jig"
-    And "The Kesh Jig" should have key "G" "major", type "jig", time signature 6/8, length 32, and no Last Practiced or Confidence
+    And "The Kesh Jig" should have key "G" "major", type "jig", time signature 6/8, length 32, and no Last Practised or Confidence
 
   Scenario: Basic flow — Musician adds a Slip Jig with custom length
     Given I am signed in as "fiddler" with password "secret123"
     When I ask to add a Tune to my Tunebook
     And I enter Tune details with Title "The Butterfly", Tonic "E", Mode "Minor", Type "Slip Jig", and custom Length "24"
     Then my Tunebook should include "The Butterfly"
-    And "The Butterfly" should have key "E" "minor", type "slip_jig", time signature 9/8, length 24, and no Last Practiced or Confidence
+    And "The Butterfly" should have key "E" "minor", type "slip_jig", time signature 9/8, length 24, and no Last Practised or Confidence
 
   Scenario: Alternative flow A3 — Duplicate Title
     Given I am signed in as "fiddler" with password "secret123"
@@ -51,7 +51,7 @@ Feature: UC03 — Add Tune to Tunebook
       eB B2 eBgB|eB B2 defg|afec dBAF|DEFD E2:|
       """
     Then my Tunebook should include "Cooley's"
-    And "Cooley's" should have key "E" "dorian", type "reel", time signature 4/4, length 32, and no Last Practiced or Confidence
+    And "Cooley's" should have key "E" "dorian", type "reel", time signature 4/4, length 32, and no Last Practised or Confidence
 
   Scenario: Alternative flow A2 + A3 — ABC Notation with duplicate Title
     Given I am signed in as "fiddler" with password "secret123"
