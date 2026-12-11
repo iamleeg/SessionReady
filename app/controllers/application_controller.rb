@@ -22,9 +22,20 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  before_action :require_sign_in
+
   helper_method :current_sign_in, :current_musician
 
+  # Every action requires a signed-in Musician unless its controller opts out.
+  def self.allow_signed_out(**options)
+    skip_before_action :require_sign_in, **options
+  end
+
   private
+
+  def require_sign_in
+    redirect_to root_path unless current_sign_in
+  end
 
   def current_sign_in
     return @current_sign_in if defined?(@current_sign_in)

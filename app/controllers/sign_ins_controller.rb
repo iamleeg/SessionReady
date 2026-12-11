@@ -15,6 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class SignInsController < ApplicationController
+  allow_signed_out
+
   def new
   end
 

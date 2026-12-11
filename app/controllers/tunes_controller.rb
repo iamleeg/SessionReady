@@ -18,20 +18,10 @@ class TunesController < ApplicationController
   LENGTH_PRESETS = %w[16 32 48 64].freeze
 
   def new
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     @form = {}
   end
 
   def create
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     case params[:source]
     when "abc"
       handle_abc_submission
@@ -43,11 +33,6 @@ class TunesController < ApplicationController
   end
 
   def edit
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     tune_id = Integer(params[:id], 10)
     @tune = current_musician.tunebook.tunes.find { |t| t.id == tune_id }
     unless @tune
@@ -61,11 +46,6 @@ class TunesController < ApplicationController
   end
 
   def update
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     tune_id = Integer(params[:id], 10)
     @tune = current_musician.tunebook.tunes.find { |t| t.id == tune_id }
     unless @tune
@@ -111,11 +91,6 @@ class TunesController < ApplicationController
   end
 
   def destroy
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     tune_id = Integer(params[:id], 10)
     result = Web::Container.remove_tune_from_tunebook(session: session).call(tune_id: tune_id)
     redirect_to tunebook_path, notice: "Removed '#{result.removed_tune.title}' from your Tunebook."

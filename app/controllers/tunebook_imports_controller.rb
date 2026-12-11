@@ -16,17 +16,9 @@
 
 class TunebookImportsController < ApplicationController
   def new
-    unless current_sign_in
-      redirect_to root_path
-    end
   end
 
   def create
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     if params[:confirm_member_id].present?
       member_id = Integer(params[:confirm_member_id], 10)
       tune_ids = Array(params[:tune_ids]).map(&:to_i).select { |id| id > 0 }.uniq

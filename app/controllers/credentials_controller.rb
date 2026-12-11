@@ -16,17 +16,9 @@
 
 class CredentialsController < ApplicationController
   def edit
-    unless current_sign_in
-      redirect_to root_path
-    end
   end
 
   def update
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     result = Web::Container.update_credentials(session: session).call(
       current_credentials: params[:current_password],
       new_credentials: params[:new_password],

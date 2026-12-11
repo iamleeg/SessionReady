@@ -16,11 +16,6 @@
 
 class PracticesController < ApplicationController
   def create
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     tune_id = Integer(params[:tune_id], 10)
     confidence = params[:confidence].present? ? Integer(params[:confidence], 10) : nil
 

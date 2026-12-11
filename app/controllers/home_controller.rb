@@ -15,6 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class HomeController < ApplicationController
+  allow_signed_out
+
   def index
     return unless current_sign_in
 

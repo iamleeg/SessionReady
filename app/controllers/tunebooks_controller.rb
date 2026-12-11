@@ -16,11 +16,6 @@
 
 class TunebooksController < ApplicationController
   def show
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     @musician = current_musician
     page = [ params[:page].to_i, 1 ].max
     @result = Web::Container.view_tunebook(session: session).call(

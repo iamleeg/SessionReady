@@ -16,11 +16,6 @@
 
 class DotsController < ApplicationController
   def show
-    unless current_sign_in
-      redirect_to root_path
-      return
-    end
-
     @musician = current_musician
     @empty_tunebook = false
     tune_id = Integer(params[:tune_id], 10)
