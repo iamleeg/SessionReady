@@ -17,7 +17,7 @@
 module Authentication
   module Contexts
     # DCI Context for UC14 — Update Credentials.
-    # Binds the signed-in Musician Data object to the CredentialHolder Role.
+    # Binds the signed-in Musician Data object to the CredentialHolder Role and their SignIn to ActiveSignIn.
     class UpdateCredentialsContext
       Result = Data.define(:success, :musician, :error_code, :error_message) do
         def success?
@@ -80,6 +80,11 @@ module Authentication
           raw_current: raw_current,
           raw_new: raw_new
         )
+
+        Authentication::Roles::ActiveSignIn.new(
+          current_sign_in,
+          sign_in_repository: @sign_in_repository
+        ).terminate_others
 
         Result.success(musician: updated_musician)
       end

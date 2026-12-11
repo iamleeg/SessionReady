@@ -93,6 +93,19 @@ module Persistence
       assert_nil @sign_in_repo.find_by_id(saved_sign_in.id)
     end
 
+    test "deletes a Musician's other SignIns without touching those of other Musicians" do
+      fiddler = @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest"))
+      piper = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+      kept, other = Array.new(2) { @sign_in_repo.save(Authentication::SignIn.new(musician: fiddler)) }
+      unrelated = @sign_in_repo.save(Authentication::SignIn.new(musician: piper))
+
+      @sign_in_repo.delete_others(kept)
+
+      assert_not_nil @sign_in_repo.find_by_id(kept.id)
+      assert_nil @sign_in_repo.find_by_id(other.id)
+      assert_not_nil @sign_in_repo.find_by_id(unrelated.id)
+    end
+
     test "adds tunes to a Tunebook and loads them when fetching the Musician" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved_musician = @musician_repo.save(Authentication::Musician.new(username: "fluter", credentials: "digest"))

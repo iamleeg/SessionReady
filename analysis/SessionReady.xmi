@@ -268,6 +268,15 @@
                     <role kind="postcondition"></role>
                 </xmi:Extension>
             </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_EF153D5A-2586-4E28-A734-B2A3C61F6AF7" constrainedElement="_DA175EFE-4F64-40D2-9303-30CC5F00D57C">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_EF153D5A-2586-4E28-A734-B2A3C61F6AF7.spec">
+                    <language>OCL</language>
+                    <body>SignIn.allInstances()-&gt;exists(s | s.musician.credentials &lt;&gt; s.musician.credentials@pre and SignIn.allInstances()-&gt;forAll(o | o.musician = s.musician implies o = s))</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="_3A527805-152C-4D9B-A366-E6ABE01DD9BE" name="">
             <memberEnd xmi:idref="_94945464-4A02-4D35-92AC-ED356C5C3C41"></memberEnd>

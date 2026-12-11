@@ -17,6 +17,8 @@ The Musician changes the credentials they use to sign in to SessionReady.
 4. The system verifies the current credentials and checks that the new
    credentials are provided and match the confirmation.
 5. The system replaces the stored credentials with the new credentials.
+6. The system ends any other SignIns the Musician has, keeping their current
+   SignIn.
 
 ## Alternative flows
 - **A1 — Current credentials invalid** (at step 4): the system informs the
@@ -30,3 +32,4 @@ The Musician changes the credentials they use to sign in to SessionReady.
 ## Postconditions
 - The system recognises the new credentials and no longer recognises the old
   credentials.
+- The Musician's current SignIn is the only SignIn they have.

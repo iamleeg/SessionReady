@@ -38,10 +38,17 @@ module Authentication
       class InMemorySignInRepository < Authentication::Ports::SignInRepository
         def initialize(sign_in = nil)
           @sign_in = sign_in
+          @others_deleted_for = []
         end
+
+        attr_reader :others_deleted_for
 
         def current
           @sign_in
+        end
+
+        def delete_others(sign_in)
+          @others_deleted_for << sign_in
         end
       end
 
@@ -86,6 +93,7 @@ module Authentication
         assert @credential_manager.verify_credentials("newsecret456", result.musician.credentials)
         assert_not @credential_manager.verify_credentials("oldsecret123", result.musician.credentials)
         assert_equal "hashed:newsecret456", @musician_repo.find_by_id(1).credentials
+        assert_equal [ @sign_in ], @sign_in_repo.others_deleted_for
       end
 
       test "alternative flow A1 rejects invalid current credentials without changing stored credentials" do
@@ -97,6 +105,7 @@ module Authentication
 
         assert_not result.success?
         assert_equal :invalid_current_credentials, result.error_code
+        assert_empty @sign_in_repo.others_deleted_for
         assert_equal "hashed:oldsecret123", @musician_repo.find_by_id(1).credentials
       end
 
@@ -127,6 +136,28 @@ module Authentication
       test "enforces UC14 OCL precondition when no SignIn exists" do
         context = Authentication::Contexts::UpdateCredentialsContext.new(
           sign_in_repository: InMemorySignInRepository.new(nil),
+          musician_repository: @musician_repo,
+          credential_manager: @credential_manager
+        )
+
+        assert_raises(Authentication::ContractError) do
+          context.call(
+            current_credentials: "oldsecret123",
+            new_credentials: "newsecret456",
+            new_credentials_confirmation: "newsecret456"
+          )
+        end
+      end
+
+      test "enforces UC14 postcondition when a broken SignInRepository ends the current SignIn too" do
+        broken_repo = Class.new(InMemorySignInRepository) do
+          def delete_others(_sign_in)
+            @sign_in = nil
+          end
+        end.new(@sign_in)
+
+        context = Authentication::Contexts::UpdateCredentialsContext.new(
+          sign_in_repository: broken_repo,
           musician_repository: @musician_repo,
           credential_manager: @credential_manager
         )

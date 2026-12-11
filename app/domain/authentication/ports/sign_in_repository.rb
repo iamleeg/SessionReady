@@ -32,6 +32,11 @@ module Authentication
       def delete(id = nil)
         raise NotImplementedError
       end
+
+      # Deletes every other SignIn belonging to the given SignIn's Musician.
+      def delete_others(sign_in)
+        raise NotImplementedError
+      end
     end
   end
 end

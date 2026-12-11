@@ -57,5 +57,9 @@ module Persistence
         SignInRecord.where(id: id).delete_all
       end
     end
+
+    def delete_others(sign_in)
+      SignInRecord.where(musician_id: sign_in.musician.id).where.not(id: sign_in.id).delete_all
+    end
   end
 end

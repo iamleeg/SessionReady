@@ -18,7 +18,8 @@ require "delegate"
 
 module Authentication
   module Roles
-    # DCI Role played by Authentication::SignIn during UC15 (Log Out) and UC12 (Delete Account).
+    # DCI Role played by Authentication::SignIn during UC15 (Log Out), UC12 (Delete Account),
+    # and UC14 (Update Credentials).
     class ActiveSignIn < SimpleDelegator
       def initialize(sign_in, sign_in_repository:)
         super(sign_in)
@@ -36,6 +37,15 @@ module Authentication
         end
 
         ended_id
+      end
+
+      # Ends the Musician's SignIns everywhere else, leaving this one active.
+      def terminate_others
+        @sign_in_repository.delete_others(__getobj__)
+
+        if @sign_in_repository.current&.id != id
+          raise ContractError, "Postcondition violated: the Musician's current SignIn must remain active"
+        end
       end
     end
   end

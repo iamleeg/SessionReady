@@ -14,49 +14,34 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-require "securerandom"
-
 module Web
-  # Driven adapter implementing Authentication::Ports::SignInRepository
-  # using Rails' built-in encrypted cookie session store (ActionDispatch::Request::Session).
+  # Driven adapter implementing Authentication::Ports::SignInRepository for a web browser.
+  # The Rails session identifies which SignIn is the browser's current one; whether that SignIn
+  # still exists is decided by the server-side records, so a copied cookie doesn't outlive it.
   class RailsSessionSignInRepository < Authentication::Ports::SignInRepository
-    SESSION_KEY = :authentication_sign_in
+    # Not :authentication_sign_in, whose cookies hold ids that were never recorded on the server.
+    SESSION_KEY = :recorded_sign_in
 
-    def initialize(session:, musician_repository:)
+    def initialize(session:, sign_in_records:)
       @session = session
-      @musician_repository = musician_repository
+      @sign_in_records = sign_in_records
     end
 
     def save(sign_in)
-      unless sign_in.is_a?(Authentication::SignIn)
-        raise Authentication::ContractError, "Expected an Authentication::SignIn"
-      end
+      saved = @sign_in_records.save(sign_in)
+      replaced = current
+      @sign_in_records.delete(replaced.id) if replaced
 
-      if sign_in.musician.id.nil?
-        raise Authentication::ContractError, "SignIn musician must be persisted"
-      end
-
-      sign_in_id = sign_in.id || SecureRandom.uuid
-      @session[SESSION_KEY] = {
-        "id" => sign_in_id,
-        "musician_id" => sign_in.musician.id
-      }
-
-      Authentication::SignIn.new(id: sign_in_id, musician: sign_in.musician)
+      @session[SESSION_KEY] = { "id" => saved.id, "musician_id" => saved.musician.id }
+      saved
     end
 
     def current
       data = @session[SESSION_KEY]
       return nil unless data.is_a?(Hash)
 
-      sign_in_id = data["id"] || data[:id]
-      musician_id = data["musician_id"] || data[:musician_id]
-      return nil if sign_in_id.nil? || musician_id.nil?
-
-      musician = @musician_repository.find_by_id(musician_id)
-      return nil unless musician
-
-      Authentication::SignIn.new(id: sign_in_id, musician: musician)
+      sign_in = @sign_in_records.find_by_id(data["id"])
+      sign_in if sign_in && sign_in.musician.id == data["musician_id"]
     end
 
     def find_by_id(id)
@@ -67,9 +52,15 @@ module Web
     end
 
     def delete(id = nil)
-      if id.nil? || current&.id == id
-        @session.delete(SESSION_KEY)
-      end
+      active_id = current&.id
+      return unless id.nil? || active_id.nil? || active_id == id
+
+      @sign_in_records.delete(active_id) if active_id
+      @session.delete(SESSION_KEY)
+    end
+
+    def delete_others(sign_in)
+      @sign_in_records.delete_others(sign_in)
     end
   end
 end

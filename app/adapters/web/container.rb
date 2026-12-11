@@ -27,16 +27,10 @@ module Web
     end
 
     def self.sign_in_repository(session: nil)
-      if session
-        Web::RailsSessionSignInRepository.new(
-          session: session,
-          musician_repository: musician_repository
-        )
-      else
-        Persistence::ActiveRecordSignInRepository.new(
-          musician_repository: musician_repository
-        )
-      end
+      records = Persistence::ActiveRecordSignInRepository.new(musician_repository: musician_repository)
+      return records unless session
+
+      Web::RailsSessionSignInRepository.new(session: session, sign_in_records: records)
     end
 
     def self.credential_manager
