@@ -68,7 +68,7 @@ class TunesController < ApplicationController
       abc_notation: params[:abc_notation]
     }
 
-    result = Web::Container.update_tune(session: session).call(
+    result = container.update_tune.call(
       tune_id: tune_id,
       title: params[:title],
       key_tonic: params[:key_tonic],
@@ -92,7 +92,7 @@ class TunesController < ApplicationController
 
   def destroy
     tune_id = Integer(params[:id], 10)
-    result = Web::Container.remove_tune_from_tunebook(session: session).call(tune_id: tune_id)
+    result = container.remove_tune_from_tunebook.call(tune_id: tune_id)
     redirect_to tunebook_path, notice: "Removed '#{result.removed_tune.title}' from your Tunebook."
   rescue ArgumentError, Music::ContractError
     redirect_to tunebook_path
@@ -102,7 +102,7 @@ class TunesController < ApplicationController
 
   def handle_thesession_submission
     @thesession_url = params[:thesession_url]
-    result = Web::Container.import_tune_from_the_session(session: session).call(
+    result = container.import_tune_from_the_session.call(
       url: @thesession_url.to_s,
       setting_id: params[:setting_id]
     )
@@ -122,7 +122,7 @@ class TunesController < ApplicationController
 
   def handle_abc_submission
     @abc_notation = params[:abc_notation]
-    result = Web::Container.add_tune_to_tunebook(session: session).call_from_abc(raw_abc: @abc_notation.to_s)
+    result = container.add_tune_to_tunebook.call_from_abc(raw_abc: @abc_notation.to_s)
 
     if result.success?
       redirect_to tunebook_path
@@ -149,7 +149,7 @@ class TunesController < ApplicationController
       dots: params[:dots]
     }
 
-    result = Web::Container.add_tune_to_tunebook(session: session).call(
+    result = container.add_tune_to_tunebook.call(
       title: params[:title],
       key_tonic: params[:key_tonic],
       key_mode: params[:key_mode],

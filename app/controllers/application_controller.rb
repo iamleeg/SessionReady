@@ -37,10 +37,14 @@ class ApplicationController < ActionController::Base
     redirect_to root_path unless current_sign_in
   end
 
+  def container
+    Web::Container.new(session: session)
+  end
+
   def current_sign_in
     return @current_sign_in if defined?(@current_sign_in)
 
-    @current_sign_in = Web::Container.sign_in_repository(session: session).current
+    @current_sign_in = container.sign_in_repository.current
   end
 
   def current_musician

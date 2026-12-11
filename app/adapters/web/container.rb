@@ -15,178 +15,123 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 module Web
+  # Wires the domain's contexts to their adapters, on behalf of one browser session (if there is one).
   class Container
+    # Shared by every request, so only stateless adapters belong here.
+    cattr_reader :musician_repository, default: Persistence::ActiveRecordMusicianRepository.new
+    cattr_reader :tunebook_repository, default: Persistence::ActiveRecordTunebookRepository.new
+    cattr_reader :credential_manager, default: Credentials::BcryptCredentialManager.new
+    cattr_reader :abc_parser, default: Abc::SubprocessAbcParser.new
+    cattr_reader :the_session_cache_store, default: TheSession::LocalCacheStore.new
+
     cattr_accessor :the_session_http_client_override
 
-    def self.musician_repository
-      Persistence::ActiveRecordMusicianRepository.new
+    def initialize(session: nil)
+      @session = session
     end
 
-    def self.tunebook_repository
-      Persistence::ActiveRecordTunebookRepository.new
+    def sign_in_repository
+      records = Persistence::ActiveRecordSignInRepository.new(musician_repository:)
+      return records unless @session
+
+      Web::RailsSessionSignInRepository.new(session: @session, sign_in_records: records)
     end
 
-    def self.sign_in_repository(session: nil)
-      records = Persistence::ActiveRecordSignInRepository.new(musician_repository: musician_repository)
-      return records unless session
-
-      Web::RailsSessionSignInRepository.new(session: session, sign_in_records: records)
+    def suggestion_history_repository
+      Web::RailsSessionSuggestionHistoryRepository.new(session: @session)
     end
 
-    def self.credential_manager
-      Credentials::BcryptCredentialManager.new
-    end
-
-    def self.register_musician(session: nil)
+    def register_musician
       Authentication::Contexts::RegisterMusicianContext.new(
-        musician_repository: musician_repository,
-        sign_in_repository: sign_in_repository(session: session),
-        credential_manager: credential_manager
+        musician_repository:, sign_in_repository:, credential_manager:
       )
     end
 
-    def self.log_in_musician(session: nil)
+    def log_in_musician
       Authentication::Contexts::LogInMusicianContext.new(
-        musician_repository: musician_repository,
-        sign_in_repository: sign_in_repository(session: session),
-        credential_manager: credential_manager
+        musician_repository:, sign_in_repository:, credential_manager:
       )
     end
 
-    def self.log_out_musician(session: nil)
-      Authentication::Contexts::LogOutMusicianContext.new(
-        sign_in_repository: sign_in_repository(session: session)
-      )
+    def log_out_musician
+      Authentication::Contexts::LogOutMusicianContext.new(sign_in_repository:)
     end
 
-    def self.update_credentials(session: nil)
+    def update_credentials
       Authentication::Contexts::UpdateCredentialsContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        musician_repository: musician_repository,
-        credential_manager: credential_manager
+        sign_in_repository:, musician_repository:, credential_manager:
       )
     end
 
-    def self.delete_account(session: nil)
+    def delete_account
       Authentication::Contexts::DeleteAccountContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        musician_repository: musician_repository,
-        tunebook_repository: tunebook_repository
+        sign_in_repository:, musician_repository:, tunebook_repository:
       )
     end
 
-    def self.update_profile_preferences(session: nil)
-      Authentication::Contexts::UpdateProfilePreferencesContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        musician_repository: musician_repository
-      )
+    def update_profile_preferences
+      Authentication::Contexts::UpdateProfilePreferencesContext.new(sign_in_repository:, musician_repository:)
     end
 
-    def self.change_shortcut_preference(session: nil)
-      Authentication::Contexts::ChangeShortcutPreferenceContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        musician_repository: musician_repository
-      )
+    def change_shortcut_preference
+      Authentication::Contexts::ChangeShortcutPreferenceContext.new(sign_in_repository:, musician_repository:)
     end
 
-    def self.abc_parser
-      Abc::SubprocessAbcParser.new
+    def add_tune_to_tunebook
+      Music::Contexts::AddTuneToTunebookContext.new(sign_in_repository:, tunebook_repository:, abc_parser:)
     end
 
-    def self.the_session_cache_store
-      TheSession::LocalCacheStore.new
-    end
-
-    def self.the_session_http_client
-      the_session_http_client_override || TheSession::HttpClient.new
-    end
-
-    def self.the_session_catalog
-      TheSession::CachedCatalog.new(
-        cache_store: the_session_cache_store,
-        http_client: the_session_http_client
-      )
-    end
-
-    def self.add_tune_to_tunebook(session: nil)
-      Music::Contexts::AddTuneToTunebookContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository,
-        abc_parser: abc_parser
-      )
-    end
-
-    def self.import_tune_from_the_session(session: nil)
+    def import_tune_from_the_session
       Music::Contexts::ImportTuneFromTheSessionContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository,
-        catalog: the_session_catalog,
-        abc_parser: abc_parser
+        sign_in_repository:, tunebook_repository:, catalog: the_session_catalog, abc_parser:
       )
     end
 
-    def self.import_tunebook_from_the_session(session: nil)
+    def import_tunebook_from_the_session
       Music::Contexts::ImportTunebookFromTheSessionContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository,
-        catalog: the_session_catalog,
-        abc_parser: abc_parser
+        sign_in_repository:, tunebook_repository:, catalog: the_session_catalog, abc_parser:
       )
     end
 
-    def self.view_tunebook(session: nil)
-      Music::Contexts::ViewTunebookContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository
-      )
+    def view_tunebook
+      Music::Contexts::ViewTunebookContext.new(sign_in_repository:, tunebook_repository:)
     end
 
-    def self.remove_tune_from_tunebook(session: nil)
-      Music::Contexts::RemoveTuneFromTunebookContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository
-      )
+    def remove_tune_from_tunebook
+      Music::Contexts::RemoveTuneFromTunebookContext.new(sign_in_repository:, tunebook_repository:)
     end
 
-    def self.update_tune(session: nil)
-      Music::Contexts::UpdateTuneContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository,
-        abc_parser: abc_parser
-      )
+    def update_tune
+      Music::Contexts::UpdateTuneContext.new(sign_in_repository:, tunebook_repository:, abc_parser:)
     end
 
-    def self.suggestion_history_repository(session:)
-      Web::RailsSessionSuggestionHistoryRepository.new(session: session)
+    def view_suggested_tune
+      Practising::Contexts::ViewSuggestedTuneContext.new(sign_in_repository:, suggestion_history_repository:)
     end
 
-    def self.view_suggested_tune(session:)
-      Practising::Contexts::ViewSuggestedTuneContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        suggestion_history_repository: suggestion_history_repository(session: session)
-      )
-    end
-
-    def self.record_practice(session:)
+    def record_practice
       Practising::Contexts::RecordPracticeContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        tunebook_repository: tunebook_repository,
-        suggestion_history_repository: suggestion_history_repository(session: session)
+        sign_in_repository:, tunebook_repository:, suggestion_history_repository:
       )
     end
 
-    def self.skip_suggested_tune(session:)
-      Practising::Contexts::SkipSuggestedTuneContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        suggestion_history_repository: suggestion_history_repository(session: session)
-      )
+    def skip_suggested_tune
+      Practising::Contexts::SkipSuggestedTuneContext.new(sign_in_repository:, suggestion_history_repository:)
     end
 
-    def self.disclose_dots(session:)
-      Practising::Contexts::DiscloseDotsContext.new(
-        sign_in_repository: sign_in_repository(session: session),
-        suggestion_history_repository: suggestion_history_repository(session: session)
-      )
+    def disclose_dots
+      Practising::Contexts::DiscloseDotsContext.new(sign_in_repository:, suggestion_history_repository:)
+    end
+
+    private
+
+    def the_session_catalog
+      TheSession::CachedCatalog.new(cache_store: the_session_cache_store, http_client: the_session_http_client)
+    end
+
+    # Looked up every time, because tests override it while the app is running.
+    def the_session_http_client
+      the_session_http_client_override || TheSession::HttpClient.new
     end
   end
 end

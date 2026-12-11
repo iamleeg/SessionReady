@@ -15,7 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 Given("a Musician with username {string} and password {string} exists") do |username, password|
-  result = Web::Container.register_musician.call(
+  result = Web::Container.new.register_musician.call(
     username: username,
     credentials: password,
     credentials_confirmation: password
@@ -24,7 +24,7 @@ Given("a Musician with username {string} and password {string} exists") do |user
 end
 
 Given("a Musician with username {string} and password {string} exists with a Tune {string} in their Tunebook") do |username, password, tune_title|
-  result = Web::Container.register_musician.call(
+  result = Web::Container.new.register_musician.call(
     username: username,
     credentials: password,
     credentials_confirmation: password

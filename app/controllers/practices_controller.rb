@@ -19,7 +19,7 @@ class PracticesController < ApplicationController
     tune_id = Integer(params[:tune_id], 10)
     confidence = params[:confidence].present? ? Integer(params[:confidence], 10) : nil
 
-    Web::Container.record_practice(session: session).call(
+    container.record_practice.call(
       tune_id: tune_id,
       confidence: confidence
     )

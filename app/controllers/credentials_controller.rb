@@ -19,7 +19,7 @@ class CredentialsController < ApplicationController
   end
 
   def update
-    result = Web::Container.update_credentials(session: session).call(
+    result = container.update_credentials.call(
       current_credentials: params[:current_password],
       new_credentials: params[:new_password],
       new_credentials_confirmation: params[:new_password_confirmation]

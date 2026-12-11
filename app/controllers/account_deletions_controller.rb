@@ -19,7 +19,7 @@ class AccountDeletionsController < ApplicationController
   end
 
   def create
-    Web::Container.delete_account(session: session).call
+    container.delete_account.call
     redirect_to root_path
   end
 end

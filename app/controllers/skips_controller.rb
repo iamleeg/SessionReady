@@ -17,7 +17,7 @@
 class SkipsController < ApplicationController
   def create
     tune_id = Integer(params[:tune_id], 10)
-    Web::Container.skip_suggested_tune(session: session).call(tune_id: tune_id)
+    container.skip_suggested_tune.call(tune_id: tune_id)
 
     redirect_to suggestion_path
   rescue ArgumentError, Practising::ContractError

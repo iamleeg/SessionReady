@@ -21,7 +21,7 @@ class RegistrationsController < ApplicationController
   end
 
   def create
-    result = Web::Container.register_musician(session: session).call(
+    result = container.register_musician.call(
       username: params[:username],
       credentials: params[:password],
       credentials_confirmation: params[:password_confirmation]

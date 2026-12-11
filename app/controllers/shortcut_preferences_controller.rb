@@ -18,7 +18,7 @@ class ShortcutPreferencesController < ApplicationController
   BOOLEANS = { "true" => true, "false" => false }.freeze
 
   def update
-    result = Web::Container.change_shortcut_preference(session: session).call(
+    result = container.change_shortcut_preference.call(
       enabled: BOOLEANS[params[:enabled].to_s]
     )
 

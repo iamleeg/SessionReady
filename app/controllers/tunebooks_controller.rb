@@ -18,7 +18,7 @@ class TunebooksController < ApplicationController
   def show
     @musician = current_musician
     page = [ params[:page].to_i, 1 ].max
-    @result = Web::Container.view_tunebook(session: session).call(
+    @result = container.view_tunebook.call(
       sort_by: params[:sort].presence || Music::TunebookSortField::DEFAULT,
       direction: params[:direction].presence || Music::SortDirection::DEFAULT,
       page: page

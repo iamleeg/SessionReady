@@ -20,7 +20,7 @@ class ProfilesController < ApplicationController
   end
 
   def update
-    Web::Container.update_profile_preferences(session: session).call(
+    container.update_profile_preferences.call(
       dots_display_mode: params[:dots_display_mode].to_s
     )
 

@@ -34,7 +34,7 @@ class TunebookImportsController < ApplicationController
                   notice: "Importing #{count_text} from thesession.org tunebook ##{member_id} in the background. Refresh shortly to see your Tunes."
     else
       @source = params[:source].to_s
-      result = Web::Container.import_tunebook_from_the_session(session: session).preview(source: @source)
+      result = container.import_tunebook_from_the_session.preview(source: @source)
       if result.success?
         @member_id = result.member_id
         @tune_ids = result.tune_ids

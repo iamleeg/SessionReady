@@ -21,7 +21,7 @@ class SignInsController < ApplicationController
   end
 
   def create
-    result = Web::Container.log_in_musician(session: session).call(
+    result = container.log_in_musician.call(
       username: params[:username],
       credentials: params[:password]
     )
@@ -41,7 +41,7 @@ class SignInsController < ApplicationController
 
   def destroy
     if current_sign_in
-      Web::Container.log_out_musician(session: session).call
+      container.log_out_musician.call
     end
 
     redirect_to root_path

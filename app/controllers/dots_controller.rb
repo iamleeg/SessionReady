@@ -24,7 +24,7 @@ class DotsController < ApplicationController
     if scope == "hidden"
       history = Practising::Roles::SuggestionHistory.new(
         current_sign_in,
-        history_repository: Web::Container.suggestion_history_repository(session: session)
+        history_repository: container.suggestion_history_repository
       )
       tune = @musician.tunebook.tunes.find { |t| t.id == tune_id }
       unless tune && history.suggested_tune_ids.include?(tune_id)
@@ -39,7 +39,7 @@ class DotsController < ApplicationController
       return
     end
 
-    result = Web::Container.disclose_dots(session: session).call(
+    result = container.disclose_dots.call(
       tune_id: tune_id,
       scope: scope
     )
