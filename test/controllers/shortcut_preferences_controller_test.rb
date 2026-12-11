@@ -15,9 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/shortcut_assertions"
 
 class ShortcutPreferencesControllerTest < ActionDispatch::IntegrationTest
-  SHORTCUT_MARKUP = "[aria-keyshortcuts], [data-shortcut], [data-controller='practice-shortcuts']"
+  include ShortcutAssertions
 
   test "disables and enables Shortcuts" do
     register
@@ -68,9 +69,9 @@ class ShortcutPreferencesControllerTest < ActionDispatch::IntegrationTest
     add_tunes
 
     get suggestion_path
-    assert_select "[data-controller='practice-shortcuts'][data-action='keydown@window->practice-shortcuts#handleKeydown']"
+    assert_handles_shortcuts
     %w[d s Space 1 2 3].each do |key|
-      assert_select "[aria-keyshortcuts='#{key}'][data-shortcut='#{key}'][data-practice-shortcuts-target='action']", count: 1
+      assert_shortcut key
     end
   end
 
@@ -81,14 +82,14 @@ class ShortcutPreferencesControllerTest < ActionDispatch::IntegrationTest
 
     get suggestion_path
     assert_controls dots_label: "Show Dots"
-    assert_select SHORTCUT_MARKUP, count: 0
+    assert_no_shortcuts
 
     get suggestion_path # so that both Tunes have been suggested, and can have their Dots disclosed
     { "preview" => "Show the Rest", "full" => "Hide Dots", "hidden" => "Show Dots" }.each do |scope, dots_label|
       get dots_path(tune_id: tune.id, scope: scope)
       assert_response :success
       assert_controls dots_label: dots_label
-      assert_select SHORTCUT_MARKUP, count: 0
+      assert_no_shortcuts
     end
   end
 

@@ -15,8 +15,13 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/shortcut_assertions"
+require "support/test_id_assertions"
 
 class ProfilesAndDotsControllerTest < ActionDispatch::IntegrationTest
+  include ShortcutAssertions
+  include TestIdAssertions
+
   def sign_up_with_notated_tune(username:)
     post registrations_path, params: {
       username: username,
@@ -60,34 +65,36 @@ class ProfilesAndDotsControllerTest < ActionDispatch::IntegrationTest
 
     get suggestion_path
     assert_response :success
-    assert_select "a[data-shortcut='d'][aria-keyshortcuts='d']", text: "Show Dots"
-    assert_select "[data-testid='disclosed-dots']", count: 0
+    assert_shortcut "d", on: "a", text: "Show Dots"
+    assert_no_test_id "disclosed-dots"
 
     # Hidden -> FourBars (default sheet_music mode renders abc-renderer)
     get dots_path(tune_id: tune.id, scope: "preview")
     assert_response :success
-    assert_select "[data-controller='abc-renderer'][data-testid='sheet-music-score']"
-    assert_select "[data-testid='disclosed-dots']", text: "G3 GAB|ABA ABd|edd gdd|edB dBA|"
-    assert_select "a[data-shortcut='d'][aria-keyshortcuts='d']", text: "Show the Rest"
+    assert_test_id "sheet-music-score" do |(score)|
+      assert_equal "abc-renderer", score["data-controller"]
+    end
+    assert_test_id "disclosed-dots", text: "G3 GAB|ABA ABd|edd gdd|edB dBA|"
+    assert_shortcut "d", on: "a", text: "Show the Rest"
 
     # FourBars -> FullScore
     get dots_path(tune_id: tune.id, scope: "full")
     assert_response :success
-    assert_select "[data-testid='disclosed-dots']", text: "G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|ABA ABd|edd gdB|AGF G3|"
-    assert_select "a[data-shortcut='d'][aria-keyshortcuts='d']", text: "Hide Dots"
+    assert_test_id "disclosed-dots", text: "G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|ABA ABd|edd gdB|AGF G3|"
+    assert_shortcut "d", on: "a", text: "Hide Dots"
 
     # FullScore -> Hidden (same Tune, no Dots)
     get dots_path(tune_id: tune.id, scope: "hidden")
     assert_response :success
-    assert_select "[data-testid='suggested-tune-title']", text: "The Kesh Jig"
-    assert_select "[data-testid='disclosed-dots']", count: 0
-    assert_select "a[data-shortcut='d'][aria-keyshortcuts='d']", text: "Show Dots"
+    assert_test_id "suggested-tune-title", text: "The Kesh Jig"
+    assert_no_test_id "disclosed-dots"
+    assert_shortcut "d", on: "a", text: "Show Dots"
 
     # Switch to ABC-only preference in Profile
     patch profile_path, params: { dots_display_mode: "abc" }
     get dots_path(tune_id: tune.id, scope: "preview")
     assert_response :success
-    assert_select "[data-testid='sheet-music-score']", count: 0
-    assert_select "pre[data-testid='disclosed-dots']", text: "G3 GAB|ABA ABd|edd gdd|edB dBA|"
+    assert_no_test_id "sheet-music-score"
+    assert_test_id "disclosed-dots", text: "G3 GAB|ABA ABd|edd gdd|edB dBA|"
   end
 end
