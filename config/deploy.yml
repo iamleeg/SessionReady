@@ -22,6 +22,7 @@ servers:
 proxy:
   ssl: true
   host: sessionready.co.uk
+  forward_headers: true
 
 # Where you keep your container images.
 registry:

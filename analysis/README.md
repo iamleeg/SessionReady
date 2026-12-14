@@ -1,8 +1,13 @@
 # SessionReady — Ubiquitous Language
 
 - **ABC Notation** — a textual form of a Tune's Dots.
+- **Administrator** — a Musician who also oversees how SessionReady is running: how many Musicians use it, the Errors it encounters, and how well its thesession.org cache serves it. A Musician is made an Administrator, or stops being one, outside SessionReady: no Musician can do it from within the app.
+- **Cache Hit** — a lookup of a Tune from thesession.org that the system satisfies from its local cache.
+- **Cache Miss** — a lookup of a Tune from thesession.org that the system cannot satisfy from its local cache, so it fetches the Tune from thesession.org instead.
 - **Confidence** — a grade the Musician gives to a Tune when they practise it, that expresses how well they think they know the Tune.
 - **Dots** — the notated music of a Tune.
+- **Error** — a failure the system did not expect while carrying out a use case; an outcome the use case already handles as an alternative flow is not an Error.
+- **Error Report** — the detailed record of one Error: when it occurred, in which use case and step, what went wrong, and the technical detail needed to diagnose it.
 - **Key Signature** — the key a Tune is played in, consisting of a tonic note (A, Bb, B, C, C#, D, Eb, E, F, F#, G, Ab) and a mode (major, minor, dorian, mixolydian, lydian, phrygian, locrian).
 - **Last Practised** — the most recent time a Musician recorded practising a Tune.
 - **Length** — the number of bars in a Tune (commonly 16, 32, 48, or 64, or a custom positive integer).

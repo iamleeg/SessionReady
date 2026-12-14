@@ -957,6 +957,8 @@
             <node xmi:type="uml:OpaqueAction" xmi:id="_E27DA26B-20B5-4D6D-B774-E5BA26BC9FC1" name="Ask for username and credentials"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_99169660-7B44-463B-AAA2-F2EC1F20708D" name="Provide username and credentials"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_8AAA4691-89A0-49D0-A2D3-05882EFD477A" name="Verify credentials"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_BF75AAA0-947C-494F-BE66-E93F27602825"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_177EB86B-E50D-465A-B286-933216707FEA" name="Inform sign-in temporarily unavailable; try again later"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_054E27E6-1CBB-407C-A9B2-D0BC7184D5A8" name="Inform sign-in failed and ask for credentials again"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_0754859F-DD16-4AC8-8DB5-6760CB7EC90D" name="Create SignIn for Musician"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_9C08733C-E26B-4968-A6FD-960E287976D5" name="Show Tunebook (UC09)"></node>
@@ -965,7 +967,18 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_19148885-97A1-441B-BF32-48BF42E263F1" source="_61D7EE56-E7F3-46DF-80F1-957A58B91FD1" target="_E27DA26B-20B5-4D6D-B774-E5BA26BC9FC1"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_713B9E45-EB89-4030-A56E-A58D0D67EFC9" source="_E27DA26B-20B5-4D6D-B774-E5BA26BC9FC1" target="_046FFBE1-240C-4848-A0A2-5970A9A67DC1"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_1E20FE8D-20C4-4009-A052-8C1A48D10875" source="_046FFBE1-240C-4848-A0A2-5970A9A67DC1" target="_99169660-7B44-463B-AAA2-F2EC1F20708D"></edge>
-            <edge xmi:type="uml:ControlFlow" xmi:id="_5B873B7B-B146-4242-9F70-CEF24DB2706B" source="_99169660-7B44-463B-AAA2-F2EC1F20708D" target="_8AAA4691-89A0-49D0-A2D3-05882EFD477A"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_5B873B7B-B146-4242-9F70-CEF24DB2706B" source="_99169660-7B44-463B-AAA2-F2EC1F20708D" target="_BF75AAA0-947C-494F-BE66-E93F27602825"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_7DDF9D6C-D710-44EB-94EF-F13CAB9DAF98" source="_BF75AAA0-947C-494F-BE66-E93F27602825" target="_177EB86B-E50D-465A-B286-933216707FEA">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_7DDF9D6C-D710-44EB-94EF-F13CAB9DAF98.guard">
+                    <body>more than 10 sign-in attempts from this source in the last 3 minutes</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_EA282528-3E86-4D46-86D0-93DF4EB82B10" source="_177EB86B-E50D-465A-B286-933216707FEA" target="_4BA89582-B492-4AD3-BE50-D061948D86CC"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_B4FB54F6-3C59-49C7-814D-54FC1B50E875" source="_BF75AAA0-947C-494F-BE66-E93F27602825" target="_8AAA4691-89A0-49D0-A2D3-05882EFD477A">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_B4FB54F6-3C59-49C7-814D-54FC1B50E875.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_CC4B9792-F1E2-43C5-B4BC-CC30258BBD23" source="_8AAA4691-89A0-49D0-A2D3-05882EFD477A" target="_40CFE7CB-0B1E-4048-B773-851B03AFFA5B"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_788D320E-3BB2-4616-8E84-D2D9A03B28C0" source="_40CFE7CB-0B1E-4048-B773-851B03AFFA5B" target="_054E27E6-1CBB-407C-A9B2-D0BC7184D5A8">
                 <guard xmi:type="uml:OpaqueExpression" xmi:id="_788D320E-3BB2-4616-8E84-D2D9A03B28C0.guard">
@@ -999,6 +1012,8 @@
             </group>
             <group xmi:type="uml:ActivityPartition" xmi:id="_49E404F3-E4A0-4A64-8E6B-F132E6689672" name="SessionReady">
                 <node xmi:idref="_E27DA26B-20B5-4D6D-B774-E5BA26BC9FC1"></node>
+                <node xmi:idref="_BF75AAA0-947C-494F-BE66-E93F27602825"></node>
+                <node xmi:idref="_177EB86B-E50D-465A-B286-933216707FEA"></node>
                 <node xmi:idref="_8AAA4691-89A0-49D0-A2D3-05882EFD477A"></node>
                 <node xmi:idref="_40CFE7CB-0B1E-4048-B773-851B03AFFA5B"></node>
                 <node xmi:idref="_054E27E6-1CBB-407C-A9B2-D0BC7184D5A8"></node>

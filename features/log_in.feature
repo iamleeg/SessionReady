@@ -47,3 +47,16 @@ Feature: UC02 — Log In
     And I sign in with username "fiddler" and password "secret123"
     Then I should be signed in as "fiddler"
     And I should have an empty Tunebook
+
+  Scenario: Alternative flow A3 — Too many sign-in attempts
+    Given a Musician with username "fiddler" and password "secret123" exists
+    And I am on the landing page
+    When I ask to sign in
+    And I fail to sign in 10 times with username "fiddler" and password "wrongpassword"
+    And I sign in with username "fiddler" and password "secret123"
+    Then I should be informed that sign-in is temporarily unavailable
+    And I should not be signed in
+    When 3 minutes have passed
+    And I ask to sign in
+    And I sign in with username "fiddler" and password "secret123"
+    Then I should be signed in as "fiddler"

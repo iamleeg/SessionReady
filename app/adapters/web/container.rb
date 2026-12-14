@@ -23,6 +23,10 @@ module Web
     cattr_reader :credential_manager, default: Credentials::BcryptCredentialManager.new
     cattr_reader :abc_parser, default: Abc::SubprocessAbcParser.new
     cattr_reader :the_session_cache_store, default: TheSession::LocalCacheStore.new
+    # Counts recent sign-in attempts from each source (UC02 R1). Must be shared by every web process,
+    # so it is the Rails cache unless the environment names a store of its own.
+    cattr_reader :sign_in_attempt_store,
+      default: ActiveSupport::Cache.lookup_store(Rails.configuration.x.sign_in_attempt_store || Rails.cache)
 
     cattr_accessor :the_session_http_client_override
 

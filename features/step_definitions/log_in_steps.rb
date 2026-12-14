@@ -61,3 +61,28 @@ Then("I should be asked for a username and password to sign in") do
   assert page.has_field?("Username"), "Expected a Username field"
   assert page.has_field?("Password"), "Expected a Password field"
 end
+
+When("I fail to sign in {int} times with username {string} and password {string}") do |attempts, username, password|
+  attempts.times do |attempt|
+    fill_in "Username", with: username
+    fill_in "Password", with: password
+    click_button "Log In"
+    assert page.has_content?(/invalid|failed/i),
+      "Expected sign-in attempt #{attempt + 1} of #{attempts} to be checked and fail, not be refused"
+  end
+end
+
+When("{int} minutes have passed") do |minutes|
+  travel minutes.minutes, with_usec: true
+end
+
+Then("I should be informed that sign-in is temporarily unavailable") do
+  assert page.has_content?(/temporarily unavailable/i), "Expected message that sign-in is temporarily unavailable"
+  assert page.has_content?(/try again later/i), "Expected message inviting the Musician to try again later"
+end
+
+Then("I should not be signed in") do
+  visit tunebook_path
+  assert_equal root_path, current_path
+  assert page.has_link?("Log In"), "Expected to be signed out and offered login"
+end

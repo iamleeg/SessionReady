@@ -27,5 +27,8 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+
+    # Sign-in attempts are counted per source across requests (UC02 R1); start every test uncounted.
+    setup { Web::Container.sign_in_attempt_store.clear }
   end
 end

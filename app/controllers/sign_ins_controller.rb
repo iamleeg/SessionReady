@@ -17,6 +17,13 @@
 class SignInsController < ApplicationController
   allow_signed_out
 
+  # UC02 R1: at most this many sign-in attempts from one source in any window; others are refused (A3).
+  ATTEMPTS_PER_SOURCE = 10
+  ATTEMPT_WINDOW = 3.minutes
+
+  rate_limit to: ATTEMPTS_PER_SOURCE, within: ATTEMPT_WINDOW, only: :create,
+    store: Web::Container.sign_in_attempt_store, with: :refuse_sign_in
+
   def new
   end
 
@@ -45,5 +52,14 @@ class SignInsController < ApplicationController
     end
 
     redirect_to root_path
+  end
+
+  private
+
+  def refuse_sign_in
+    @username = params[:username]
+    @error_message = "Sign-in is temporarily unavailable because there have been too many attempts. " \
+      "Please try again later."
+    render :new, status: :too_many_requests
   end
 end
