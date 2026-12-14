@@ -119,6 +119,13 @@ module Music
         first = ctx.call(url: "https://thesession.org/tunes/1")
         assert first.choose_setting?
         assert_equal 2, first.tune_entry.settings.size
+        assert_equal "sheet_music", first.dots_display_mode
+        assert_equal 2, first.setting_options.size
+        assert_equal 11, first.setting_options.first.setting_id
+        assert_equal "Edor", first.setting_options.first.label
+        assert_equal "|:EBBA B2 EB|B2 AB dBAG:|", first.setting_options.first.raw_abc
+        assert_includes first.setting_options.first.renderable_abc, "K:Edor"
+        assert_includes first.setting_options.first.renderable_abc, "M:4/4"
         assert_equal 0, @tunebook_repo.count
 
         second = ctx.call(url: "https://thesession.org/tunes/1", setting_id: 12)
@@ -127,6 +134,43 @@ module Music
         assert_equal "G", second.tune.key_tonic
         assert_equal "major", second.tune.key_mode
         assert_equal 1, @tunebook_repo.count
+      end
+
+      test "A3 reports raw ABC Notation display mode when Musician prefers abc" do
+        abc_musician = Authentication::Musician.new(
+          id: 2,
+          username: "piper",
+          credentials: "hashed:pw",
+          tunebook: @tunebook,
+          dots_display_mode: "abc"
+        )
+        sign_in = Authentication::SignIn.new(id: "si-2", musician: abc_musician)
+        entry = Music::Ports::TheSessionCatalog::TuneEntry.new(
+          tune_id: 1,
+          name: "Cooley's",
+          tune_type: "reel",
+          settings: [
+            Music::Ports::TheSessionCatalog::SettingEntry.new(setting_id: 11, key: nil, meter: "4/4", abc: "|:EBBA B2 EB|!B2 AB dBAG:|"),
+            Music::Ports::TheSessionCatalog::SettingEntry.new(setting_id: 12, key: "Gmaj", meter: "4/4", abc: "|:G2 GD EDEG|AGAB d2 Bd:|")
+          ]
+        )
+        catalog = Class.new(Music::Ports::TheSessionCatalog) do
+          define_method(:fetch_tune) { |_id| Music::Ports::TheSessionCatalog::CatalogResult.success(tune_entry: entry) }
+        end.new
+
+        ctx = Music::Contexts::ImportTuneFromTheSessionContext.new(
+          sign_in_repository: InMemorySignInRepository.new(sign_in),
+          tunebook_repository: @tunebook_repo,
+          catalog: catalog,
+          abc_parser: @abc_parser
+        )
+
+        result = ctx.call(url: "https://thesession.org/tunes/1")
+        assert result.choose_setting?
+        assert_equal "abc", result.dots_display_mode
+        assert_equal "Setting 11", result.setting_options.first.label
+        assert_equal "|:EBBA B2 EB|!B2 AB dBAG:|", result.setting_options.first.raw_abc
+        assert_includes result.setting_options.first.renderable_abc, "|:EBBA B2 EB|\nB2 AB dBAG:|"
       end
 
       test "enforces UC13 OCL precondition when Musician is not signed in" do

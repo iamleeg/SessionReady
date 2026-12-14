@@ -462,13 +462,19 @@
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_3538B64D-745F-4732-9B3B-F39A34359288" contract="_B0885012-AE96-4335-9AEF-FB84B59EA484"></interfaceRealization>
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_BE8DCB30-7FCF-41FE-8EB0-FB71BE092602" contract="_8F01F062-AF46-4228-B0C3-F9D76993301D"></interfaceRealization>
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_73E08201-0A71-4AFA-82E8-08F57016D002" contract="_53192547-67D6-4FD3-95B7-FF066686583F"></interfaceRealization>
+                <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_31B6CDA9-3A6D-4708-82BA-DB190858B190" contract="_C88DD706-BE20-49E9-8AB7-B8D7D75CF2B4"></interfaceRealization>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_F083D4EE-59F2-48B7-95F7-27EDCDB87ECD" name="username">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
                 </ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_75B91B94-3E16-4F27-9E3D-92E03716D58B" name="credentials">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
                 </ownedAttribute>
-                <ownedAttribute xmi:type="uml:Property" xmi:id="_6F685207-AE23-4F36-8269-2506237847AA" name="dotsDisplayMode" type="_39CAB816-69C6-422C-B332-3CB9A46E4316"></ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_6F685207-AE23-4F36-8269-2506237847AA" name="dotsDisplayMode" type="_39CAB816-69C6-422C-B332-3CB9A46E4316">
+                    <defaultValue xmi:type="uml:OpaqueExpression" xmi:id="_EC146608-4105-458B-A7F2-ED29627FFC37">
+                        <body>Authentication::DotsDisplayMode::sheet_music</body>
+                        <language>OCL</language>
+                    </defaultValue>
+                </ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_CD620C57-B884-4CA3-9385-1D9277AEAEE7" name="shortcutsEnabled">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
                     <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="_695A239A-4203-42BC-AA4C-CB55067F0FA8" value="true"></defaultValue>
@@ -569,6 +575,7 @@
                 <packagedElement xmi:type="uml:Interface" xmi:id="_8F01F062-AF46-4228-B0C3-F9D76993301D" name="AccountOwner"></packagedElement>
                 <packagedElement xmi:type="uml:Interface" xmi:id="_9D6CE38A-6EE6-4E44-8F04-355F133B82C2" name="ActiveSignIn"></packagedElement>
                 <packagedElement xmi:type="uml:Interface" xmi:id="_53192547-67D6-4FD3-95B7-FF066686583F" name="ShortcutPreferenceHolder"></packagedElement>
+                <packagedElement xmi:type="uml:Interface" xmi:id="_C88DD706-BE20-49E9-8AB7-B8D7D75CF2B4" name="DotsDisplayPreferenceHolder"></packagedElement>
             </packagedElement>
             <packagedElement xmi:type="uml:Package" xmi:id="_BE38A0C9-822F-4674-ACF5-80A5AF6535E5" name="Contexts">
                 <packagedElement xmi:type="uml:Class" xmi:id="_4D427125-F5C6-4484-8A29-CF1A0C301EF0" name="RegisterMusicianContext">
@@ -726,6 +733,7 @@
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_B89E63E8-744C-4AF5-9677-C1FBA8CDFE78" name="tunebookCollection" association="_82FB01B0-9AC0-4E80-9915-3EA227E5903E" type="_1FFA3DC7-01D5-4D84-ABCC-BBE057F10C43"></ownedAttribute>
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_E7E6D3B9-82AA-433B-924C-692CCD249334" name="catalog" association="_F14B8895-F1D4-479C-B075-0DB8F0165C18" type="_AEAA6FBA-1B93-4A44-8E6B-DA764F5CE97A"></ownedAttribute>
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_01CA0588-FBD7-4220-AC03-9B1AC1206C5C" name="abcParser" association="_291D30C1-70FA-4EF6-ABCC-2CA34C89A816" type="_4F6AC584-1C89-4009-87E1-E74337B632C2"></ownedAttribute>
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_9279596B-D914-47E1-B48D-408646868676" name="dotsDisplayPreferenceHolder" association="_00E8E9CD-A38C-48B4-91A0-81785CAC3215" type="_C88DD706-BE20-49E9-8AB7-B8D7D75CF2B4"></ownedAttribute>
                 </packagedElement>
                 <packagedElement xmi:type="uml:Class" xmi:id="_AB611875-9506-4476-9D15-6795E82C9060" name="ViewTunebookContext">
                     <ownedAttribute xmi:type="uml:Property" xmi:id="_DFD58660-DE28-4C3C-81E3-C2073B689CF3" name="tunebook" association="_421685C4-7217-44B3-A65D-47937266BF2F" type="_23506871-E6CA-4AF9-839D-03697D1F7CA1"></ownedAttribute>
@@ -1239,12 +1247,15 @@
             <node xmi:type="uml:OpaqueAction" xmi:id="_BDE02B7C-EE3F-4070-8673-878A3193C70C" name="Serve Tune JSON (?format=json)"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_E60E9E32-D6F6-4348-88A3-90E9174790CE" name="Store fetched Tune in local cache"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_9C18B14E-8AE2-4092-8409-FD6B660F305C" name="Inform Tune could not be fetched"></node>
-            <node xmi:type="uml:OpaqueAction" xmi:id="_4A589C57-8AAB-430C-A875-285016A40CD2" name="Ask Musician to choose an ABC setting"></node>
-            <node xmi:type="uml:OpaqueAction" xmi:id="_EB24F8D5-D5BE-4D03-AF2A-72AC44CF5A44" name="Choose ABC setting"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_4A589C57-8AAB-430C-A875-285016A40CD2" name="Present settings as engraved Dots for Musician to choose"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_EB24F8D5-D5BE-4D03-AF2A-72AC44CF5A44" name="Choose setting"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_0EFBB788-E6F4-48CC-A1CB-30F4FCD75D1C" name="Parse ABC Notation in isolated subprocess"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_663174BB-8D06-4D1C-9660-AA272DEEEAED" name="Inform ABC Notation could not be parsed"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_E51888C1-B41C-4FDE-8609-61663D02C4D8" name="Inform Title duplicates existing Tune and ask to disambiguate"></node>
             <node xmi:type="uml:OpaqueAction" xmi:id="_E97EDA5D-CE10-426E-AD7D-0A3700D28167" name="Add imported Tune to Tunebook with no Last Practised and no Confidence"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_C8A23513-F996-4E3A-A334-22DE2ED68266"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_F000FB4D-E8FA-4DE3-B44D-71E791524B7B" name="Present settings as raw ABC Notation for Musician to choose"></node>
+            <node xmi:type="uml:MergeNode" xmi:id="_E1C2B769-61F2-4221-A6D6-979CEE49B554"></node>
             <edge xmi:type="uml:ControlFlow" xmi:id="_3383B897-D4A3-4021-9959-A0EF71BE1A72" source="_1BD8DEA8-403F-4C46-A360-69F4E1BD50CA" target="_3DB6DA54-6894-4942-A6FD-DCF387F88EC9"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_842000EC-49A3-4203-9906-2C09533BB9E5" source="_3DB6DA54-6894-4942-A6FD-DCF387F88EC9" target="_811E34BF-92C5-4AD6-8144-CF91283722BC"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_041966DF-7191-4C70-9B37-ABAD4459C6E8" source="_811E34BF-92C5-4AD6-8144-CF91283722BC" target="_CD86D7CD-6375-48C4-8315-20061ABF34C7"></edge>
@@ -1285,12 +1296,6 @@
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_97A881D4-4CB3-4493-A9D8-BA5627EE2CD4" source="_E60E9E32-D6F6-4348-88A3-90E9174790CE" target="_5FDB90BC-AA92-4E4D-9858-DCBC7DD30F25"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_D974F154-9A68-4629-87AE-BBF8E98F113D" source="_5FDB90BC-AA92-4E4D-9858-DCBC7DD30F25" target="_2D8F8D78-F734-4A0B-B144-A96B9BEC6C63"></edge>
-            <edge xmi:type="uml:ControlFlow" xmi:id="_77121A9A-09F4-473D-AF86-F45E65AA0804" source="_2D8F8D78-F734-4A0B-B144-A96B9BEC6C63" target="_4A589C57-8AAB-430C-A875-285016A40CD2">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_77121A9A-09F4-473D-AF86-F45E65AA0804.guard">
-                    <body>settings.size() &gt; 1</body>
-                </guard>
-            </edge>
-            <edge xmi:type="uml:ControlFlow" xmi:id="_76881474-66BA-4BBE-A6B5-2748599D22A2" source="_4A589C57-8AAB-430C-A875-285016A40CD2" target="_EB24F8D5-D5BE-4D03-AF2A-72AC44CF5A44"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_B7531AFA-8B72-459C-8A43-D3BFDA74CD00" source="_EB24F8D5-D5BE-4D03-AF2A-72AC44CF5A44" target="_974D6E19-FE92-4B4A-AE8E-D9B6DC41B582"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_587988F3-2FA6-4492-A1F8-13185EB242A2" source="_2D8F8D78-F734-4A0B-B144-A96B9BEC6C63" target="_974D6E19-FE92-4B4A-AE8E-D9B6DC41B582">
                 <guard xmi:type="uml:OpaqueExpression" xmi:id="_587988F3-2FA6-4492-A1F8-13185EB242A2.guard">
@@ -1322,6 +1327,24 @@
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_C9C2378B-6B34-42D2-891E-E9EE7B653A42" source="_E97EDA5D-CE10-426E-AD7D-0A3700D28167" target="_1A759C49-A25D-452D-A299-950FD03DC012"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_2563C000-EF27-417E-9ADE-843437DC079B" source="_2D8F8D78-F734-4A0B-B144-A96B9BEC6C63" target="_C8A23513-F996-4E3A-A334-22DE2ED68266">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_2563C000-EF27-417E-9ADE-843437DC079B.guard">
+                    <body>settings.size() &gt; 1</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_CCFA924F-83C2-4AD2-8641-73268D479587" source="_C8A23513-F996-4E3A-A334-22DE2ED68266" target="_F000FB4D-E8FA-4DE3-B44D-71E791524B7B">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_CCFA924F-83C2-4AD2-8641-73268D479587.guard">
+                    <body>musician.dotsDisplayMode = Authentication::DotsDisplayMode::abc</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_C6302283-173B-4048-8532-834402805D3C" source="_C8A23513-F996-4E3A-A334-22DE2ED68266" target="_4A589C57-8AAB-430C-A875-285016A40CD2">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_C6302283-173B-4048-8532-834402805D3C.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_511E9005-279E-45E3-83AD-F23AB3162D1B" source="_F000FB4D-E8FA-4DE3-B44D-71E791524B7B" target="_E1C2B769-61F2-4221-A6D6-979CEE49B554"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_D12B7C01-CF28-444F-90B5-AA6B2620653E" source="_4A589C57-8AAB-430C-A875-285016A40CD2" target="_E1C2B769-61F2-4221-A6D6-979CEE49B554"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_70B9F2BC-BD14-4009-93D7-7EF9FBF6BFBC" source="_E1C2B769-61F2-4221-A6D6-979CEE49B554" target="_EB24F8D5-D5BE-4D03-AF2A-72AC44CF5A44"></edge>
             <group xmi:type="uml:ActivityPartition" xmi:id="_F703E219-C48F-4A19-81A4-CCFB432A94D5" name="Musician" represents="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487">
                 <node xmi:idref="_1BD8DEA8-403F-4C46-A360-69F4E1BD50CA"></node>
                 <node xmi:idref="_3DB6DA54-6894-4942-A6FD-DCF387F88EC9"></node>
@@ -1348,6 +1371,9 @@
                 <node xmi:idref="_E51888C1-B41C-4FDE-8609-61663D02C4D8"></node>
                 <node xmi:idref="_E97EDA5D-CE10-426E-AD7D-0A3700D28167"></node>
                 <node xmi:idref="_1A759C49-A25D-452D-A299-950FD03DC012"></node>
+                <node xmi:idref="_C8A23513-F996-4E3A-A334-22DE2ED68266"></node>
+                <node xmi:idref="_F000FB4D-E8FA-4DE3-B44D-71E791524B7B"></node>
+                <node xmi:idref="_E1C2B769-61F2-4221-A6D6-979CEE49B554"></node>
             </group>
             <group xmi:type="uml:ActivityPartition" xmi:id="_F6AFE1DF-2F71-46A0-B3A4-3AF3A019C4E5" name="thesession.org" represents="_0ACD3F96-B321-4064-84C7-43322EF95FA1">
                 <node xmi:idref="_BDE02B7C-EE3F-4070-8673-878A3193C70C"></node>
@@ -2154,6 +2180,11 @@
             <ownedEnd xmi:type="uml:Property" xmi:id="_D79E3F62-CD70-4C8E-958E-643408F55562" type="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></ownedEnd>
             <ownedEnd xmi:type="uml:Property" xmi:id="_E65CDA51-51F4-464D-AB68-7F218E620D45" type="_119F885E-648A-46E6-A37F-646015399E02"></ownedEnd>
         </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_00E8E9CD-A38C-48B4-91A0-81785CAC3215" name="">
+            <memberEnd xmi:idref="_C8D79481-759B-425A-AFD6-59BE7968F097"></memberEnd>
+            <memberEnd xmi:idref="_9279596B-D914-47E1-B48D-408646868676"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_C8D79481-759B-425A-AFD6-59BE7968F097" type="_44791F15-8B67-46F3-9501-D0D9AA838E39"></ownedEnd>
+        </packagedElement>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229.spec">
                 <language>OCL</language>
@@ -2338,6 +2369,7 @@
                 <member xmi:idref="_53192547-67D6-4FD3-95B7-FF066686583F"></member>
                 <member xmi:idref="_AB340B5A-63A2-414A-AF9F-35FB228105F1"></member>
                 <member xmi:idref="_27B1A7E2-9A30-4D03-8F6F-42162712C92D"></member>
+                <member xmi:idref="_C88DD706-BE20-49E9-8AB7-B8D7D75CF2B4"></member>
             </diagram>
             <diagram xmi:id="_4519C8F8-F515-49B7-A0A4-3CCBAAC349C5" name="UC03 — Add Tune to Tunebook" kind="ActivityDiagram">
                 <member xmi:idref="_59D3597E-8FB7-4A09-A3E4-6E9A8714B17B"></member>

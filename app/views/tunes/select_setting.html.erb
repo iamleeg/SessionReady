@@ -17,21 +17,32 @@
 %>
 <% content_for :title, "Choose Setting" %>
 
-<h1>Choose ABC Setting for <%= @tune_entry.name %></h1>
+<h1>Choose Setting for <%= @tune_entry.name %></h1>
 
-<p>This tune has multiple ABC settings on thesession.org. Choose the setting you want to import:</p>
+<p>This tune has multiple settings on thesession.org. Choose the setting you want to import:</p>
 
 <%= form_with url: tunes_path, method: :post, local: true, class: "form" do %>
   <%= hidden_field_tag :source, "thesession" %>
   <%= hidden_field_tag :thesession_url, @source_url %>
 
-  <% @tune_entry.settings.each_with_index do |setting, idx| %>
+  <% @setting_options.each_with_index do |option, idx| %>
     <fieldset>
       <legend>
-        <%= radio_button_tag :setting_id, setting.setting_id, idx == 0, id: "setting_#{setting.setting_id}" %>
-        <%= label_tag "setting_#{setting.setting_id}", setting.key || "Setting #{setting.setting_id}" %>
+        <%= radio_button_tag :setting_id, option.setting_id, idx == 0, id: "setting_#{option.setting_id}" %>
+        <%= label_tag "setting_#{option.setting_id}", option.label %>
       </legend>
-      <pre><%= setting.abc %></pre>
+      <% if @dots_display_mode == Authentication::DotsDisplayMode::DEFAULT %>
+        <div
+          data-controller="abc-renderer"
+          data-abc-renderer-abc-value="<%= option.renderable_abc %>"
+          data-testid="sheet-music-score"
+        >
+          <div data-abc-renderer-target="canvas"></div>
+          <pre data-abc-renderer-target="fallback"><%= option.raw_abc %></pre>
+        </div>
+      <% else %>
+        <pre><%= option.raw_abc %></pre>
+      <% end %>
     </fieldset>
   <% end %>
 

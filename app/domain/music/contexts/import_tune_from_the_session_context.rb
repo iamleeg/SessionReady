@@ -20,7 +20,9 @@ module Music
     # Validates URL, looks up the Tune via cache-first TheSessionCatalog, asks Musician to pick
     # a setting when multiple exist, parses ABC in an isolated subprocess, and adds via TunebookCollection.
     class ImportTuneFromTheSessionContext
-      Result = Data.define(:status, :tune, :tune_entry, :source_url, :error_code, :error_message, :derived_attributes) do
+      SettingOption = Data.define(:setting_id, :label, :raw_abc, :renderable_abc)
+
+      Result = Data.define(:status, :tune, :tune_entry, :source_url, :dots_display_mode, :setting_options, :error_code, :error_message, :derived_attributes) do
         def success?
           status == :success
         end
@@ -30,15 +32,15 @@ module Music
         end
 
         def self.success(tune:)
-          new(status: :success, tune: tune, tune_entry: nil, source_url: nil, error_code: nil, error_message: nil, derived_attributes: nil)
+          new(status: :success, tune: tune, tune_entry: nil, source_url: nil, dots_display_mode: nil, setting_options: nil, error_code: nil, error_message: nil, derived_attributes: nil)
         end
 
-        def self.choose_setting(tune_entry:, source_url:)
-          new(status: :choose_setting, tune: nil, tune_entry: tune_entry, source_url: source_url, error_code: nil, error_message: nil, derived_attributes: nil)
+        def self.choose_setting(tune_entry:, source_url:, dots_display_mode:, setting_options:)
+          new(status: :choose_setting, tune: nil, tune_entry: tune_entry, source_url: source_url, dots_display_mode: dots_display_mode, setting_options: setting_options, error_code: nil, error_message: nil, derived_attributes: nil)
         end
 
         def self.failure(error_code:, error_message:, derived_attributes: nil)
-          new(status: :failure, tune: nil, tune_entry: nil, source_url: nil, error_code: error_code, error_message: error_message, derived_attributes: derived_attributes)
+          new(status: :failure, tune: nil, tune_entry: nil, source_url: nil, dots_display_mode: nil, setting_options: nil, error_code: error_code, error_message: error_message, derived_attributes: derived_attributes)
         end
       end
 
@@ -78,7 +80,13 @@ module Music
           if requested_id
             entry.settings.find { |s| s.setting_id == requested_id }
           elsif entry.settings.size > 1
-            return Result.choose_setting(tune_entry: entry, source_url: url)
+            preference_holder = Authentication::Roles::DotsDisplayPreferenceHolder.new(current_sign_in.musician)
+            return Result.choose_setting(
+              tune_entry: entry,
+              source_url: url,
+              dots_display_mode: preference_holder.dots_display_mode,
+              setting_options: build_setting_options(entry)
+            )
           else
             entry.settings.first
           end
@@ -90,7 +98,7 @@ module Music
           )
         end
 
-        full_abc = build_abc_document(entry, chosen_setting)
+        full_abc = Music::TheSessionSettingFormatter.build_abc_document(entry, chosen_setting)
         add_result = Music::Contexts::AddTuneToTunebookContext.new(
           sign_in_repository: @sign_in_repository,
           tunebook_repository: @tunebook_repository,
@@ -115,13 +123,15 @@ module Music
         int > 0 ? int : nil
       end
 
-      def build_abc_document(entry, setting)
-        lines = [ "X:1", "T:#{entry.name}" ]
-        lines << "R:#{entry.tune_type}" if entry.tune_type && !entry.tune_type.empty?
-        lines << "M:#{setting.meter}" if setting.meter && !setting.meter.empty?
-        lines << "K:#{setting.key}" if setting.key && !setting.key.empty?
-        lines << setting.abc
-        lines.join("\n")
+      def build_setting_options(entry)
+        entry.settings.map do |setting|
+          SettingOption.new(
+            setting_id: setting.setting_id,
+            label: setting.key || "Setting #{setting.setting_id}",
+            raw_abc: setting.abc,
+            renderable_abc: Music::TheSessionSettingFormatter.build_abc_document(entry, setting)
+          )
+        end
       end
     end
   end

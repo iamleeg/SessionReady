@@ -112,6 +112,8 @@ class TunesController < ApplicationController
     elsif result.choose_setting?
       @tune_entry = result.tune_entry
       @source_url = result.source_url
+      @dots_display_mode = result.dots_display_mode
+      @setting_options = result.setting_options
       render :select_setting
     else
       @error_message = result.error_message

@@ -42,12 +42,25 @@ Feature: UC13 — Import Tune from thesession.org
     Then I should be informed that the Tune could not be fetched
     And I should have an empty Tunebook when I visit it
 
-  Scenario: Alternative flow A3 — Multiple ABC settings on thesession.org
+  Scenario: Alternative flow A3 — Multiple settings presented as engraved Dots by default
     Given the local thesession.org cache contains tune 1 "Cooley's" (reel) with settings in "Edor" and "Gmaj"
     And I am signed in as "fiddler" with password "secret123"
     When I ask to add a Tune to my Tunebook
     And I submit thesession.org URL "https://thesession.org/tunes/1"
-    Then I should be asked to choose an ABC setting for "Cooley's"
+    Then I should be asked to choose a setting for "Cooley's"
+    And the settings should be presented as engraved Dots
+    When I choose the "Gmaj" setting
+    Then my Tunebook should include "Cooley's"
+    And "Cooley's" should have key "G" "major", type "reel", time signature 4/4, length 32, and no Last Practised or Confidence
+
+  Scenario: Alternative flow A3 — Multiple settings presented as raw ABC Notation when preferred
+    Given the local thesession.org cache contains tune 1 "Cooley's" (reel) with settings in "Edor" and "Gmaj"
+    And I am signed in as "fiddler" with password "secret123"
+    And I prefer Dots displayed as "ABC Notation"
+    When I ask to add a Tune to my Tunebook
+    And I submit thesession.org URL "https://thesession.org/tunes/1"
+    Then I should be asked to choose a setting for "Cooley's"
+    And the settings should be presented as raw ABC Notation
     When I choose the "Gmaj" setting
     Then my Tunebook should include "Cooley's"
     And "Cooley's" should have key "G" "major", type "reel", time signature 4/4, length 32, and no Last Practised or Confidence
@@ -64,11 +77,11 @@ Feature: UC13 — Import Tune from thesession.org
     Then my Tunebook should include "The Banshee"
     And my Tunebook should include "The Banshee (thesession)"
 
-  Scenario: Alternative flow A6 — Cancel while choosing an ABC setting
+  Scenario: Alternative flow A6 — Cancel while choosing a setting
     Given the local thesession.org cache contains tune 1 "Cooley's" (reel) with settings in "Edor" and "Gmaj"
     And I am signed in as "fiddler" with password "secret123"
     When I ask to add a Tune to my Tunebook
     And I submit thesession.org URL "https://thesession.org/tunes/1"
-    Then I should be asked to choose an ABC setting for "Cooley's"
+    Then I should be asked to choose a setting for "Cooley's"
     When I cancel adding the Tune
     Then I should have an empty Tunebook

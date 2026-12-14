@@ -44,8 +44,10 @@ Musician to pick one.
   that the Tune could not be fetched. The Musician may provide another URL
   (resume at step 1) or abandon the import.
 - **A3 — Multiple ABC Notations** (at step 4): if the Tune has more than one ABC
-  Notation, the system asks the Musician to pick which one they want; the
-  Musician picks one; the flow resumes at step 4 with the chosen ABC Notation.
+  Notation, the system presents the settings for the Musician to choose from,
+  rendering each setting as engraved Dots by default or as raw ABC Notation
+  according to the Musician's Profile preference; the Musician picks one; the
+  flow resumes at step 4 with the chosen ABC Notation.
 - **A4 — Duplicate Title** (at step 5): if the Title already exists in the
   Tunebook, the system informs the Musician and asks them to disambiguate the
   Title; the flow resumes at step 4 with the disambiguated Title.

@@ -90,9 +90,39 @@ Then("I should be informed that the Tune could not be fetched") do
   assert page.has_content?(/could not be fetched/i), "Expected fetch failure message"
 end
 
-Then("I should be asked to choose an ABC setting for {string}") do |name|
+Given("I prefer Dots displayed as {string}") do |label|
+  click_link "Profile"
+  choose label
+  click_button "Save Preferences"
+  assert page.has_checked_field?(label), "Expected Dots preference to be saved as '#{label}'"
+  click_link "Tunebook"
+end
+
+Then("I should be asked to choose a setting for {string}") do |name|
   assert page.has_content?(name), "Expected tune name '#{name}' on setting selection page"
   assert page.has_button?("Import Selected Setting"), "Expected 'Import Selected Setting' button"
+end
+
+Then("the settings should be presented as engraved Dots") do
+  fieldsets = page.all("fieldset")
+  assert fieldsets.size >= 2, "Expected multiple setting options, found #{fieldsets.size}"
+  fieldsets.each do |fieldset|
+    assert fieldset.has_css?("[data-testid='sheet-music-score'][data-controller='abc-renderer']"),
+           "Expected each setting to be rendered as engraved Dots with abc-renderer"
+  end
+end
+
+Then("the settings should be presented as raw ABC Notation") do
+  fieldsets = page.all("fieldset")
+  assert fieldsets.size >= 2, "Expected multiple setting options, found #{fieldsets.size}"
+  fieldsets.each do |fieldset|
+    assert fieldset.has_no_css?("[data-testid='sheet-music-score']"),
+           "Expected settings not to render engraved Dots when raw ABC Notation is preferred"
+    assert fieldset.has_no_css?("[data-controller='abc-renderer']"),
+           "Expected settings not to use abc-renderer when raw ABC Notation is preferred"
+    assert fieldset.has_css?("pre"),
+           "Expected each setting to display raw ABC Notation in a <pre> block"
+  end
 end
 
 Then("I should have an empty Tunebook when I visit it") do
