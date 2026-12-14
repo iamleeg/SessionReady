@@ -19,6 +19,9 @@ module Authentication
     # DCI Context for UC15 — Log Out.
     # Binds the current SignIn Data object to the ActiveSignIn Role and terminates it.
     class LogOutMusicianContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC15 (UC18 R2).
+      USE_CASE = "UC15"
+
       Result = Data.define(:success, :ended_sign_in_id) do
         def success?
           success

@@ -19,6 +19,9 @@ module Administration
     # DCI Context for UC17 — View Musician Count.
     # Binds the signed-in Musician Data object to the Administrator Role. Changes nothing (isQuery).
     class ViewMusicianCountContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC17 (UC18 R2).
+      USE_CASE = "UC17"
+
       Result = Data.define(:musician_count)
 
       def initialize(sign_in_repository:, musician_repository:)

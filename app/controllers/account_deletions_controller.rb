@@ -15,6 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class AccountDeletionsController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC12", 1, only: :new
+  use_case_step "UC12", 3, only: :create
+
   def new
   end
 

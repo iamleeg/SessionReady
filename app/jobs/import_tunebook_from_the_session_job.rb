@@ -17,6 +17,9 @@
 class ImportTunebookFromTheSessionJob < ApplicationJob
   queue_as :default
 
+  # «useCaseStep»: the background import the Musician starts in UC04 step 5 (UC18 R3, R9).
+  use_case_step "UC04", 5
+
   def perform(musician_id:, member_id:, tune_ids: nil)
     musician = Web::Container.musician_repository.find_by_id(musician_id)
     return unless musician

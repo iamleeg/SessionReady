@@ -15,6 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class TunebookImportsController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC04", 1, only: :new
+  use_case_step("UC04", only: :create) { params[:confirm_member_id].present? ? 5 : 3 }
+
   def new
   end
 

@@ -15,6 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class DotsController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step("UC08", only: :show) { { "full" => 3, "hidden" => 5 }.fetch(params[:scope].to_s, 1) }
+
   def show
     @musician = current_musician
     @empty_tunebook = false

@@ -15,6 +15,11 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class SignInsController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC02", 1, only: :new
+  use_case_step "UC02", 3, only: :create
+  use_case_step "UC15", 1, only: :destroy
+
   allow_signed_out
 
   # UC02 R1: at most this many sign-in attempts from one source in any window; others are refused (A3).

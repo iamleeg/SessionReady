@@ -19,6 +19,9 @@ module Music
     # DCI Context for UC09 — View Tunebook.
     # Supports sorting by any Tunebook column (default: last_practised) and pagination (default: 100/page).
     class ViewTunebookContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC09 (UC18 R2).
+      USE_CASE = "UC09"
+
       DEFAULT_PER_PAGE = 100
 
       Result = Data.define(:status, :tunebook, :tunes, :total_count, :page, :per_page, :total_pages, :sort_by, :direction) do

@@ -19,6 +19,9 @@ module Authentication
     # DCI Context for UC01 — Register.
     # Binds a new Musician Data object to the Registrant Role and enacts registration.
     class RegisterMusicianContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC01 (UC18 R2).
+      USE_CASE = "UC01"
+
       Result = Data.define(:success, :sign_in, :error_code, :error_message) do
         def success?
           success

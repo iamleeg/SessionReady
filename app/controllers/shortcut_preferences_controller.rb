@@ -15,6 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class ShortcutPreferencesController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC16", 3, only: :update
+
   BOOLEANS = { "true" => true, "false" => false }.freeze
 
   def update

@@ -17,17 +17,12 @@
 # UC17 — View Musician Count. Like every page, it requires sign-in; a signed-in Musician who is not an
 # Administrator gets the not-found page, so the Administration UI does not reveal that it exists.
 class AdministrationsController < ApplicationController
-  before_action :require_administrator
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC17", 1, only: :show
+
+  include RequiresAdministrator
 
   def show
     @musician_count = container.view_musician_count.call.musician_count
-  end
-
-  private
-
-  def require_administrator
-    return if current_musician.administrator?
-
-    render file: Rails.public_path.join("404.html"), status: :not_found, layout: false
   end
 end

@@ -17,3 +17,7 @@ production:
     class: SyncTheSessionCacheJob
     queue: default
     schedule: every sunday at 3am
+  prune_error_reports:
+    class: PruneErrorReportsJob
+    queue: default
+    schedule: every day at 4am

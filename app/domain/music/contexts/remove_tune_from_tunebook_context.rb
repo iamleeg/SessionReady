@@ -19,6 +19,9 @@ module Music
     # DCI Context for UC11 — Remove Tune.
     # Binds the signed-in Musician's Tunebook to the TunebookCollection role.
     class RemoveTuneFromTunebookContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC11 (UC18 R2).
+      USE_CASE = "UC11"
+
       Result = Data.define(:status, :removed_tune) do
         def success?
           status == :success

@@ -19,13 +19,12 @@ Musicians run into.
    oldest week first and ending with the current week.
 3. The system lists every use case the system records Errors for, showing for
    each the number of Errors encountered in it, and the time of its most recent
-   Error (empty for use cases with no Errors). Errors the system cannot
-   attribute to a use case are grouped under "Unattributed".
+   Error (empty for use cases with no Errors). Errors that occurred outside
+   every use case (R10) are grouped under "Unattributed".
 4. The Administrator chooses a use case (or "Unattributed").
 5. The system lists the Error Reports for that use case's Errors in the current
    and previous weeks, newest first, showing for each: when it occurred, the
-   step of the use case at which it occurred (where known), and a summary of
-   what went wrong.
+   use-case step at which it occurred (R9), and a summary of what went wrong.
 6. The Administrator chooses an Error Report.
 7. The system shows the full Error Report: when it occurred, the use case and
    step, a description of what went wrong, and the technical detail needed to
@@ -48,6 +47,8 @@ Musicians run into.
 - **R1** — An Error is a failure the system did not expect while carrying out a
   use case. An outcome that a use case already handles as one of its
   alternative flows (for example, invalid credentials in UC02) is not an Error.
+  Nor is a request for a page that does not exist: SessionReady only sends
+  Musicians to pages that do.
 - **R2** — Each Error is counted against exactly one use case: the one the
   system was carrying out when it occurred. An Error in an included use case
   (for example, UC13 included from UC04) is counted against the included use
@@ -64,10 +65,25 @@ Musicians run into.
 - **R6** — The system keeps Error Reports only for Errors in the current and
   previous weeks. The histogram and the counts for each use case include all
   Errors, including those whose Error Reports are no longer kept.
-- **R7** — An Error Report never contains a Musician's credentials, and contains
-  no more about a Musician than is needed to diagnose the Error.
+- **R7** — An Error Report never contains a Musician's credentials, nor anything
+  a Musician entered into a credentials field, and contains no more about a
+  Musician than is needed to diagnose the Error. When an Error happens while the
+  system is handling something that includes credentials (as in UC01, UC02 and
+  UC14), its report says what kind of failure it was and where in the system it
+  happened, but not what the failure said.
 - **R8** — Looking at Errors does not change them: counts and Error Reports are
   the same after the Administrator has seen them.
+- **R9** — Every Error in a use case is reported with the step at which it
+  occurred. The system can identify a step only where an actor interacts with
+  it: a Musician's request, the start of background work, or an exchange with
+  thesession.org. So an Error during an exchange with thesession.org is
+  reported at that exchange's step, and any other Error at the step of the
+  Musician's request (or the background work) in progress. That step may belong
+  to the including use case: an Error counted against UC13 when included from
+  UC03 may be reported at the UC03 step where the Musician submits the Tune.
+- **R10** — An Error is Unattributed exactly when it occurs outside every
+  use-case step (for example, while serving a page that no use case
+  describes). An Unattributed Error has no step.
 
 ## Postconditions
 - The Administrator knows how many Errors the system has encountered in each

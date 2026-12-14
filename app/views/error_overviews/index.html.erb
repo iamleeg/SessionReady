@@ -1,0 +1,60 @@
+<%#
+  SessionReady: keep up regular practice on the tunes you play in sessions.
+  Copyright (C) 2026 Graham Lee
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Affero General Public License for more details.
+
+  You should have received a copy of the GNU Affero General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+%>
+<% content_for :title, "Errors" %>
+<% content_for :description, "How often SessionReady has encountered Errors." %>
+
+<h1>Errors</h1>
+
+<section aria-labelledby="histogram-heading">
+  <h2 id="histogram-heading">Errors each week</h2>
+  <p class="muted">Weeks start at 00:00 UTC on Sunday. The last week is the current one, so far.</p>
+  <% busiest = [ @histogram.map(&:error_count).max, 1 ].max %>
+  <ol class="error-histogram" data-testid="error-histogram">
+    <% @histogram.each do |week| %>
+      <li data-testid="error-week" data-week-start="<%= error_week(week.week_start) %>">
+        <span class="error-week-label">Week of <%= error_week(week.week_start) %></span>
+        <meter min="0" max="<%= busiest %>" value="<%= week.error_count %>"
+               aria-label="Errors in the week of <%= error_week(week.week_start) %>"></meter>
+        <span class="error-week-count" data-testid="error-week-count"><%= week.error_count %></span>
+      </li>
+    <% end %>
+  </ol>
+</section>
+
+<section aria-labelledby="use-cases-heading">
+  <h2 id="use-cases-heading">Errors in each use case</h2>
+  <% if @no_errors %>
+    <p data-testid="no-error-reports">There are no Error Reports to see.</p>
+  <% end %>
+  <table class="error-use-cases">
+    <thead>
+      <tr><th scope="col">Use case</th><th scope="col">Errors</th><th scope="col">Most recent</th></tr>
+    </thead>
+    <tbody>
+      <% @summaries.each do |summary| %>
+        <tr data-testid="use-case-errors" data-use-case="<%= origin_param(summary.origin) %>">
+          <td><%= link_to origin_title(summary.origin), administration_error_path(origin_param(summary.origin)) %></td>
+          <td data-testid="use-case-error-count"><%= summary.error_count %></td>
+          <td data-testid="use-case-last-error"><%= error_time(summary.last_occurred_at) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
+
+<p><%= link_to "Back to Administration", administration_path %></p>

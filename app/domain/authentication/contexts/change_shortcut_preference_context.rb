@@ -19,6 +19,9 @@ module Authentication
     # DCI Context for UC16 — Change Shortcut Preference.
     # Binds the signed-in Musician Data object to the ShortcutPreferenceHolder Role.
     class ChangeShortcutPreferenceContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC16 (UC18 R2).
+      USE_CASE = "UC16"
+
       Result = Data.define(:status, :musician) do
         def success?
           status == :success

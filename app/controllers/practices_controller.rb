@@ -15,6 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class PracticesController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC06", 1, only: :create
+
   def create
     tune_id = Integer(params[:tune_id], 10)
     confidence = params[:confidence].present? ? Integer(params[:confidence], 10) : nil

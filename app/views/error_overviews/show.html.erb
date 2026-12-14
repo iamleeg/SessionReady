@@ -1,0 +1,39 @@
+<%#
+  SessionReady: keep up regular practice on the tunes you play in sessions.
+  Copyright (C) 2026 Graham Lee
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Affero General Public License for more details.
+
+  You should have received a copy of the GNU Affero General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+%>
+<% content_for :title, "Error Reports: #{origin_title(@origin)}" %>
+<% content_for :description, "Recent Error Reports for one use case." %>
+
+<h1>Error Reports: <%= origin_title(@origin) %></h1>
+<p class="muted">Error Reports are kept for the current and previous weeks. Newest first.</p>
+
+<table class="error-reports">
+  <thead>
+    <tr><th scope="col">When</th><th scope="col">Step</th><th scope="col">What went wrong</th></tr>
+  </thead>
+  <tbody>
+    <% @reports.each do |report| %>
+      <tr data-testid="error-report">
+        <td data-testid="error-report-occurred-at"><%= link_to error_time(report.occurred_at), administration_error_report_path(report.number) %></td>
+        <td data-testid="error-report-step"><%= report.step %></td>
+        <td data-testid="error-report-summary"><%= report.summary %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<p><%= link_to "Back to Errors", administration_errors_path %></p>

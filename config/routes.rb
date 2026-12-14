@@ -41,5 +41,9 @@ Rails.application.routes.draw do
   resource :dots, only: %i[show]
   resource :practice, only: %i[create]
   resource :skip, only: %i[create]
-  resource :administration, only: %i[show]
+  resource :administration, only: %i[show] do
+    # UC18: :id is the use case, as "UC09" or "Unattributed"; an Error Report is found by its number.
+    resources :errors, only: %i[index show], controller: "error_overviews"
+    resources :error_reports, only: %i[show]
+  end
 end

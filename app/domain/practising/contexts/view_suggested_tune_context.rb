@@ -19,6 +19,9 @@ module Practising
     # DCI Context for UC05 — View Suggested Tune.
     # Binds the Musician's Tunebook to PracticeCandidatePool and their SignIn to SuggestionHistory.
     class ViewSuggestedTuneContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC05 (UC18 R2).
+      USE_CASE = "UC05"
+
       Result = Data.define(:status, :suggestion) do
         def success?
           status == :success

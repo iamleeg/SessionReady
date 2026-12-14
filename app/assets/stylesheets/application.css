@@ -230,6 +230,18 @@ html:has(.dock) { scroll-padding-bottom: 8rem; }
 }
 
 /* A short window (landscape phone, or heavy zoom) has no room to spare for a fixed dock. */
+/* ---------- administration: errors (UC18) ---------- */
+.error-histogram { list-style: none; margin: 0; padding: 0; display: grid; gap: .375rem; }
+.error-histogram li { display: grid; grid-template-columns: 11rem minmax(6rem, 1fr) 3rem; align-items: center; gap: .75rem; }
+.error-histogram meter { width: 100%; height: 1.25rem; }
+.error-week-count { text-align: right; font-variant-numeric: tabular-nums; }
+.error-use-cases, .error-reports { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--rule); border-radius: 4px; }
+.error-use-cases th, .error-use-cases td, .error-reports th, .error-reports td { text-align: left; padding: .5rem .875rem; border-bottom: 1px solid var(--rule); }
+.error-use-cases tbody tr:last-child > *, .error-reports tbody tr:last-child > * { border-bottom: 0; }
+.error-use-cases thead th, .error-reports thead th { background: var(--panel); font-size: .9375rem; white-space: nowrap; }
+.error-report dt { font-weight: 600; color: var(--head); margin-top: .75rem; }
+.error-report dd { margin: .25rem 0 0; }
+
 @media (max-height: 34rem) {
   .dock { position: static; }
   html:has(.dock) { scroll-padding-bottom: 0; }

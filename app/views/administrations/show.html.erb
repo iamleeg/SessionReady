@@ -24,3 +24,8 @@
   <h2 id="musicians-heading">Musicians</h2>
   <p>Registered Musicians: <strong data-testid="registered-musician-count"><%= @musician_count %></strong></p>
 </section>
+
+<section aria-labelledby="errors-heading">
+  <h2 id="errors-heading">Errors</h2>
+  <p><%= link_to "Errors", administration_errors_path %>: how often SessionReady has run into trouble, and what went wrong.</p>
+</section>

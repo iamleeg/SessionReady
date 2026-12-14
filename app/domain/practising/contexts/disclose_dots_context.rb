@@ -19,6 +19,9 @@ module Practising
     # DCI Context for UC08 — Disclose Dots.
     # Binds the Musician's SignIn to SuggestionHistory and the suggested Tune to NotatedTune.
     class DiscloseDotsContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC08 (UC18 R2).
+      USE_CASE = "UC08"
+
       Result = Data.define(:status, :tune, :scope, :dots, :renderable_abc) do
         def success?
           status == :success

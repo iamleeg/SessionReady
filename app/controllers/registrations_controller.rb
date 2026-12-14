@@ -15,6 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class RegistrationsController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC01", 1, only: :new
+  use_case_step "UC01", 3, only: :create
+
   allow_signed_out
 
   def new

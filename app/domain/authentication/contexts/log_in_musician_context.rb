@@ -19,6 +19,9 @@ module Authentication
     # DCI Context for UC02 — Log In.
     # Binds an existing Musician Data object to the AuthenticatingMusician Role.
     class LogInMusicianContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC02 (UC18 R2).
+      USE_CASE = "UC02"
+
       Result = Data.define(:success, :sign_in, :next_action, :error_code, :error_message) do
         def success?
           success

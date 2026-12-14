@@ -19,6 +19,9 @@ module Authentication
     # DCI Context for UC14 — Update Credentials.
     # Binds the signed-in Musician Data object to the CredentialHolder Role and their SignIn to ActiveSignIn.
     class UpdateCredentialsContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC14 (UC18 R2).
+      USE_CASE = "UC14"
+
       Result = Data.define(:success, :musician, :error_code, :error_message) do
         def success?
           success

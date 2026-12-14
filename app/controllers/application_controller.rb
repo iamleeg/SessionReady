@@ -15,6 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class ApplicationController < ActionController::Base
+  # First, so that its around_action sees every exception the other callbacks and the action raise (UC18).
+  include Monitoring::UseCaseSteps::Controller
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   # iMessage fetches link previews as an old Safari with crawler names appended, so let those through.
   allow_browser versions: :modern, unless: -> { request.user_agent.to_s.match?(/facebookexternalhit|Twitterbot/i) }

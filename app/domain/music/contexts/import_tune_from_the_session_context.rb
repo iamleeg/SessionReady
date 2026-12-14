@@ -20,6 +20,9 @@ module Music
     # Validates URL, looks up the Tune via cache-first TheSessionCatalog, asks Musician to pick
     # a setting when multiple exist, parses ABC in an isolated subprocess, and adds via TunebookCollection.
     class ImportTuneFromTheSessionContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC13 (UC18 R2).
+      USE_CASE = "UC13"
+
       SettingOption = Data.define(:setting_id, :label, :raw_abc, :renderable_abc)
 
       Result = Data.define(:status, :tune, :tune_entry, :source_url, :dots_display_mode, :setting_options, :error_code, :error_message, :derived_attributes) do

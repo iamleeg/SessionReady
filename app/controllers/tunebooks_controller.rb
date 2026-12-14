@@ -15,6 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class TunebooksController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step("UC09", only: :show) { params[:sort].present? ? 3 : 1 }
+
   def show
     @musician = current_musician
     page = [ params[:page].to_i, 1 ].max

@@ -15,6 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class ProfilesController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  # update changes the dots display preference, which no use case describes, so its Errors are Unattributed.
+  use_case_step "UC16", 1, only: :show
+
   def show
     @musician = current_musician
   end

@@ -19,6 +19,9 @@ module Authentication
     # DCI Context for UC12 — Delete Account.
     # Binds the Musician to AccountOwner and their SignIn to ActiveSignIn, then enacts their collaboration.
     class DeleteAccountContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC12 (UC18 R2).
+      USE_CASE = "UC12"
+
       Result = Data.define(:success, :deleted_musician_id) do
         def success?
           success

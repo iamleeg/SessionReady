@@ -10,7 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_110207) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_160000) do
+  create_table "error_reports", force: :cascade do |t|
+    t.string "origin", null: false
+    t.string "step_use_case"
+    t.integer "step_number"
+    t.datetime "occurred_at", null: false
+    t.string "summary", null: false
+    t.text "description", default: "", null: false
+    t.text "technical_detail", default: "", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["occurred_at"], name: "index_error_reports_on_occurred_at"
+    t.index ["origin", "occurred_at"], name: "index_error_reports_on_origin_and_occurred_at"
+  end
+
+  create_table "error_tallies", force: :cascade do |t|
+    t.string "origin", null: false
+    t.datetime "week_start", null: false
+    t.integer "count", default: 0, null: false
+    t.datetime "last_occurred_at", null: false
+    t.index ["origin", "week_start"], name: "index_error_tallies_on_origin_and_week_start", unique: true
+  end
+
   create_table "musicians", force: :cascade do |t|
     t.string "username", null: false
     t.string "credential_digest", null: false

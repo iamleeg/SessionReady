@@ -15,6 +15,13 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 class TunesController < ApplicationController
+  # «useCaseStep»: the use-case step of each request, for Error Reports (UC18 R9).
+  use_case_step "UC03", 1, only: :new
+  use_case_step "UC03", 3, only: :create
+  use_case_step "UC10", 1, only: :edit
+  use_case_step "UC10", 3, only: :update
+  use_case_step "UC11", 3, only: :destroy
+
   LENGTH_PRESETS = %w[16 32 48 64].freeze
 
   def new

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.omg.org/spec/UML/20161101" xmi:version="2.5.1">
+<xmi:XMI xmlns:AOP="http://axminster.local/profiles/AOP" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.omg.org/spec/UML/20161101" xmi:version="2.5.1">
     <xmi:Documentation exporter="Axminster" exporterVersion="1.4"></xmi:Documentation>
     <uml:Model xmi:id="_1F7B0B65-AF01-42F7-BE03-329E20557354" name="SessionReady" xmi:type="uml:Model">
+        <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_159ED446-785D-44D3-891D-3291B96127DA">
+            <appliedProfile xmi:idref="_BD0B2751-D50A-4F43-839B-7B0A86A94AAA"></appliedProfile>
+        </profileApplication>
         <packagedElement xmi:type="uml:Component" xmi:id="_ACCFB798-70F3-498E-8103-E3D3F2401003" name="SessionReady">
             <xmi:Extension extender="Axminster">
                 <systemBoundary></systemBoundary>
@@ -2315,12 +2318,724 @@
                         </postcondition>
                     </ownedOperation>
                 </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="_78397C1A-FE88-4D94-B98D-B790713B416F" name="ViewErrorReportsContext">
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_98FA9903-4309-4CD3-9ACC-1F6EA1D7EB45" name="administrator" association="_F1013B30-FA53-44C7-A642-74400D90F761" type="_0EA558DA-367F-44BC-9CAD-396E34736A8C"></ownedAttribute>
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_6694B7F5-EB4A-49BA-A5FD-3B3BAA7829E7" name="errorLog" association="_4EFF1F1A-080D-4116-9AA0-FDA0C942EFB2" type="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971"></ownedAttribute>
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_E8555DEA-2652-4FD8-833A-7C2EF03DCBF9" name="overview" isQuery="true">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_24B7CD9E-E9B7-4786-B3C8-A095B79F5351" name="now">
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_E8555DEA-2652-4FD8-833A-7C2EF03DCBF9.return" type="_5B293796-7A13-40AD-B645-8155A9380DF4" direction="return">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_DD6789D7-C1BD-40BB-8BF7-F8FBDEE2AB73.lower" value="1"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_DD6789D7-C1BD-40BB-8BF7-F8FBDEE2AB73.upper" value="*"></upperValue>
+                        </ownedParameter>
+                        <precondition xmi:type="uml:Constraint" xmi:id="_43611959-DD2E-4E8F-B194-0104357E322A" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_43611959-DD2E-4E8F-B194-0104357E322A.spec">
+                                <language>OCL</language>
+                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                            </specification>
+                        </precondition>
+                        <postcondition xmi:type="uml:Constraint" xmi:id="_5C3FC5A0-F438-4642-ADF4-707271B9192C" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_5C3FC5A0-F438-4642-ADF4-707271B9192C.spec">
+                                <language>OCL</language>
+                                <body>result = self.errorLog.weeklyHistogram(now)</body>
+                            </specification>
+                        </postcondition>
+                    </ownedOperation>
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_30D93DB9-309B-40F4-959E-01A07821D635" name="useCaseSummaries" isQuery="true">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_30D93DB9-309B-40F4-959E-01A07821D635.return" type="_EA203726-0CA7-43FC-BECF-53B712C2EA34" direction="return">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_00CE4B7E-9E36-49FA-AB1F-4A527CE3A819.lower" value="1"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_00CE4B7E-9E36-49FA-AB1F-4A527CE3A819.upper" value="*"></upperValue>
+                        </ownedParameter>
+                        <precondition xmi:type="uml:Constraint" xmi:id="_E4C1F808-F410-49DC-ABDF-967C52EAE07E" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_E4C1F808-F410-49DC-ABDF-967C52EAE07E.spec">
+                                <language>OCL</language>
+                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                            </specification>
+                        </precondition>
+                        <postcondition xmi:type="uml:Constraint" xmi:id="_7C95D8F3-3907-4066-9365-BD31900A8245" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_7C95D8F3-3907-4066-9365-BD31900A8245.spec">
+                                <language>OCL</language>
+                                <body>result = self.errorLog.summaries()</body>
+                            </specification>
+                        </postcondition>
+                    </ownedOperation>
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_2B077664-38B8-4404-9239-B43840D14E7C" name="recentReports" isQuery="true">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_D25EDF38-7CC3-4ED3-B958-9E88E8E89165" name="origin" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_4A267699-6F00-4C9E-9DC0-7AB308F515B0" name="now">
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_2B077664-38B8-4404-9239-B43840D14E7C.return" type="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A" direction="return">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_0B190BFA-68ED-4BAB-94AE-753D99705083.lower" value="0"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_0B190BFA-68ED-4BAB-94AE-753D99705083.upper" value="*"></upperValue>
+                        </ownedParameter>
+                        <precondition xmi:type="uml:Constraint" xmi:id="_178EA053-51AF-459C-A665-0E79C43D1D0B" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_178EA053-51AF-459C-A665-0E79C43D1D0B.spec">
+                                <language>OCL</language>
+                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                            </specification>
+                        </precondition>
+                        <postcondition xmi:type="uml:Constraint" xmi:id="_16554CD4-BD0C-4DA2-9CF6-990A104AD5BE" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_16554CD4-BD0C-4DA2-9CF6-990A104AD5BE.spec">
+                                <language>OCL</language>
+                                <body>result = self.errorLog.recentReports(origin, now)</body>
+                            </specification>
+                        </postcondition>
+                    </ownedOperation>
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_342E04C6-AC39-4C79-B3B0-188271FFE7A8" name="report" isQuery="true">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_6E61C4F3-B48E-4D92-AC6A-254DC38CECF6" name="number">
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                        </ownedParameter>
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_342E04C6-AC39-4C79-B3B0-188271FFE7A8.return" type="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A" direction="return">
+                            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_F86C79F5-F11D-4936-9986-EA075EDB8986.lower" value="0"></lowerValue>
+                            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_F86C79F5-F11D-4936-9986-EA075EDB8986.upper" value="1"></upperValue>
+                        </ownedParameter>
+                        <precondition xmi:type="uml:Constraint" xmi:id="_DAA3C652-44E4-4F41-9A96-5DACF8C85830" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_DAA3C652-44E4-4F41-9A96-5DACF8C85830.spec">
+                                <language>OCL</language>
+                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                            </specification>
+                        </precondition>
+                        <postcondition xmi:type="uml:Constraint" xmi:id="_4BDAFDC5-339E-4DB1-ADD8-141EC959595A" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_4BDAFDC5-339E-4DB1-ADD8-141EC959595A.spec">
+                                <language>OCL</language>
+                                <body>result = self.errorLog.reportNumbered(number)</body>
+                            </specification>
+                        </postcondition>
+                    </ownedOperation>
+                </packagedElement>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Enumeration" xmi:id="_AAC96838-B850-4842-B029-F25CDBBF4373" name="ErrorOrigin">
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_C99E9C46-E2AB-49B0-924A-6F6368031102" name="uc01_register"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_6ED99873-0D29-4D8A-9755-C74AAC2E2154" name="uc02_log_in"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_AF66FE69-F196-4E8B-8003-1045FF20B356" name="uc03_add_tune_to_tunebook"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_24A89995-AD90-4901-8835-717443AC3B6C" name="uc04_import_tunebook_from_thesession_org"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_3D9D8665-5A35-4C2E-BC5C-A6CD28678FCD" name="uc05_view_suggested_tune"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_47882785-0D6B-464E-AD73-14076E5FD7B6" name="uc06_record_practice"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_4157A4CD-78F7-4B82-AE61-BBED690FDE31" name="uc07_skip_suggested_tune"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_0B8F20D1-CDF6-4B41-B9AB-4B373E37C3C3" name="uc08_disclose_dots"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_E0168BBC-694F-4480-95CA-5A1B460F5CDD" name="uc09_view_tunebook"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_6445AA79-1470-467B-B189-C56390D50694" name="uc10_update_tune"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_D7756FCD-C13A-42DA-BC38-0C45EDF797D5" name="uc11_remove_tune"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_149CD1D3-33B0-4815-AAA4-D9968E0C9B67" name="uc12_delete_account"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_53FF6DAE-3B91-4B1B-82C2-5264171A0F06" name="uc13_import_tune_from_thesession_org"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_B7211FF8-D298-437F-BD58-1FBA1A4D030C" name="uc14_update_credentials"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_D9D26352-ABD6-47FF-919C-0642CDD0B42F" name="uc15_log_out"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_0C59EE54-8E93-4777-8529-EED684B27EF5" name="uc16_change_shortcut_preference"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_80C10BD1-7C06-4F24-9D1F-1F978A77703E" name="uc17_view_musician_count"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_3958A8D9-70E9-42CD-A1CA-D22CA8850236" name="uc18_view_error_reports"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_C6E28887-AADB-4610-AEFD-6B020F351527" name="unattributed"></ownedLiteral>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971" name="ErrorLog">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_B1EFED77-4390-460B-B5D7-19E88CEABA4B" name="tallies" association="_3EC5BC4D-5EFC-48A6-90BB-38A1090A208F" type="_F679C36E-0421-4B9A-89C7-1723812A3CE0">
+                    <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_B1EFED77-4390-460B-B5D7-19E88CEABA4B.lower" value="0"></lowerValue>
+                    <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_B1EFED77-4390-460B-B5D7-19E88CEABA4B.upper" value="*"></upperValue>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_7A45249C-B707-478F-AF85-CA7151BDBEF5" name="reports" association="_F40FCF46-8197-4986-8DB5-EA098CCCBF8C" type="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A">
+                    <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_7A45249C-B707-478F-AF85-CA7151BDBEF5.lower" value="0"></lowerValue>
+                    <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_7A45249C-B707-478F-AF85-CA7151BDBEF5.upper" value="*"></upperValue>
+                </ownedAttribute>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_1E008D61-7970-41B4-B544-44E5AB3BB269" name="record">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_6FCB2D2C-A858-43E1-9C54-457B4139F267" name="origin" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_C19290E4-43DF-422D-8D94-2008A0FC812A" name="step" type="_C1AE13C4-49B9-49F2-94A7-B44EF648A1FB">
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_C19290E4-43DF-422D-8D94-2008A0FC812A.lower" value="0"></lowerValue>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_C19290E4-43DF-422D-8D94-2008A0FC812A.upper" value="1"></upperValue>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_434D26CD-C9F2-4DDF-B8C0-29A8CBBCD4EF" name="occurredAt">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_56C3D6C0-557D-4185-8647-EC35501F2615" name="summary">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_EE42A438-0F47-4533-8DFA-D6B7B77C0ADE" name="description">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_0E089024-B8FE-4C46-ABBB-45DE8214E359" name="technicalDetail">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_1E008D61-7970-41B4-B544-44E5AB3BB269.return" type="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A" direction="return"></ownedParameter>
+                    <precondition xmi:type="uml:Constraint" xmi:id="_CD0C80EF-9D63-4508-9FC7-9BA6A2C292EB" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_CD0C80EF-9D63-4508-9FC7-9BA6A2C292EB.spec">
+                            <language>OCL</language>
+                            <body>summary.size() &gt; 0 and step.oclIsUndefined() = (origin = ErrorOrigin::unattributed)</body>
+                        </specification>
+                    </precondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_4AAFD0DE-8BB2-4C2A-A8A0-169958E47EC7" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_4AAFD0DE-8BB2-4C2A-A8A0-169958E47EC7.spec">
+                            <language>OCL</language>
+                            <body>self.tallies-&gt;select(t | t.origin = origin and t.weekStart = self.weekStartOf(occurredAt))-&gt;collect(t | t.count)-&gt;sum() = self.tallies@pre-&gt;select(t | t.origin = origin and t.weekStart = self.weekStartOf(occurredAt))-&gt;collect(t | t.count@pre)-&gt;sum() + 1</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_DFBAD20E-2A35-42A5-948D-0488E2F0918B" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_DFBAD20E-2A35-42A5-948D-0488E2F0918B.spec">
+                            <language>OCL</language>
+                            <body>self.tallies-&gt;forAll(t | (t.origin &lt;&gt; origin or t.weekStart &lt;&gt; self.weekStartOf(occurredAt)) implies t.count = t.count@pre)</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_C0971857-D1D2-4EBC-B4A5-5EED4F9103BF" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_C0971857-D1D2-4EBC-B4A5-5EED4F9103BF.spec">
+                            <language>OCL</language>
+                            <body>self.reports@pre-&gt;excludes(result) and self.reports-&gt;includes(result) and result.origin = origin and result.step = step and result.occurredAt = occurredAt and result.summary = summary</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_F08B9B4A-566A-4C42-BC6C-05BA445121E4" name="pruneReports">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_8F3D8E8F-51DC-4D01-94F7-F69D0C0EDFFA" name="now">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    </ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_8F79C77E-6EB0-4341-A765-E519A81128BD" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_8F79C77E-6EB0-4341-A765-E519A81128BD.spec">
+                            <language>OCL</language>
+                            <body>self.reports-&gt;forAll(r | r.occurredAt &gt;= self.weekStartOf(now) - 604800)</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_A9FBB9D7-902C-4C73-8F07-5496B94C681C" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_A9FBB9D7-902C-4C73-8F07-5496B94C681C.spec">
+                            <language>OCL</language>
+                            <body>self.reports@pre-&gt;forAll(r | r.occurredAt &gt;= self.weekStartOf(now) - 604800 implies self.reports-&gt;includes(r))</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_EF54D8A2-DB8E-423A-9845-16CA5BF23049" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_EF54D8A2-DB8E-423A-9845-16CA5BF23049.spec">
+                            <language>OCL</language>
+                            <body>self.tallies = self.tallies@pre and self.tallies-&gt;forAll(t | t.count = t.count@pre)</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_17B15015-C159-4C82-A9D6-DA89E57806A1" name="weeklyHistogram" isQuery="true">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_CD9C30B9-CD0F-49FF-9BE7-A5BBA42FE0EB" name="now">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_17B15015-C159-4C82-A9D6-DA89E57806A1.return" type="_5B293796-7A13-40AD-B645-8155A9380DF4" direction="return">
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_D6328EE5-D852-45CA-A5AC-C81809CF8B2D.lower" value="1"></lowerValue>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_D6328EE5-D852-45CA-A5AC-C81809CF8B2D.upper" value="*"></upperValue>
+                    </ownedParameter>
+                    <precondition xmi:type="uml:Constraint" xmi:id="_67D7CFAB-E822-4E0E-8D43-4891B5073BA5" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_67D7CFAB-E822-4E0E-8D43-4891B5073BA5.spec">
+                            <language>OCL</language>
+                            <body>self.tallies-&gt;forAll(t | t.weekStart &lt;= self.weekStartOf(now))</body>
+                        </specification>
+                    </precondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_3DA7211A-8581-4989-BB11-76CE9F8D974A" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_3DA7211A-8581-4989-BB11-76CE9F8D974A.spec">
+                            <language>OCL</language>
+                            <body>result-&gt;forAll(w | w.errorCount = self.tallies-&gt;select(t | t.weekStart = w.weekStart)-&gt;collect(t | t.count)-&gt;sum())</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_B3B9EB96-1A71-482B-8693-B0DBE8458EF7" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_B3B9EB96-1A71-482B-8693-B0DBE8458EF7.spec">
+                            <language>OCL</language>
+                            <body>result-&gt;collect(w | w.weekStart)-&gt;max() = self.weekStartOf(now) and result-&gt;collect(w | w.weekStart)-&gt;min() = (if self.tallies-&gt;isEmpty() then self.weekStartOf(now) else self.tallies-&gt;collect(t | t.weekStart)-&gt;min() endif)</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_6996ACDA-71FA-48A3-93B7-1E3618A585C0" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_6996ACDA-71FA-48A3-93B7-1E3618A585C0.spec">
+                            <language>OCL</language>
+                            <body>result-&gt;isUnique(w | w.weekStart) and result-&gt;forAll(w | w.weekStart = self.weekStartOf(now) or result-&gt;exists(v | v.weekStart = w.weekStart + 604800))</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_0197F735-8D27-4212-BA7F-37398C9C1C1C" name="summaries" isQuery="true">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_0197F735-8D27-4212-BA7F-37398C9C1C1C.return" type="_EA203726-0CA7-43FC-BECF-53B712C2EA34" direction="return">
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_4D0D62B4-84F0-4BE6-87F1-BC2ACD9810E1.lower" value="1"></lowerValue>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_4D0D62B4-84F0-4BE6-87F1-BC2ACD9810E1.upper" value="*"></upperValue>
+                    </ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_114E46F6-BE09-4B6A-B0E5-2B1902AB7052" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_114E46F6-BE09-4B6A-B0E5-2B1902AB7052.spec">
+                            <language>OCL</language>
+                            <body>result-&gt;size() = ErrorOrigin.allInstances()-&gt;size() and ErrorOrigin.allInstances()-&gt;forAll(o | result-&gt;one(s | s.origin = o))</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_A84EBF0A-46BD-4C22-B30E-15F2A6B4C30F" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_A84EBF0A-46BD-4C22-B30E-15F2A6B4C30F.spec">
+                            <language>OCL</language>
+                            <body>result-&gt;forAll(s | s.errorCount = self.tallies-&gt;select(t | t.origin = s.origin)-&gt;collect(t | t.count)-&gt;sum() and (s.errorCount &gt; 0 implies s.lastOccurredAt = self.tallies-&gt;select(t | t.origin = s.origin)-&gt;collect(t | t.lastOccurredAt)-&gt;max()))</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_46E66E8A-8F11-43CA-841D-6F08ABD0E0ED" name="recentReports" isQuery="true">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_212D69F8-7361-4C8C-BDB3-49F4A85F7AE4" name="origin" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_E674A1D5-A37C-4632-A435-63D7318AACC6" name="now">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_46E66E8A-8F11-43CA-841D-6F08ABD0E0ED.return" type="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A" direction="return">
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_0FD35BFF-2250-4B9B-9EF9-C8E8DE51DFD8.lower" value="0"></lowerValue>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_0FD35BFF-2250-4B9B-9EF9-C8E8DE51DFD8.upper" value="*"></upperValue>
+                    </ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_D534D42B-1A03-486F-ADB8-3785DB8F4BD4" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_D534D42B-1A03-486F-ADB8-3785DB8F4BD4.spec">
+                            <language>OCL</language>
+                            <body>result = self.reports-&gt;select(r | r.origin = origin and r.occurredAt &gt;= self.weekStartOf(now) - 604800)</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_0E16DB7A-A1E2-412C-AF07-DCD55F726122" name="reportNumbered" isQuery="true">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_D7DB22EF-2193-4DF1-9B5B-F1B629982003" name="number">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    </ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_0E16DB7A-A1E2-412C-AF07-DCD55F726122.return" type="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A" direction="return">
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_04A82ACA-EC5E-4E5F-91CD-474C4006CF71.lower" value="0"></lowerValue>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_04A82ACA-EC5E-4E5F-91CD-474C4006CF71.upper" value="1"></upperValue>
+                    </ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_D03A3F54-BECB-49DE-8E78-C332C9CB2362" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_D03A3F54-BECB-49DE-8E78-C332C9CB2362.spec">
+                            <language>OCL</language>
+                            <body>result = self.reports-&gt;any(r | r.number = number)</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_F679C36E-0421-4B9A-89C7-1723812A3CE0" name="ErrorTally">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_4808D2E6-7479-44A9-BF77-255567AE0529" name="origin" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_A3D5F65C-8728-4CDD-9599-448002C942D4" name="weekStart">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_D109CBCA-D81E-477B-AD0D-0406C5B7C4A5" name="count">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_4336EE5A-FCCF-4D37-8B5B-9AAB9119A6A0" name="lastOccurredAt">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A" name="ErrorReport">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_3FC8AA36-F4D7-439B-96F4-268944ED208A" name="number">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_2867FE29-7E17-4764-A361-F1D3FC3ED762" name="origin" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_F7C26D72-80B6-4E96-B5F0-978760942CA4" name="step" type="_C1AE13C4-49B9-49F2-94A7-B44EF648A1FB">
+                    <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_F7C26D72-80B6-4E96-B5F0-978760942CA4.lower" value="0"></lowerValue>
+                    <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_F7C26D72-80B6-4E96-B5F0-978760942CA4.upper" value="1"></upperValue>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_972882E9-B458-46C0-B55E-0F9EB3BB832C" name="occurredAt">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_D2785B4A-00C3-4B2B-8B68-9F9BD42A61F3" name="summary">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_1782E16D-F4B8-4C71-B008-F36FBE2794BE" name="description">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_90252696-5240-45D0-98DA-2741F2B8EE9A" name="technicalDetail">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:DataType" xmi:id="_5B293796-7A13-40AD-B645-8155A9380DF4" name="WeeklyErrorCount">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_8E42E0B9-5CFF-49CE-8A19-8B387BF074D8" name="weekStart">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_0FA3FEC2-C847-4155-A49B-B558F1F33F52" name="errorCount">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:DataType" xmi:id="_EA203726-0CA7-43FC-BECF-53B712C2EA34" name="UseCaseErrorSummary">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_CC8118ED-B30D-4084-8BB7-C17004E53560" name="origin" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_738205E4-E15B-42C7-842B-157F64A2A664" name="errorCount">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_A84BE4D4-EBCC-440E-83CA-282BF0A9F912" name="lastOccurredAt">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_A84BE4D4-EBCC-440E-83CA-282BF0A9F912.lower" value="0"></lowerValue>
+                    <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_A84BE4D4-EBCC-440E-83CA-282BF0A9F912.upper" value="1"></upperValue>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:DataType" xmi:id="_C1AE13C4-49B9-49F2-94A7-B44EF648A1FB" name="UseCaseStep">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_D585DF30-59B2-487B-AB3D-F67945BEE81A" name="useCase" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_5C143974-CF42-477F-839B-1A55CA546DB8" name="number">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
             </packagedElement>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="_21ACC5F0-A952-4C57-A451-1F0143AD9CBF" name="">
             <memberEnd xmi:idref="_28F9D889-6B18-40BC-A0A2-ECFA42B1F908"></memberEnd>
             <memberEnd xmi:idref="_96B4ADB2-FCD6-460B-86B1-79BF1A9E70C5"></memberEnd>
             <ownedEnd xmi:type="uml:Property" xmi:id="_28F9D889-6B18-40BC-A0A2-ECFA42B1F908" type="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2"></ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Profile" xmi:id="_BD0B2751-D50A-4F43-839B-7B0A86A94AAA" name="AOP">
+            <packagedElement xmi:type="uml:Stereotype" xmi:id="_3368A7A8-A626-4431-92FF-D5AE442A5D05" name="aspect">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_B5C513BF-8434-4E6F-9756-39E54EE0EAC7_base" name="base_Class" association="_B5C513BF-8434-4E6F-9756-39E54EE0EAC7">
+                    <type href="http://www.omg.org/spec/UML/20161101/UML.xmi#Class"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Extension" xmi:id="_B5C513BF-8434-4E6F-9756-39E54EE0EAC7" name="">
+                <memberEnd xmi:idref="_B5C513BF-8434-4E6F-9756-39E54EE0EAC7_end"></memberEnd>
+                <memberEnd xmi:idref="_B5C513BF-8434-4E6F-9756-39E54EE0EAC7_base"></memberEnd>
+                <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_B5C513BF-8434-4E6F-9756-39E54EE0EAC7_end" name="extension_aspect" type="_3368A7A8-A626-4431-92FF-D5AE442A5D05" aggregation="composite"></ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Stereotype" xmi:id="_E08831AE-D39F-4E35-850E-84E83DF62277" name="pointcut">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_C8915A1E-98EA-45AB-B08A-AFF3A7326D55" name="expression">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_4A66B409-8E27-461C-A4F1-42971102957E_base" name="base_Operation" association="_4A66B409-8E27-461C-A4F1-42971102957E">
+                    <type href="http://www.omg.org/spec/UML/20161101/UML.xmi#Operation"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Extension" xmi:id="_4A66B409-8E27-461C-A4F1-42971102957E" name="">
+                <memberEnd xmi:idref="_4A66B409-8E27-461C-A4F1-42971102957E_end"></memberEnd>
+                <memberEnd xmi:idref="_4A66B409-8E27-461C-A4F1-42971102957E_base"></memberEnd>
+                <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_4A66B409-8E27-461C-A4F1-42971102957E_end" name="extension_pointcut" type="_E08831AE-D39F-4E35-850E-84E83DF62277" aggregation="composite"></ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Stereotype" xmi:id="_C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" name="advice">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_3F762439-4964-4293-9122-F7754189AABA" name="kind" type="_A5B537E7-2FF9-4968-AD03-EA20154D666A"></ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_B057004A-583A-47A3-9A91-7EA3902E11A2" name="pointcut">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_919AE6F6-8E93-47D6-8FB4-54B92D663300_base" name="base_Operation" association="_919AE6F6-8E93-47D6-8FB4-54B92D663300">
+                    <type href="http://www.omg.org/spec/UML/20161101/UML.xmi#Operation"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Extension" xmi:id="_919AE6F6-8E93-47D6-8FB4-54B92D663300" name="">
+                <memberEnd xmi:idref="_919AE6F6-8E93-47D6-8FB4-54B92D663300_end"></memberEnd>
+                <memberEnd xmi:idref="_919AE6F6-8E93-47D6-8FB4-54B92D663300_base"></memberEnd>
+                <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_919AE6F6-8E93-47D6-8FB4-54B92D663300_end" name="extension_advice" type="_C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" aggregation="composite"></ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Stereotype" xmi:id="_DB99999F-F82A-4A50-B720-7B526ABF109C" name="useCaseRealization">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_EC9AEAEF-B45E-474E-B278-5B7DD687DAA8" name="useCase">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_DDAE8949-2827-489B-A109-B1C69A1B75B7_base" name="base_Class" association="_DDAE8949-2827-489B-A109-B1C69A1B75B7">
+                    <type href="http://www.omg.org/spec/UML/20161101/UML.xmi#Class"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Extension" xmi:id="_DDAE8949-2827-489B-A109-B1C69A1B75B7" name="">
+                <memberEnd xmi:idref="_DDAE8949-2827-489B-A109-B1C69A1B75B7_end"></memberEnd>
+                <memberEnd xmi:idref="_DDAE8949-2827-489B-A109-B1C69A1B75B7_base"></memberEnd>
+                <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_DDAE8949-2827-489B-A109-B1C69A1B75B7_end" name="extension_useCaseRealization" type="_DB99999F-F82A-4A50-B720-7B526ABF109C" aggregation="composite"></ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Enumeration" xmi:id="_A5B537E7-2FF9-4968-AD03-EA20154D666A" name="AdviceKind">
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_91E76263-92A8-4D87-82CD-AB8A7C88162A" name="before"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_7B5E10AC-2C2F-413C-892F-2B599D5E9983" name="after"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_12722931-852C-4DCE-AFCE-E932EFA08093" name="afterThrowing"></ownedLiteral>
+                <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_A69C82DA-2CA3-47CE-AF44-C643468A8474" name="around"></ownedLiteral>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Stereotype" xmi:id="_0EB40D43-46C1-4AEF-83D1-DE8B120C8694" name="useCaseStep">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_29FE4BA8-8B64-4894-A358-0D1E335E5677" name="useCase">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_6FD8BE89-21F4-42EB-9C14-057AF9523EEA" name="step">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_0B0633D2-E57E-46D7-BD62-59800EC1ED2A_base" name="base_Operation" association="_0B0633D2-E57E-46D7-BD62-59800EC1ED2A">
+                    <type href="http://www.omg.org/spec/UML/20161101/UML.xmi#Operation"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Extension" xmi:id="_0B0633D2-E57E-46D7-BD62-59800EC1ED2A" name="">
+                <memberEnd xmi:idref="_0B0633D2-E57E-46D7-BD62-59800EC1ED2A_end"></memberEnd>
+                <memberEnd xmi:idref="_0B0633D2-E57E-46D7-BD62-59800EC1ED2A_base"></memberEnd>
+                <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_0B0633D2-E57E-46D7-BD62-59800EC1ED2A_end" name="extension_useCaseStep" type="_0EB40D43-46C1-4AEF-83D1-DE8B120C8694" aggregation="composite"></ownedEnd>
+            </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_3EC5BC4D-5EFC-48A6-90BB-38A1090A208F" name="">
+            <memberEnd xmi:idref="_8A9E2035-91AB-4DD5-AA26-0C92422785F9"></memberEnd>
+            <memberEnd xmi:idref="_B1EFED77-4390-460B-B5D7-19E88CEABA4B"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_8A9E2035-91AB-4DD5-AA26-0C92422785F9" name="errorLog" type="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971" aggregation="composite"></ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_F40FCF46-8197-4986-8DB5-EA098CCCBF8C" name="">
+            <memberEnd xmi:idref="_FF2BB1DD-5963-4900-9E67-616BD0A6974C"></memberEnd>
+            <memberEnd xmi:idref="_7A45249C-B707-478F-AF85-CA7151BDBEF5"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_FF2BB1DD-5963-4900-9E67-616BD0A6974C" name="errorLog" type="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971" aggregation="composite"></ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_F1013B30-FA53-44C7-A642-74400D90F761" name="">
+            <memberEnd xmi:idref="_0D882AF5-F2E7-40FC-A1D5-9557F67A0D33"></memberEnd>
+            <memberEnd xmi:idref="_98FA9903-4309-4CD3-9ACC-1F6EA1D7EB45"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_0D882AF5-F2E7-40FC-A1D5-9557F67A0D33" type="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_0D882AF5-F2E7-40FC-A1D5-9557F67A0D33.lower" value="0"></lowerValue>
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_0D882AF5-F2E7-40FC-A1D5-9557F67A0D33.upper" value="*"></upperValue>
+            </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_4EFF1F1A-080D-4116-9AA0-FDA0C942EFB2" name="">
+            <memberEnd xmi:idref="_59A87068-8928-4DDF-BE6C-597D09C4D475"></memberEnd>
+            <memberEnd xmi:idref="_6694B7F5-EB4A-49BA-A5FD-3B3BAA7829E7"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_59A87068-8928-4DDF-BE6C-597D09C4D475" type="_78397C1A-FE88-4D94-B98D-B790713B416F">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_59A87068-8928-4DDF-BE6C-597D09C4D475.lower" value="0"></lowerValue>
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_59A87068-8928-4DDF-BE6C-597D09C4D475.upper" value="*"></upperValue>
+            </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_442D9C28-3767-4A6F-81EB-3EF844B5D2BB" name="Monitoring">
+            <packagedElement xmi:type="uml:Class" xmi:id="_E72D0A6E-4826-4F34-A00C-CD2C95C71588" name="ErrorAttributionAspect">
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_B998640F-F962-4541-8626-F60183D04AF9" name="contextOperations"></ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_512E81E5-7DFA-4059-AE14-EABFAB8DF875" name="attributeToUseCase">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_FADF6A01-0AC0-45C2-8319-DB4074DB576C" name="error" type="_00B72BD2-47D6-47A9-9691-2D45470B3076"></ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_646A56F2-264D-4039-B7C8-2B6CF41A254F" name="joinPointUseCase" type="_AAC96838-B850-4842-B029-F25CDBBF4373"></ownedParameter>
+                    <precondition xmi:type="uml:Constraint" xmi:id="_3C2B68A9-B725-4373-A2F4-E353B7DB7432" constrainedElement="_E72D0A6E-4826-4F34-A00C-CD2C95C71588">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_3C2B68A9-B725-4373-A2F4-E353B7DB7432.spec">
+                            <language>OCL</language>
+                            <body>joinPointUseCase &lt;&gt; ErrorOrigin::unattributed and not error.handled</body>
+                        </specification>
+                    </precondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_D929F029-60EF-4ED6-8A01-FCD937C455EF" constrainedElement="_E72D0A6E-4826-4F34-A00C-CD2C95C71588">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_D929F029-60EF-4ED6-8A01-FCD937C455EF.spec">
+                            <language>OCL</language>
+                            <body>error.origin = (if error.origin@pre.oclIsUndefined() then joinPointUseCase else error.origin@pre endif)</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_DA27B309-C26E-4E4B-AD3E-0EFB8481D3F4" constrainedElement="_E72D0A6E-4826-4F34-A00C-CD2C95C71588">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_DA27B309-C26E-4E4B-AD3E-0EFB8481D3F4.spec">
+                            <language>OCL</language>
+                            <body>error.message = error.message@pre and error.backtrace = error.backtrace@pre and error.handled = error.handled@pre</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_11A33DFE-A81C-4782-9F3A-36BC32225777" name="interactionSteps"></ownedOperation>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_91CBBE1B-52AE-434F-B80D-39EDC044923A" name="attributeToStep">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_D9D6776E-BC02-42DB-A721-1E1920B9E800" name="error" type="_00B72BD2-47D6-47A9-9691-2D45470B3076"></ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_7D893996-1C9E-472C-A769-98E7F1DDB456" name="joinPointStep" type="_C1AE13C4-49B9-49F2-94A7-B44EF648A1FB"></ownedParameter>
+                    <precondition xmi:type="uml:Constraint" xmi:id="_CBE3B572-BE34-43D0-9C6A-5103D5EBACB9" constrainedElement="_E72D0A6E-4826-4F34-A00C-CD2C95C71588">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_CBE3B572-BE34-43D0-9C6A-5103D5EBACB9.spec">
+                            <language>OCL</language>
+                            <body>not error.handled</body>
+                        </specification>
+                    </precondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_75FAE2F8-DE1C-43DB-A28E-253F3F768663" constrainedElement="_E72D0A6E-4826-4F34-A00C-CD2C95C71588">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_75FAE2F8-DE1C-43DB-A28E-253F3F768663.spec">
+                            <language>OCL</language>
+                            <body>error.step = (if error.step@pre.oclIsUndefined() then joinPointStep else error.step@pre endif)</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_7A7F4523-6211-49EB-9E8C-E4BCBF7F2302" constrainedElement="_E72D0A6E-4826-4F34-A00C-CD2C95C71588">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_7A7F4523-6211-49EB-9E8C-E4BCBF7F2302.spec">
+                            <language>OCL</language>
+                            <body>error.origin = (if error.origin@pre.oclIsUndefined() then joinPointStep.useCase else error.origin@pre endif)</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_076CA4F1-A71C-4731-8443-1E6E55E71D0F" constrainedElement="_E72D0A6E-4826-4F34-A00C-CD2C95C71588">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_076CA4F1-A71C-4731-8443-1E6E55E71D0F.spec">
+                            <language>OCL</language>
+                            <body>error.message = error.message@pre and error.backtrace = error.backtrace@pre and error.handled = error.handled@pre</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedComment xmi:type="uml:Comment" xmi:id="_78B53102-7B0C-4443-91CA-ECBBF5EE6638">
+                    <body>Two pointcuts, two afterThrowing advices; both tag the escaping exception and re-raise it unchanged, and an existing tag always wins, so the innermost join point decides.
+• contextOperations / attributeToUseCase: every public operation of a «useCaseRealization» context class. Sets origin to the context's use case (UC18 R2: an included use case is blamed, not its includer).
+• interactionSteps / attributeToStep: every operation marked «useCaseStep» — controller actions (one per Musician request), the UC04 job's perform, and the thesession.org gateway operations (one per exchange). Sets step to that (use case, step); if no context has set origin (e.g. a failure while rendering a view), sets origin to the step's use case too.
+Join-point nesting is request/job ⊃ context ⊃ thesession.org exchange, so a failure in an exchange is reported at that exchange's step, and any other failure at the step of the request or job in progress. The step may belong to an including use case (e.g. origin UC13, step UC03 step 4). Every context runs inside some step, so an Error is unattributed exactly when it happens outside every use-case step (ErrorReport invariant). The advices never record; recording happens once, at the edge, in UnhandledErrorRecorder. Weaving in Ruby: Module#prepend for contexts and gateways, around_action for controllers, around_perform for jobs.</body>
+                    <annotatedElement xmi:idref="_E72D0A6E-4826-4F34-A00C-CD2C95C71588"></annotatedElement>
+                </ownedComment>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_00B72BD2-47D6-47A9-9691-2D45470B3076" name="RaisedError">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_241668CB-238F-4A6C-B409-42E9E1FAAF64" name="origin" type="_AAC96838-B850-4842-B029-F25CDBBF4373">
+                    <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_241668CB-238F-4A6C-B409-42E9E1FAAF64.lower" value="0"></lowerValue>
+                    <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_241668CB-238F-4A6C-B409-42E9E1FAAF64.upper" value="1"></upperValue>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_648BA0D5-6E74-4E92-A362-8AC73DA4FAE8" name="handled">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_5F135397-A11E-4D53-A9B2-98C386A55A3E" name="message">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_7C3FC3CD-22E1-4B82-BE11-D0D2F48AA1D2" name="backtrace">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_EEA33177-F909-451C-A83C-05A51B8383E7" name="step" type="_C1AE13C4-49B9-49F2-94A7-B44EF648A1FB">
+                    <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_EEA33177-F909-451C-A83C-05A51B8383E7.lower" value="0"></lowerValue>
+                    <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_EEA33177-F909-451C-A83C-05A51B8383E7.upper" value="1"></upperValue>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_EA3FD582-CFCA-4D9F-9DDA-5BE2E33E4BA4" name="carriesCredentials">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
+                </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_44BBCACB-837A-4EAF-B232-C9A331E6573C" name="UnhandledErrorRecorder">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_00F72D19-910B-43DE-91B3-8843346C544F" name="errorLog" association="_38B76CC4-6618-4A39-8E61-EEF0FF578616" type="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971"></ownedAttribute>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_68D5A2BA-BE33-421D-8B56-709C5B5E75A8" name="report">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_A3EB1A16-7103-43B3-8DD0-F43A1E952DB1" name="error" type="_00B72BD2-47D6-47A9-9691-2D45470B3076"></ownedParameter>
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_82F48C6E-AFDB-4ED8-A402-F6260CCB39EE" name="occurredAt">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    </ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_DBCCEDF2-455A-4256-AF6D-B8ED9AAE737A" constrainedElement="_44BBCACB-837A-4EAF-B232-C9A331E6573C">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_DBCCEDF2-455A-4256-AF6D-B8ED9AAE737A.spec">
+                            <language>OCL</language>
+                            <body>error.handled implies (self.errorLog.reports = self.errorLog.reports@pre and self.errorLog.tallies-&gt;forAll(t | t.count = t.count@pre))</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_F819DC50-D327-40C9-A9C8-ACB25B0AC6AB" constrainedElement="_44BBCACB-837A-4EAF-B232-C9A331E6573C">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_F819DC50-D327-40C9-A9C8-ACB25B0AC6AB.spec">
+                            <language>OCL</language>
+                            <body>not error.handled implies self.errorLog.reports-&gt;exists(r | self.errorLog.reports@pre-&gt;excludes(r) and r.occurredAt = occurredAt and r.step = error.step and r.origin = (if error.origin.oclIsUndefined() then ErrorOrigin::unattributed else error.origin endif))</body>
+                        </specification>
+                    </postcondition>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_9BFFBA77-EABE-4477-833C-ABA69D780E13" constrainedElement="_44BBCACB-837A-4EAF-B232-C9A331E6573C">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_9BFFBA77-EABE-4477-833C-ABA69D780E13.spec">
+                            <language>OCL</language>
+                            <body>(not error.handled and error.carriesCredentials and error.message.size() &gt; 0) implies self.errorLog.reports-&gt;forAll(r | self.errorLog.reports@pre-&gt;excludes(r) implies (r.summary.indexOf(error.message) = 0 and r.description.indexOf(error.message) = 0 and r.technicalDetail.indexOf(error.message) = 0))</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedComment xmi:type="uml:Comment" xmi:id="_A2347BB1-29A6-4BF3-B451-811F41108990">
+                    <body>Subscribed to Rails.error (ActiveSupport::ErrorReporter). Records only errors reported as unhandled (UC18 R1: exceptions a controller rescues are alternative flows, not Errors; Rails does not report requests for pages that don't exist). Untagged errors are recorded as unattributed. UC18 R7: when the error escaped a request with a credentials field (carriesCredentials, set by the step advice from the field names only, never their values), no message of the error or its causes is recorded, only class names and backtraces; stored credential digests are scrubbed from every report.</body>
+                    <annotatedElement xmi:idref="_44BBCACB-837A-4EAF-B232-C9A331E6573C"></annotatedElement>
+                </ownedComment>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_1911AA38-56F8-4500-9564-6E6B1E553CA3" name="PruneErrorReportsJob">
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_FCC9C8C3-41A3-4D35-9EF7-51EFE4D7230B" name="errorLog" association="_AB2ECED0-E403-4119-8083-864C861E40B1" type="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971"></ownedAttribute>
+                <ownedOperation xmi:type="uml:Operation" xmi:id="_30111DB4-7A01-4DEA-9175-9CD96AAE8A01" name="perform">
+                    <ownedParameter xmi:type="uml:Parameter" xmi:id="_659F7616-5EC0-474C-8C83-203D869EA070" name="now">
+                        <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                    </ownedParameter>
+                    <postcondition xmi:type="uml:Constraint" xmi:id="_ED001227-34B7-4AD2-86CC-91246ACD4999" constrainedElement="_1911AA38-56F8-4500-9564-6E6B1E553CA3">
+                        <specification xmi:type="uml:OpaqueExpression" xmi:id="_ED001227-34B7-4AD2-86CC-91246ACD4999.spec">
+                            <language>OCL</language>
+                            <body>self.errorLog.reports-&gt;forAll(r | r.occurredAt &gt;= self.errorLog.weekStartOf(now) - 604800) and self.errorLog.tallies-&gt;forAll(t | t.count = t.count@pre)</body>
+                        </specification>
+                    </postcondition>
+                </ownedOperation>
+                <ownedComment xmi:type="uml:Comment" xmi:id="_40FF6C13-D882-4655-B2DE-F7599A3EE3B1">
+                    <body>Recurring Solid Queue job (config/recurring.yml), e.g. daily. Discards Error Reports older than the start of the previous week; ErrorTally counts are kept forever so the histogram stays complete (UC18 R6).</body>
+                    <annotatedElement xmi:idref="_1911AA38-56F8-4500-9564-6E6B1E553CA3"></annotatedElement>
+                </ownedComment>
+            </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_38B76CC4-6618-4A39-8E61-EEF0FF578616" name="">
+            <memberEnd xmi:idref="_294D38B4-1F2A-4552-8A00-D09197243B42"></memberEnd>
+            <memberEnd xmi:idref="_00F72D19-910B-43DE-91B3-8843346C544F"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_294D38B4-1F2A-4552-8A00-D09197243B42" type="_44BBCACB-837A-4EAF-B232-C9A331E6573C">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_294D38B4-1F2A-4552-8A00-D09197243B42.lower" value="0"></lowerValue>
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_294D38B4-1F2A-4552-8A00-D09197243B42.upper" value="*"></upperValue>
+            </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_AB2ECED0-E403-4119-8083-864C861E40B1" name="">
+            <memberEnd xmi:idref="_34C6B38A-E18A-46D2-A46F-A476A081EA7D"></memberEnd>
+            <memberEnd xmi:idref="_FCC9C8C3-41A3-4D35-9EF7-51EFE4D7230B"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_34C6B38A-E18A-46D2-A46F-A476A081EA7D" type="_1911AA38-56F8-4500-9564-6E6B1E553CA3">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_34C6B38A-E18A-46D2-A46F-A476A081EA7D.lower" value="0"></lowerValue>
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_34C6B38A-E18A-46D2-A46F-A476A081EA7D.upper" value="*"></upperValue>
+            </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="_CB8C046D-537C-48DD-B503-C1E47F546BA9" name="View Error Reports" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_D5CED5F5-123A-43E3-888F-BCCBFA3255FC" constrainedElement="_CB8C046D-537C-48DD-B503-C1E47F546BA9">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_D5CED5F5-123A-43E3-888F-BCCBFA3255FC.spec">
+                    <language>OCL</language>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.musician.isAdministrator)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="precondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_A43C09F1-AD7F-489B-8B44-C1835DBB686D" constrainedElement="_CB8C046D-537C-48DD-B503-C1E47F546BA9">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_A43C09F1-AD7F-489B-8B44-C1835DBB686D.spec">
+                    <language>OCL</language>
+                    <body>Administration::ErrorLog.allInstances()-&gt;forAll(l | l.reports = l.reports@pre and l.tallies = l.tallies@pre)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_10FBB744-99DA-4908-B50A-D7953D17F3EF" constrainedElement="_CB8C046D-537C-48DD-B503-C1E47F546BA9">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_10FBB744-99DA-4908-B50A-D7953D17F3EF.spec">
+                    <language>OCL</language>
+                    <body>Administration::ErrorTally.allInstances()-&gt;forAll(t | t.count = t.count@pre and t.lastOccurredAt = t.lastOccurredAt@pre)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_D361A656-8A37-4710-AB60-D7D149B37F13" name="">
+            <memberEnd xmi:idref="_61460F2A-936D-4991-ABDD-3207F7ED27EF"></memberEnd>
+            <memberEnd xmi:idref="_BE0547C3-4E8E-4BD9-B508-3B7CE98611D9"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_61460F2A-936D-4991-ABDD-3207F7ED27EF" type="_FDF1CA2A-3A43-4644-9DF9-B60030965330"></ownedEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_BE0547C3-4E8E-4BD9-B508-3B7CE98611D9" type="_CB8C046D-537C-48DD-B503-C1E47F546BA9"></ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_13D5A157-1460-4A2F-BCE5-B004E8D3C9EA" name="UC18 — View Error Reports">
+            <node xmi:type="uml:InitialNode" xmi:id="_D0A8CB96-025C-409F-8C95-9449D14217AC"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_2279C724-2643-4398-A529-10C6C596903A" name="Ask to see Errors"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_AF06312A-AC2E-42B7-B0B4-5ED0D8C3E20D"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_550237DA-3ADF-4CBB-8964-522169185379" name="Show a single zero bar for the current week, every use case with a count of zero, and that there are no Error Reports"></node>
+            <node xmi:type="uml:MergeNode" xmi:id="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_88228864-FEC6-4B1D-977C-DCBC86724F04" name="Show weekly histogram of all Errors (Sunday to Saturday, ending with the current week)"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_6F4EE52E-FC88-49C5-8DD9-77373180EB99" name="List every use case and Unattributed with its Error count and time of most recent Error"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_2939F50A-6946-4CED-800C-7803AFD2BE5E" name="Choose a use case or Unattributed"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_DAA0096D-C664-449D-89C3-1257ADC7E16C"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_B1F66351-FFD5-46FD-827E-B2B9264FE6E0" name="Tell the Administrator there are no Error Reports for that use case"></node>
+            <node xmi:type="uml:MergeNode" xmi:id="_F5FB0188-B4D6-40D2-B5EA-88EC6E3D926A"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_B74B5BD1-A916-4680-95F5-2968D7E8EF0E" name="List Error Reports of the current and previous weeks for that use case, newest first"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_7FA822B4-2E04-478B-B52D-9A3BC3346728"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_C5D56526-46DE-48D1-96BA-7E97A7A5F444" name="Choose an Error Report"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_96F89057-7F7B-42F4-BB4E-ECD676447951" name="Show the full Error Report: when, use case and step, what went wrong, and technical detail"></node>
+            <node xmi:type="uml:DecisionNode" xmi:id="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD"></node>
+            <node xmi:type="uml:ActivityFinalNode" xmi:id="_5AF05393-803D-4D49-9838-CEC4DD10A69D"></node>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_B6F8226F-D54E-49B4-A1D7-4DDC10451479" source="_D0A8CB96-025C-409F-8C95-9449D14217AC" target="_2279C724-2643-4398-A529-10C6C596903A"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_A85677B7-7D6C-412E-BA86-078BC23EC019" source="_2279C724-2643-4398-A529-10C6C596903A" target="_AF06312A-AC2E-42B7-B0B4-5ED0D8C3E20D"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_2C913BBC-A909-457B-86DD-089BB2391365" source="_AF06312A-AC2E-42B7-B0B4-5ED0D8C3E20D" target="_550237DA-3ADF-4CBB-8964-522169185379">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_2C913BBC-A909-457B-86DD-089BB2391365.guard">
+                    <body>Administration::ErrorTally.allInstances()-&gt;isEmpty()</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_180C517F-32BA-4F3A-B2E6-E9D85A87DBE5" source="_550237DA-3ADF-4CBB-8964-522169185379" target="_5AF05393-803D-4D49-9838-CEC4DD10A69D"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_9021520B-B6EE-4DF2-8B5F-4695116E8AAD" source="_AF06312A-AC2E-42B7-B0B4-5ED0D8C3E20D" target="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_9021520B-B6EE-4DF2-8B5F-4695116E8AAD.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_1DB41779-F1B2-4B3F-8ED3-0B2800A80CD0" source="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B" target="_88228864-FEC6-4B1D-977C-DCBC86724F04"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_FB0AFD1D-27A6-494B-A3D1-0C525FF12163" source="_88228864-FEC6-4B1D-977C-DCBC86724F04" target="_6F4EE52E-FC88-49C5-8DD9-77373180EB99"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_BEECBC66-DA2A-4FD9-857E-3FB8BA258974" source="_6F4EE52E-FC88-49C5-8DD9-77373180EB99" target="_2939F50A-6946-4CED-800C-7803AFD2BE5E"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_94B68819-AD73-4C0A-83E5-BAACCD77E55C" source="_2939F50A-6946-4CED-800C-7803AFD2BE5E" target="_DAA0096D-C664-449D-89C3-1257ADC7E16C"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_8FC7BB2B-582F-4F71-85BE-8815DAEFF571" source="_DAA0096D-C664-449D-89C3-1257ADC7E16C" target="_B1F66351-FFD5-46FD-827E-B2B9264FE6E0">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_8FC7BB2B-582F-4F71-85BE-8815DAEFF571.guard">
+                    <body>Administration::ErrorReport.allInstances()-&gt;select(r | r.origin = chosenOrigin)-&gt;isEmpty()</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_25FD6C16-44C2-425D-A9CB-F44EA2FFEE0E" source="_B1F66351-FFD5-46FD-827E-B2B9264FE6E0" target="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_E821A3D5-14AD-47C2-BD3B-2DCB16BBFC90" source="_DAA0096D-C664-449D-89C3-1257ADC7E16C" target="_F5FB0188-B4D6-40D2-B5EA-88EC6E3D926A">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_E821A3D5-14AD-47C2-BD3B-2DCB16BBFC90.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_4F48EF91-A4AB-4F31-8227-4A7731CC066E" source="_F5FB0188-B4D6-40D2-B5EA-88EC6E3D926A" target="_B74B5BD1-A916-4680-95F5-2968D7E8EF0E"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_65E4308A-8353-4D61-AFAA-AFE1552158E4" source="_B74B5BD1-A916-4680-95F5-2968D7E8EF0E" target="_7FA822B4-2E04-478B-B52D-9A3BC3346728"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_943EFA5B-D4A3-4CB3-BA13-66001AFFF5AD" source="_7FA822B4-2E04-478B-B52D-9A3BC3346728" target="_5AF05393-803D-4D49-9838-CEC4DD10A69D">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_943EFA5B-D4A3-4CB3-BA13-66001AFFF5AD.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_06030673-0E0A-4477-AF94-EFF05896E158" source="_C5D56526-46DE-48D1-96BA-7E97A7A5F444" target="_96F89057-7F7B-42F4-BB4E-ECD676447951"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_DBEF4751-2440-4F3A-BFB4-92BB0C36883C" source="_96F89057-7F7B-42F4-BB4E-ECD676447951" target="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_3198991E-9295-49FE-92FF-C90217870C57" source="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD" target="_5AF05393-803D-4D49-9838-CEC4DD10A69D">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_3198991E-9295-49FE-92FF-C90217870C57.guard">
+                    <body>else</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_47A5FF68-CB05-4B56-80D8-62BB2A134A9E" source="_7FA822B4-2E04-478B-B52D-9A3BC3346728" target="_C5D56526-46DE-48D1-96BA-7E97A7A5F444">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_47A5FF68-CB05-4B56-80D8-62BB2A134A9E.guard">
+                    <body>reportChosen</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_7C724D22-E5AA-43F4-AD7A-F71D8B148481" source="_7FA822B4-2E04-478B-B52D-9A3BC3346728" target="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_7C724D22-E5AA-43F4-AD7A-F71D8B148481.guard">
+                    <body>backToUseCases</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_5DA0F262-1D54-463A-97CB-2954FD31F1D2" source="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD" target="_F5FB0188-B4D6-40D2-B5EA-88EC6E3D926A">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_5DA0F262-1D54-463A-97CB-2954FD31F1D2.guard">
+                    <body>backToErrorReports</body>
+                </guard>
+            </edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_5F1371D3-BB05-4BBE-9EBA-5774F807FECE" source="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD" target="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B">
+                <guard xmi:type="uml:OpaqueExpression" xmi:id="_5F1371D3-BB05-4BBE-9EBA-5774F807FECE.guard">
+                    <body>backToUseCases</body>
+                </guard>
+            </edge>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_BA28DFC9-CE2E-45FF-8AE1-1A5D1F7470D1" name="Administrator" represents="_FDF1CA2A-3A43-4644-9DF9-B60030965330">
+                <node xmi:idref="_D0A8CB96-025C-409F-8C95-9449D14217AC"></node>
+                <node xmi:idref="_2279C724-2643-4398-A529-10C6C596903A"></node>
+                <node xmi:idref="_2939F50A-6946-4CED-800C-7803AFD2BE5E"></node>
+                <node xmi:idref="_7FA822B4-2E04-478B-B52D-9A3BC3346728"></node>
+                <node xmi:idref="_C5D56526-46DE-48D1-96BA-7E97A7A5F444"></node>
+                <node xmi:idref="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD"></node>
+            </group>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_1F1D6B61-D5DC-4B3E-95F3-1A790DC5A23B" name="SessionReady">
+                <node xmi:idref="_AF06312A-AC2E-42B7-B0B4-5ED0D8C3E20D"></node>
+                <node xmi:idref="_550237DA-3ADF-4CBB-8964-522169185379"></node>
+                <node xmi:idref="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B"></node>
+                <node xmi:idref="_88228864-FEC6-4B1D-977C-DCBC86724F04"></node>
+                <node xmi:idref="_6F4EE52E-FC88-49C5-8DD9-77373180EB99"></node>
+                <node xmi:idref="_DAA0096D-C664-449D-89C3-1257ADC7E16C"></node>
+                <node xmi:idref="_B1F66351-FFD5-46FD-827E-B2B9264FE6E0"></node>
+                <node xmi:idref="_F5FB0188-B4D6-40D2-B5EA-88EC6E3D926A"></node>
+                <node xmi:idref="_B74B5BD1-A916-4680-95F5-2968D7E8EF0E"></node>
+                <node xmi:idref="_96F89057-7F7B-42F4-BB4E-ECD676447951"></node>
+                <node xmi:idref="_5AF05393-803D-4D49-9838-CEC4DD10A69D"></node>
+            </group>
         </packagedElement>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229.spec">
@@ -2405,6 +3120,93 @@
                 <language>OCL</language>
                 <body>self.onScreenControls()-&gt;includesAll(self.shortcuts())</body>
             </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_0B42D3E7-BC9F-460D-B2DC-CADCB39163F1" constrainedElement="_F679C36E-0421-4B9A-89C7-1723812A3CE0">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_0B42D3E7-BC9F-460D-B2DC-CADCB39163F1.spec">
+                <language>OCL</language>
+                <body>self.count &gt;= 1</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_6C471B9A-6DC2-4D74-9F5A-DE60834FA942" constrainedElement="_F679C36E-0421-4B9A-89C7-1723812A3CE0">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_6C471B9A-6DC2-4D74-9F5A-DE60834FA942.spec">
+                <language>OCL</language>
+                <body>(self.weekStart - 259200).mod(604800) = 0</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_FD50BC17-D0D0-407F-9285-C282B54A7750" constrainedElement="_F679C36E-0421-4B9A-89C7-1723812A3CE0">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_FD50BC17-D0D0-407F-9285-C282B54A7750.spec">
+                <language>OCL</language>
+                <body>self.lastOccurredAt &gt;= self.weekStart and self.lastOccurredAt &lt; self.weekStart + 604800</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_63AAFE11-689F-4825-8A40-573AD5194542" constrainedElement="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_63AAFE11-689F-4825-8A40-573AD5194542.spec">
+                <language>OCL</language>
+                <body>self.summary.size() &gt; 0</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_174822C2-06B5-409F-ACB8-EC5EC703E786" constrainedElement="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_174822C2-06B5-409F-ACB8-EC5EC703E786.spec">
+                <language>OCL</language>
+                <body>self.step.oclIsUndefined() = (self.origin = ErrorOrigin::unattributed)</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_76E549A0-378B-4D3E-83AF-66D05493C476" constrainedElement="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_76E549A0-378B-4D3E-83AF-66D05493C476.spec">
+                <language>OCL</language>
+                <body>Authentication::Musician.allInstances()-&gt;forAll(m | self.summary.indexOf(m.credentials) = 0 and self.description.indexOf(m.credentials) = 0 and self.technicalDetail.indexOf(m.credentials) = 0)</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_E3A04FBF-1BCC-4D53-9C3E-EB8B7D4CE6E0" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_E3A04FBF-1BCC-4D53-9C3E-EB8B7D4CE6E0.spec">
+                <language>OCL</language>
+                <body>self.tallies-&gt;forAll(t | t.count &gt;= self.reports-&gt;select(r | r.origin = t.origin and self.weekStartOf(r.occurredAt) = t.weekStart)-&gt;size())</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_6C513121-504E-42B9-820F-4EE29D2B5D7B" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_6C513121-504E-42B9-820F-4EE29D2B5D7B.spec">
+                <language>OCL</language>
+                <body>self.reports-&gt;forAll(r | self.tallies-&gt;exists(t | t.origin = r.origin and t.weekStart = self.weekStartOf(r.occurredAt)))</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_B0D17533-D0B4-47CB-B57E-CF3FADE41B54" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_B0D17533-D0B4-47CB-B57E-CF3FADE41B54.spec">
+                <language>OCL</language>
+                <body>self.reports-&gt;isUnique(r | r.number)</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_E91E8431-E23A-4196-9961-628FD3D3D60F" constrainedElement="_5B293796-7A13-40AD-B645-8155A9380DF4">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_E91E8431-E23A-4196-9961-628FD3D3D60F.spec">
+                <language>OCL</language>
+                <body>self.errorCount &gt;= 0 and (self.weekStart - 259200).mod(604800) = 0</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_9BFC0CCC-56AC-4D67-AF95-06BD783DC001" constrainedElement="_EA203726-0CA7-43FC-BECF-53B712C2EA34">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_9BFC0CCC-56AC-4D67-AF95-06BD783DC001.spec">
+                <language>OCL</language>
+                <body>self.errorCount &gt;= 0 and (self.errorCount = 0 implies self.lastOccurredAt.oclIsUndefined()) and (self.errorCount &gt; 0 implies not self.lastOccurredAt.oclIsUndefined())</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_3BB95DBF-3531-4086-B537-B0CC4DC588F6" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_3BB95DBF-3531-4086-B537-B0CC4DC588F6.spec">
+                <language>OCL</language>
+                <body>self.tallies-&gt;forAll(a | self.tallies-&gt;forAll(b | a &lt;&gt; b implies (a.origin &lt;&gt; b.origin or a.weekStart &lt;&gt; b.weekStart)))</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_FAE414AE-8B57-42C5-B8E3-9FF794BCC996" constrainedElement="_C1AE13C4-49B9-49F2-94A7-B44EF648A1FB">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_FAE414AE-8B57-42C5-B8E3-9FF794BCC996.spec">
+                <language>OCL</language>
+                <body>self.number &gt;= 1 and self.useCase &lt;&gt; ErrorOrigin::unattributed</body>
+            </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_BECCB602-23D0-42FB-BB67-599949B8FD9D" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_BECCB602-23D0-42FB-BB67-599949B8FD9D.spec">
+                <language>OCL</language>
+                <body>weekStartOf(t : Integer) : Integer = t - (t - 259200).mod(604800)</body>
+            </specification>
+            <xmi:Extension extender="Axminster">
+                <role kind="def"></role>
+            </xmi:Extension>
         </ownedRule>
         <xmi:Extension extender="Axminster">
             <diagram xmi:id="_C6E69A91-3DCA-4B7B-8D23-870C8FA0A455" name="Domain Model" kind="ClassDiagram">
@@ -2509,6 +3311,7 @@
                 <member xmi:idref="_C88DD706-BE20-49E9-8AB7-B8D7D75CF2B4"></member>
                 <member xmi:idref="_0EA558DA-367F-44BC-9CAD-396E34736A8C"></member>
                 <member xmi:idref="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2"></member>
+                <member xmi:idref="_78397C1A-FE88-4D94-B98D-B790713B416F"></member>
             </diagram>
             <diagram xmi:id="_4519C8F8-F515-49B7-A0A4-3CCBAAC349C5" name="UC03 — Add Tune to Tunebook" kind="ActivityDiagram">
                 <member xmi:idref="_59D3597E-8FB7-4A09-A3E4-6E9A8714B17B"></member>
@@ -2551,10 +3354,49 @@
                 <member xmi:idref="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></member>
                 <member xmi:idref="_FDF1CA2A-3A43-4644-9DF9-B60030965330"></member>
                 <member xmi:idref="_31E673B2-AB72-4E4E-9453-9BA85FF114B8"></member>
+                <member xmi:idref="_CB8C046D-537C-48DD-B503-C1E47F546BA9"></member>
             </diagram>
             <diagram xmi:id="_F073ED07-BF8E-437C-950E-368BF9DEF8B8" name="UC17 — View Musician Count" kind="ActivityDiagram">
                 <member xmi:idref="_306557E4-1DD3-4A10-AEDC-B3720168DF6E"></member>
             </diagram>
+            <diagram xmi:id="_CBE3E27E-18E6-4767-B794-C2899AFF722C" name="UC18 — View Error Reports" kind="ActivityDiagram">
+                <member xmi:idref="_13D5A157-1460-4A2F-BCE5-B004E8D3C9EA"></member>
+            </diagram>
+            <diagram xmi:id="_6999F013-3C3B-4E3B-80B4-F7EEF0495E79" name="UC18 — Error Reporting (AOP)" kind="ClassDiagram">
+                <member xmi:idref="_78397C1A-FE88-4D94-B98D-B790713B416F"></member>
+                <member xmi:idref="_E72D0A6E-4826-4F34-A00C-CD2C95C71588"></member>
+                <member xmi:idref="_00B72BD2-47D6-47A9-9691-2D45470B3076"></member>
+                <member xmi:idref="_44BBCACB-837A-4EAF-B232-C9A331E6573C"></member>
+                <member xmi:idref="_1911AA38-56F8-4500-9564-6E6B1E553CA3"></member>
+                <member xmi:idref="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971"></member>
+                <member xmi:idref="_F679C36E-0421-4B9A-89C7-1723812A3CE0"></member>
+                <member xmi:idref="_C5F7CFA3-7585-4CE1-A4B7-AFA6AEF2D62A"></member>
+                <member xmi:idref="_AAC96838-B850-4842-B029-F25CDBBF4373"></member>
+                <member xmi:idref="_C1AE13C4-49B9-49F2-94A7-B44EF648A1FB"></member>
+            </diagram>
         </xmi:Extension>
     </uml:Model>
+    <AOP:useCaseRealization xmi:id="_4D427125-F5C6-4484-8A29-CF1A0C301EF0_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_4D427125-F5C6-4484-8A29-CF1A0C301EF0" useCase="UC01"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_13506004-2FD6-4ECF-B3DA-A71CA13AF94B_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_13506004-2FD6-4ECF-B3DA-A71CA13AF94B" useCase="UC02"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_930B46EE-073F-4E58-8F21-C1711509F506_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_930B46EE-073F-4E58-8F21-C1711509F506" useCase="UC15"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_BCCA4977-A2C4-419B-B0BD-643BA8F988FB_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_BCCA4977-A2C4-419B-B0BD-643BA8F988FB" useCase="UC14"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_1F269F2B-0620-4749-A77A-0419FC77F816_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_1F269F2B-0620-4749-A77A-0419FC77F816" useCase="UC12"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_AB340B5A-63A2-414A-AF9F-35FB228105F1_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_AB340B5A-63A2-414A-AF9F-35FB228105F1" useCase="UC16"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_165F8B4E-FACD-451E-8D1D-33EEA7ECBAE1_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_165F8B4E-FACD-451E-8D1D-33EEA7ECBAE1" useCase="UC03"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_44791F15-8B67-46F3-9501-D0D9AA838E39_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_44791F15-8B67-46F3-9501-D0D9AA838E39" useCase="UC13"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_AB611875-9506-4476-9D15-6795E82C9060_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_AB611875-9506-4476-9D15-6795E82C9060" useCase="UC09"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_A7089D7B-93FE-442A-AB3C-996523430E5E_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_A7089D7B-93FE-442A-AB3C-996523430E5E" useCase="UC11"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_90CE2A40-9D9A-49FC-B2B2-3E9911F0428F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_90CE2A40-9D9A-49FC-B2B2-3E9911F0428F" useCase="UC10"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_228F560D-EDBB-4695-B4F1-EFA558445D73_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_228F560D-EDBB-4695-B4F1-EFA558445D73" useCase="UC04"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_80EAC5C6-2106-4403-A8EB-4433E20AB54A_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_80EAC5C6-2106-4403-A8EB-4433E20AB54A" useCase="UC05"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_F60E58BD-9C3E-42E1-9119-C03436A204FE_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_F60E58BD-9C3E-42E1-9119-C03436A204FE" useCase="UC06"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_18754B91-9BD5-416B-B85B-30C80F054A1F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_18754B91-9BD5-416B-B85B-30C80F054A1F" useCase="UC07"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_617D8457-3C83-4045-B6F7-CE72CE033488_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_617D8457-3C83-4045-B6F7-CE72CE033488" useCase="UC08"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2" useCase="UC17"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_78397C1A-FE88-4D94-B98D-B790713B416F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_78397C1A-FE88-4D94-B98D-B790713B416F" useCase="UC18"></AOP:useCaseRealization>
+    <AOP:aspect xmi:id="_E72D0A6E-4826-4F34-A00C-CD2C95C71588_stereo__3368A7A8-A626-4431-92FF-D5AE442A5D05" base_Class="_E72D0A6E-4826-4F34-A00C-CD2C95C71588"></AOP:aspect>
+    <AOP:pointcut xmi:id="_B998640F-F962-4541-8626-F60183D04AF9_stereo__E08831AE-D39F-4E35-850E-84E83DF62277" base_Operation="_B998640F-F962-4541-8626-F60183D04AF9" expression="execution(public * *::Contexts::*.*(..)) &amp;&amp; @useCaseRealization(target)"></AOP:pointcut>
+    <AOP:advice xmi:id="_512E81E5-7DFA-4059-AE14-EABFAB8DF875_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_512E81E5-7DFA-4059-AE14-EABFAB8DF875" kind="afterThrowing" pointcut="contextOperations"></AOP:advice>
+    <AOP:pointcut xmi:id="_11A33DFE-A81C-4782-9F3A-36BC32225777_stereo__E08831AE-D39F-4E35-850E-84E83DF62277" base_Operation="_11A33DFE-A81C-4782-9F3A-36BC32225777" expression="(execution(* *Controller.*(..)) || execution(* *Job.perform(..)) || execution(* TheSession::*.*(..))) &amp;&amp; @useCaseStep(target)"></AOP:pointcut>
+    <AOP:advice xmi:id="_91CBBE1B-52AE-434F-B80D-39EDC044923A_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_91CBBE1B-52AE-434F-B80D-39EDC044923A" kind="afterThrowing" pointcut="interactionSteps"></AOP:advice>
 </xmi:XMI>

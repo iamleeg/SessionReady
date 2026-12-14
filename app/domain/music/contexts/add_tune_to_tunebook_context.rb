@@ -19,6 +19,9 @@ module Music
     # DCI Context for UC03 — Add Tune to Tunebook (Basic flow, A3 Duplicate Title, A5 Cancel).
     # Binds the signed-in Musician's Tunebook Data object to the TunebookCollection Role.
     class AddTuneToTunebookContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC03 (UC18 R2).
+      USE_CASE = "UC03"
+
       Result = Data.define(:success, :tune, :error_code, :error_message, :derived_attributes) do
         def success?
           success

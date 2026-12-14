@@ -20,6 +20,9 @@ module Practising
     # Validates UC07 preconditions without recording practice on the skipped Tune;
     # the skipped Tune remains in SuggestionHistory so UC05 selects a different Tune.
     class SkipSuggestedTuneContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC07 (UC18 R2).
+      USE_CASE = "UC07"
+
       Result = Data.define(:status, :skipped_tune) do
         def success?
           status == :success

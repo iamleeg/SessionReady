@@ -45,5 +45,10 @@ module TheSession
     def fetch_member_tunebook(member_id)
       @http_client.fetch_member_tunebook(member_id)
     end
+
+    # «useCaseStep»: each operation is an exchange with thesession.org, at one use-case step (UC18 R9).
+    extend Monitoring::UseCaseSteps::Operations
+    use_case_step "UC13", 3, on: :fetch_tune
+    use_case_step "UC04", 4, on: :fetch_member_tunebook
   end
 end

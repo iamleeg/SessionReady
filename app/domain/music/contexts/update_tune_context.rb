@@ -21,6 +21,9 @@ module Music
     # keeps manual metadata when ABC is absent/cleared (A3), rejects duplicate Titles (A1),
     # and preserves Last Practised and Confidence.
     class UpdateTuneContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC10 (UC18 R2).
+      USE_CASE = "UC10"
+
       Result = Data.define(:status, :tune, :error_message) do
         def success?
           status == :success

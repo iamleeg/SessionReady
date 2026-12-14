@@ -24,6 +24,9 @@ module Music
     # Enriches existing title-only Tunes while preserving their practice history,
     # and skips Tunes that already have metadata or Dots.
     class ImportTunebookFromTheSessionContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC04 (UC18 R2).
+      USE_CASE = "UC04"
+
       PreviewResult = Data.define(:status, :member_id, :tune_ids, :error_message) do
         def success?
           status == :success

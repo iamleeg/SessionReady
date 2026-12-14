@@ -1,0 +1,42 @@
+<%#
+  SessionReady: keep up regular practice on the tunes you play in sessions.
+  Copyright (C) 2026 Graham Lee
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Affero General Public License for more details.
+
+  You should have received a copy of the GNU Affero General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+%>
+<% content_for :title, "Error Report" %>
+<% content_for :description, "The full report of one Error." %>
+
+<h1>Error Report</h1>
+
+<dl class="error-report" data-testid="error-report-detail">
+  <dt>When</dt>
+  <dd data-testid="error-report-occurred-at"><%= error_time(@report.occurred_at) %></dd>
+  <dt>Use case</dt>
+  <dd data-testid="error-report-use-case"><%= origin_title(@report.origin) %></dd>
+  <dt>Step</dt>
+  <dd data-testid="error-report-step"><%= @report.step %></dd>
+  <dt>Summary</dt>
+  <dd data-testid="error-report-summary"><%= @report.summary %></dd>
+  <dt>What went wrong</dt>
+  <dd data-testid="error-report-description"><%= simple_format(@report.description) %></dd>
+  <dt>Technical detail</dt>
+  <dd><pre data-testid="error-report-technical-detail"><%= @report.technical_detail %></pre></dd>
+</dl>
+
+<p>
+  <%= link_to "Back to Error Reports", administration_error_path(origin_param(@report.origin)) %>
+  ·
+  <%= link_to "Back to Errors", administration_errors_path %>
+</p>

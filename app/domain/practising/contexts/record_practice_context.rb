@@ -19,6 +19,9 @@ module Practising
     # DCI Context for UC06 — Record Practice.
     # Binds the Musician's SignIn to SuggestionHistory and the suggested Tune to PractisedTune.
     class RecordPracticeContext
+      # «useCaseRealization»: Errors escaping this context are counted against UC06 (UC18 R2).
+      USE_CASE = "UC06"
+
       Result = Data.define(:status, :tune) do
         def success?
           status == :success
