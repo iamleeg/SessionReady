@@ -41,4 +41,5 @@ Rails.application.routes.draw do
   resource :dots, only: %i[show]
   resource :practice, only: %i[create]
   resource :skip, only: %i[create]
+  resource :administration, only: %i[show]
 end

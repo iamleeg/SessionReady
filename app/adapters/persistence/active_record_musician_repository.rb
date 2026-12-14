@@ -34,6 +34,8 @@ module Persistence
       raise Authentication::ContractError, "Expected an Authentication::Musician" unless musician.is_a?(Authentication::Musician)
 
       record = ActiveRecord::Base.transaction do
+        # Never stores whether the Musician is an Administrator: that is decided outside SessionReady,
+        # so every newly registered Musician is not one (UC01 postcondition).
         m = MusicianRecord.create!(
           username: musician.username,
           credential_digest: musician.credentials,
@@ -84,6 +86,10 @@ module Persistence
       record&.destroy!
     end
 
+    def count
+      MusicianRecord.count
+    end
+
     private
 
     def to_domain(record)
@@ -109,7 +115,8 @@ module Persistence
         credentials: record.credential_digest,
         tunebook: tunebook,
         dots_display_mode: record.dots_display_mode,
-        shortcuts_enabled: record.shortcuts_enabled
+        shortcuts_enabled: record.shortcuts_enabled,
+        administrator: record.administrator
       )
     end
   end

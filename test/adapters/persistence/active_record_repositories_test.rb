@@ -62,6 +62,32 @@ module Persistence
       assert @musician_repo.update_shortcuts_enabled(fiddler.id, true).shortcuts_enabled?
     end
 
+    test "never saves a new Musician as an Administrator, because that is decided outside SessionReady" do
+      saved = @musician_repo.save(Authentication::Musician.new(username: "admin", credentials: "digest", administrator: true))
+
+      assert_not saved.administrator?
+      assert_not MusicianRecord.find(saved.id).administrator
+    end
+
+    test "loads whether a Musician is an Administrator" do
+      saved = @musician_repo.save(Authentication::Musician.new(username: "admin", credentials: "digest"))
+      MusicianRecord.find(saved.id).update!(administrator: true)
+
+      assert @musician_repo.find_by_id(saved.id).administrator?
+      assert @musician_repo.find_by_username("admin").administrator?
+    end
+
+    test "counts every Musician who has an account" do
+      assert_equal 0, @musician_repo.count
+
+      fiddler = @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest"))
+      @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+      assert_equal 2, @musician_repo.count
+
+      @musician_repo.delete(fiddler.id)
+      assert_equal 1, @musician_repo.count
+    end
+
     test "saves a new Musician's shortcut preference" do
       saved = @musician_repo.save(
         Authentication::Musician.new(username: "fiddler", credentials: "digest", shortcuts_enabled: false)

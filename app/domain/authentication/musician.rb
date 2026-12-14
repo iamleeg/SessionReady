@@ -18,13 +18,15 @@ module Authentication
   class Musician
     attr_reader :id, :username, :credentials, :tunebook, :dots_display_mode
 
-    def initialize(username:, credentials:, tunebook: Music::Tunebook.new, dots_display_mode: DotsDisplayMode::DEFAULT, shortcuts_enabled: true, id: nil)
+    # administrator is read-only within SessionReady: it is decided outside the app (README: Administrator).
+    def initialize(username:, credentials:, tunebook: Music::Tunebook.new, dots_display_mode: DotsDisplayMode::DEFAULT, shortcuts_enabled: true, administrator: false, id: nil)
       @id = id
       @username = username
       @credentials = credentials
       @tunebook = tunebook
       @dots_display_mode = dots_display_mode
       @shortcuts_enabled = shortcuts_enabled
+      @administrator = administrator
       check_invariants!
     end
 
@@ -35,12 +37,17 @@ module Authentication
         credentials: new_credentials,
         tunebook: tunebook,
         dots_display_mode: dots_display_mode,
-        shortcuts_enabled: shortcuts_enabled?
+        shortcuts_enabled: shortcuts_enabled?,
+        administrator: administrator?
       )
     end
 
     def shortcuts_enabled?
       @shortcuts_enabled
+    end
+
+    def administrator?
+      @administrator
     end
 
     private
@@ -68,6 +75,10 @@ module Authentication
 
       unless [ true, false ].include?(shortcuts_enabled?)
         raise ContractError, "Invariant violated: Musician.shortcutsEnabled must be a Boolean"
+      end
+
+      unless [ true, false ].include?(administrator?)
+        raise ContractError, "Invariant violated: Musician.isAdministrator must be a Boolean"
       end
     end
   end

@@ -55,6 +55,9 @@
           <%= nav_link_to "Suggested Tune", suggestion_path, section: %w[suggestions dots] %>
           <%= nav_link_to "Tunebook", tunebook_path, section: %w[tunebooks tunes tunebook_imports] %>
           <%= nav_link_to "Profile", profile_path, section: %w[profiles credentials account_deletions] %>
+          <% if current_musician.administrator? %>
+            <%= nav_link_to "Administration", administration_path, section: %w[administrations] %>
+          <% end %>
         </nav>
       <% end %>
     </header>

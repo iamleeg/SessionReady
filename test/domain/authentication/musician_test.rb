@@ -74,5 +74,27 @@ module Authentication
 
       assert_not musician.with_credentials("new").shortcuts_enabled?
     end
+
+    test "is not an Administrator by default" do
+      assert_not Authentication::Musician.new(username: "fiddler", credentials: "hashed-secret").administrator?
+    end
+
+    test "can be an Administrator" do
+      assert Authentication::Musician.new(username: "admin", credentials: "hashed-secret", administrator: true).administrator?
+    end
+
+    test "enforces that isAdministrator is a Boolean" do
+      [ nil, "true", 1 ].each do |value|
+        assert_raises(Authentication::ContractError) do
+          Authentication::Musician.new(username: "admin", credentials: "hashed-secret", administrator: value)
+        end
+      end
+    end
+
+    test "stays an Administrator when its credentials change" do
+      musician = Authentication::Musician.new(username: "admin", credentials: "old", administrator: true)
+
+      assert musician.with_credentials("new").administrator?
+    end
   end
 end

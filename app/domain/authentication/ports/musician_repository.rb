@@ -48,6 +48,10 @@ module Authentication
       def delete(musician_id)
         raise NotImplementedError
       end
+
+      def count
+        raise NotImplementedError
+      end
     end
   end
 end

@@ -8,6 +8,9 @@
             </xmi:Extension>
         </packagedElement>
         <packagedElement xmi:type="uml:Actor" xmi:id="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487" name="Musician"></packagedElement>
+        <packagedElement xmi:type="uml:Actor" xmi:id="_FDF1CA2A-3A43-4644-9DF9-B60030965330" name="Administrator">
+            <generalization xmi:type="uml:Generalization" xmi:id="_C35F1C5E-9296-4B46-9C41-19CDEE538D96" general="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></generalization>
+        </packagedElement>
         <packagedElement xmi:type="uml:Actor" xmi:id="_0ACD3F96-B321-4064-84C7-43322EF95FA1" name="thesession.org"></packagedElement>
         <packagedElement xmi:type="uml:UseCase" xmi:id="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4" name="Register" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
             <ownedRule xmi:type="uml:Constraint" xmi:id="_E4C32200-2FF1-4D62-ACB1-6EDA4499AC1F" constrainedElement="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4">
@@ -23,6 +26,15 @@
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_4F8ADC4B-185E-4570-BE80-CF5E8B9F8B29.spec">
                     <language>OCL</language>
                     <body>Authentication::Musician.allInstances()-&gt;forAll(m | m.oclIsNew() implies m.shortcutsEnabled)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_598E4165-9AAF-4C46-9C9E-8499E8152BE5" constrainedElement="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_598E4165-9AAF-4C46-9C9E-8499E8152BE5.spec">
+                    <language>OCL</language>
+                    <body>Authentication::Musician.allInstances()-&gt;forAll(m | m.oclIsNew() implies not m.isAdministrator)</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -463,6 +475,7 @@
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_BE8DCB30-7FCF-41FE-8EB0-FB71BE092602" contract="_8F01F062-AF46-4228-B0C3-F9D76993301D"></interfaceRealization>
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_73E08201-0A71-4AFA-82E8-08F57016D002" contract="_53192547-67D6-4FD3-95B7-FF066686583F"></interfaceRealization>
                 <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_31B6CDA9-3A6D-4708-82BA-DB190858B190" contract="_C88DD706-BE20-49E9-8AB7-B8D7D75CF2B4"></interfaceRealization>
+                <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="_232E14D4-23C9-49D4-93D0-A919590AB3DF" contract="_0EA558DA-367F-44BC-9CAD-396E34736A8C"></interfaceRealization>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_F083D4EE-59F2-48B7-95F7-27EDCDB87ECD" name="username">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
                 </ownedAttribute>
@@ -478,6 +491,10 @@
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_CD620C57-B884-4CA3-9385-1D9277AEAEE7" name="shortcutsEnabled">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
                     <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="_695A239A-4203-42BC-AA4C-CB55067F0FA8" value="true"></defaultValue>
+                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_84995C0A-09C6-4369-BB6B-04311E6CC074" name="isAdministrator" isReadOnly="true">
+                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean"></type>
+                    <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="_84995C0A-09C6-4369-BB6B-04311E6CC074.default" value="false"></defaultValue>
                 </ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_02DC7EC4-F9FA-4A87-8FC2-3650833E99BE" name="tunebook" association="_161506CB-6FFA-4F54-9C62-127CAA782680" type="_23506871-E6CA-4AF9-839D-03697D1F7CA1"></ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_BE66B491-D15F-4D8A-AE61-DB311BBE550D" name="signIns" association="_431A9F7A-4E97-4179-8CBD-F1DB0A0D8940" type="_FF69754A-BD7E-48AF-BE96-22FF33D7C224">
@@ -2200,6 +2217,111 @@
             <memberEnd xmi:idref="_9279596B-D914-47E1-B48D-408646868676"></memberEnd>
             <ownedEnd xmi:type="uml:Property" xmi:id="_C8D79481-759B-425A-AFD6-59BE7968F097" type="_44791F15-8B67-46F3-9501-D0D9AA838E39"></ownedEnd>
         </packagedElement>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="_31E673B2-AB72-4E4E-9453-9BA85FF114B8" name="View Musician Count" subject="_ACCFB798-70F3-498E-8103-E3D3F2401003">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_8BB01F7E-FB64-497D-8719-3A308DB9C015" constrainedElement="_31E673B2-AB72-4E4E-9453-9BA85FF114B8">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_8BB01F7E-FB64-497D-8719-3A308DB9C015.spec">
+                    <language>OCL</language>
+                    <body>SignIn.allInstances()-&gt;exists(s | s.musician.isAdministrator)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="precondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_F630377C-AF06-44C7-9025-950A74B6D5D8" constrainedElement="_31E673B2-AB72-4E4E-9453-9BA85FF114B8">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_F630377C-AF06-44C7-9025-950A74B6D5D8.spec">
+                    <language>OCL</language>
+                    <body>Authentication::Musician.allInstances()-&gt;forAll(m | not m.oclIsNew()) and Authentication::SignIn.allInstances()-&gt;forAll(s | not s.oclIsNew())</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_3162A2C7-7615-45C3-91C0-CAE1D445DC71" constrainedElement="_31E673B2-AB72-4E4E-9453-9BA85FF114B8">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_3162A2C7-7615-45C3-91C0-CAE1D445DC71.spec">
+                    <language>OCL</language>
+                    <body>Authentication::Musician.allInstances()-&gt;forAll(m | m.username = m.username@pre and m.credentials = m.credentials@pre and m.isAdministrator = m.isAdministrator@pre)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_1B8F15C5-6F8F-4999-8466-620B2F595E08" constrainedElement="_31E673B2-AB72-4E4E-9453-9BA85FF114B8">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_1B8F15C5-6F8F-4999-8466-620B2F595E08.spec">
+                    <language>OCL</language>
+                    <body>Authentication::Musician.allInstances()-&gt;forAll(m | m.shortcutsEnabled = m.shortcutsEnabled@pre and m.dotsDisplayMode = m.dotsDisplayMode@pre)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_F75321A4-BC33-460E-A7A8-F207D23626BD" constrainedElement="_31E673B2-AB72-4E4E-9453-9BA85FF114B8">
+                <specification xmi:type="uml:OpaqueExpression" xmi:id="_F75321A4-BC33-460E-A7A8-F207D23626BD.spec">
+                    <language>OCL</language>
+                    <body>Authentication::Musician.allInstances()-&gt;forAll(m | m.tunebook.tunes = m.tunebook.tunes@pre)</body>
+                </specification>
+                <xmi:Extension extender="Axminster">
+                    <role kind="postcondition"></role>
+                </xmi:Extension>
+            </ownedRule>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_302EC73F-E600-4495-A43D-85F4307F95F1" name="">
+            <memberEnd xmi:idref="_F3D5475F-70FF-432E-A8E0-8D4E55C65147"></memberEnd>
+            <memberEnd xmi:idref="_C426650D-6DC8-4F15-9003-F9F2167A1041"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_F3D5475F-70FF-432E-A8E0-8D4E55C65147" type="_FDF1CA2A-3A43-4644-9DF9-B60030965330"></ownedEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_C426650D-6DC8-4F15-9003-F9F2167A1041" type="_31E673B2-AB72-4E4E-9453-9BA85FF114B8"></ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_306557E4-1DD3-4A10-AEDC-B3720168DF6E" name="UC17 — View Musician Count">
+            <node xmi:type="uml:InitialNode" xmi:id="_73C15DE8-DA8C-44D9-BBDF-E88CC589396E"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_47EF929B-BFE8-483A-A10A-91CAECCE722C" name="Ask to see number of registered Musicians"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_1D7AADD7-CD64-4F14-B1F8-A9BD2AF429A8" name="Count Musicians who have an account"></node>
+            <node xmi:type="uml:OpaqueAction" xmi:id="_7528EC29-B85A-4157-98C6-4223B2964A4E" name="Show total number of registered Musicians"></node>
+            <node xmi:type="uml:ActivityFinalNode" xmi:id="_159606FB-00CC-446D-9AC9-BCCEE3BAB6BC"></node>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_3F6463BC-19CC-4D86-9D39-5C9E16E9699F" source="_73C15DE8-DA8C-44D9-BBDF-E88CC589396E" target="_47EF929B-BFE8-483A-A10A-91CAECCE722C"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_5A6FF1BB-1B76-4DE7-A40B-A57951B8B7B9" source="_47EF929B-BFE8-483A-A10A-91CAECCE722C" target="_1D7AADD7-CD64-4F14-B1F8-A9BD2AF429A8"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_A89F407E-5EF1-45F8-9F17-D6B7546DAA20" source="_1D7AADD7-CD64-4F14-B1F8-A9BD2AF429A8" target="_7528EC29-B85A-4157-98C6-4223B2964A4E"></edge>
+            <edge xmi:type="uml:ControlFlow" xmi:id="_E8D85633-6224-4C39-99BA-D665FBAFC441" source="_7528EC29-B85A-4157-98C6-4223B2964A4E" target="_159606FB-00CC-446D-9AC9-BCCEE3BAB6BC"></edge>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_2543F4AC-9441-4EC1-9AFB-E26EF406C516" name="Administrator" represents="_FDF1CA2A-3A43-4644-9DF9-B60030965330">
+                <node xmi:idref="_73C15DE8-DA8C-44D9-BBDF-E88CC589396E"></node>
+                <node xmi:idref="_47EF929B-BFE8-483A-A10A-91CAECCE722C"></node>
+            </group>
+            <group xmi:type="uml:ActivityPartition" xmi:id="_A8B02395-5474-473A-BA67-325316607B39" name="SessionReady">
+                <node xmi:idref="_1D7AADD7-CD64-4F14-B1F8-A9BD2AF429A8"></node>
+                <node xmi:idref="_7528EC29-B85A-4157-98C6-4223B2964A4E"></node>
+                <node xmi:idref="_159606FB-00CC-446D-9AC9-BCCEE3BAB6BC"></node>
+            </group>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_553139C2-750B-41C1-8E15-066E7A9D409A" name="Administration">
+            <packagedElement xmi:type="uml:Package" xmi:id="_F8C7AC6E-649F-4C19-AEDC-0905ED304B7B" name="Roles">
+                <packagedElement xmi:type="uml:Interface" xmi:id="_0EA558DA-367F-44BC-9CAD-396E34736A8C" name="Administrator"></packagedElement>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Package" xmi:id="_87A51D34-A8CF-4D66-82D4-E493A0D2AE43" name="Contexts">
+                <packagedElement xmi:type="uml:Class" xmi:id="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2" name="ViewMusicianCountContext">
+                    <ownedAttribute xmi:type="uml:Property" xmi:id="_96B4ADB2-FCD6-460B-86B1-79BF1A9E70C5" name="administrator" association="_21ACC5F0-A952-4C57-A451-1F0143AD9CBF" type="_0EA558DA-367F-44BC-9CAD-396E34736A8C"></ownedAttribute>
+                    <ownedOperation xmi:type="uml:Operation" xmi:id="_DB3C51D7-EA12-4063-8231-EDB6DDCC6F9B" name="call" isQuery="true">
+                        <ownedParameter xmi:type="uml:Parameter" xmi:id="_DB3C51D7-EA12-4063-8231-EDB6DDCC6F9B.return" direction="return">
+                            <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
+                        </ownedParameter>
+                        <precondition xmi:type="uml:Constraint" xmi:id="_F07E2FEE-F88A-415B-AF0F-32522036362B" constrainedElement="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_F07E2FEE-F88A-415B-AF0F-32522036362B.spec">
+                                <language>OCL</language>
+                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                            </specification>
+                        </precondition>
+                        <postcondition xmi:type="uml:Constraint" xmi:id="_A7D449AE-D375-4C83-9B50-376CAF90C22D" constrainedElement="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2">
+                            <specification xmi:type="uml:OpaqueExpression" xmi:id="_A7D449AE-D375-4C83-9B50-376CAF90C22D.spec">
+                                <language>OCL</language>
+                                <body>result = Authentication::Musician.allInstances()-&gt;size()</body>
+                            </specification>
+                        </postcondition>
+                    </ownedOperation>
+                </packagedElement>
+            </packagedElement>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_21ACC5F0-A952-4C57-A451-1F0143AD9CBF" name="">
+            <memberEnd xmi:idref="_28F9D889-6B18-40BC-A0A2-ECFA42B1F908"></memberEnd>
+            <memberEnd xmi:idref="_96B4ADB2-FCD6-460B-86B1-79BF1A9E70C5"></memberEnd>
+            <ownedEnd xmi:type="uml:Property" xmi:id="_28F9D889-6B18-40BC-A0A2-ECFA42B1F908" type="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2"></ownedEnd>
+        </packagedElement>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229" constrainedElement="_0B60B6DC-215A-456B-9343-99AF59687108">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_B80C573A-6D91-4784-977B-1839C921B229.spec">
                 <language>OCL</language>
@@ -2385,6 +2507,8 @@
                 <member xmi:idref="_AB340B5A-63A2-414A-AF9F-35FB228105F1"></member>
                 <member xmi:idref="_27B1A7E2-9A30-4D03-8F6F-42162712C92D"></member>
                 <member xmi:idref="_C88DD706-BE20-49E9-8AB7-B8D7D75CF2B4"></member>
+                <member xmi:idref="_0EA558DA-367F-44BC-9CAD-396E34736A8C"></member>
+                <member xmi:idref="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2"></member>
             </diagram>
             <diagram xmi:id="_4519C8F8-F515-49B7-A0A4-3CCBAAC349C5" name="UC03 — Add Tune to Tunebook" kind="ActivityDiagram">
                 <member xmi:idref="_59D3597E-8FB7-4A09-A3E4-6E9A8714B17B"></member>
@@ -2421,6 +2545,15 @@
             </diagram>
             <diagram xmi:id="_746A8F51-D670-4E2C-A66A-11D4A87043F9" name="UC16 — Change Shortcut Preference" kind="ActivityDiagram">
                 <member xmi:idref="_FA82C190-6188-4F6D-BA48-14D84F497178"></member>
+            </diagram>
+            <diagram xmi:id="_0692F0E2-BDA1-41BC-A872-97C5D657E7B7" name="Administration" kind="UseCaseDiagram">
+                <member xmi:idref="_ACCFB798-70F3-498E-8103-E3D3F2401003"></member>
+                <member xmi:idref="_CDEDD486-CD35-4A7A-92E5-80CD1BA5E487"></member>
+                <member xmi:idref="_FDF1CA2A-3A43-4644-9DF9-B60030965330"></member>
+                <member xmi:idref="_31E673B2-AB72-4E4E-9453-9BA85FF114B8"></member>
+            </diagram>
+            <diagram xmi:id="_F073ED07-BF8E-437C-950E-368BF9DEF8B8" name="UC17 — View Musician Count" kind="ActivityDiagram">
+                <member xmi:idref="_306557E4-1DD3-4A10-AEDC-B3720168DF6E"></member>
             </diagram>
         </xmi:Extension>
     </uml:Model>

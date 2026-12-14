@@ -81,6 +81,10 @@ module Web
       Authentication::Contexts::ChangeShortcutPreferenceContext.new(sign_in_repository:, musician_repository:)
     end
 
+    def view_musician_count
+      Administration::Contexts::ViewMusicianCountContext.new(sign_in_repository:, musician_repository:)
+    end
+
     def add_tune_to_tunebook
       Music::Contexts::AddTuneToTunebookContext.new(sign_in_repository:, tunebook_repository:, abc_parser:)
     end

@@ -17,8 +17,8 @@ Administrator sees no individual Musician's details.
 3. The system shows the total.
 
 ## Alternative flows
-- **A1 — No Musicians** (at step 3): if no Musician has registered, the system
-  shows a total of zero.
+
+None.
 
 ## Business rules
 - **R1** — The count includes every Musician who has registered (UC01) and has
