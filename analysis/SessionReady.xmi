@@ -19,7 +19,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_E4C32200-2FF1-4D62-ACB1-6EDA4499AC1F" constrainedElement="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_E4C32200-2FF1-4D62-ACB1-6EDA4499AC1F.spec">
                     <language>OCL</language>
-                    <body>SignIn.allInstances()-&gt;exists(s | s.oclIsNew() and s.musician.oclIsNew() and Music::Tunebook.allInstances()-&gt;any(b | b.owner = s.musician).tunes-&gt;isEmpty())</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.oclIsNew() and s.musician.oclIsNew() and not s.musician.tunebook.oclIsUndefined() and s.musician.tunebook.tunes-&gt;isEmpty())</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -59,7 +59,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_385D20EE-37F1-4DD7-92F7-3D66DA3C5BFE" constrainedElement="_797CAE76-C4D0-4130-AC50-D6AB6D2878DE">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_385D20EE-37F1-4DD7-92F7-3D66DA3C5BFE.spec">
                     <language>OCL</language>
-                    <body>SignIn.allInstances()-&gt;exists(s | s.oclIsNew() and not s.musician.oclIsUndefined() and Music::Tunebook.allInstances()-&gt;exists(b | b.owner = s.musician))</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.oclIsNew() and not s.musician.oclIsUndefined() and not s.musician.tunebook.oclIsUndefined())</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -80,7 +80,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_A65992E7-D06B-43C5-AD8C-765DDF7C1885" constrainedElement="_2EF9DA6E-B1F8-4C34-8322-6AF104E90B7A">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_A65992E7-D06B-43C5-AD8C-765DDF7C1885.spec">
                     <language>OCL</language>
-                    <body>SignIn.allInstances()-&gt;exists(s | Music::Tunebook.allInstances()-&gt;any(b | b.owner = s.musician).tunes-&gt;exists(t | t.oclIsNew() and t.lastPractised.oclIsUndefined() and t.confidence.oclIsUndefined()))</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.musician.tunebook.tunes-&gt;exists(t | t.oclIsNew() and t.lastPractised.oclIsUndefined() and t.confidence.oclIsUndefined()))</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -112,7 +112,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_7011F87A-CF33-4BCE-82D5-9B4C83602F1E" constrainedElement="_E884EC46-6BCE-4718-8896-7C2154D64B4D">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_7011F87A-CF33-4BCE-82D5-9B4C83602F1E.spec">
                     <language>OCL</language>
-                    <body>SignIn.allInstances()-&gt;exists(s | Music::Tunebook.allInstances()-&gt;any(b | b.owner = s.musician).tunes-&gt;isEmpty() or Suggestion.allInstances()-&gt;exists(g | g.oclIsNew() and g.signIn = s and g.tunebook.owner = s.musician and g.tunebook.tunes-&gt;includes(g.tune)))</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.musician.tunebook.tunes-&gt;isEmpty() or Practising::Suggestion.allInstances()-&gt;exists(g | g.oclIsNew() and g.signIn = s and g.tunebook = s.musician.tunebook and g.tunebook.tunes-&gt;includes(g.tune)))</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -195,7 +195,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_51D88DAF-E6D5-498C-A2CB-7D69156E171D" constrainedElement="_57FE2F89-8952-4288-ACA6-CAE4827F84A6">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_51D88DAF-E6D5-498C-A2CB-7D69156E171D.spec">
                     <language>OCL</language>
-                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | Music::Tunebook.allInstances()-&gt;exists(b | b.owner = s.musician))</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | not s.musician.tunebook.oclIsUndefined())</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -206,7 +206,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_1A276A33-333D-491F-B560-3A06F1276938" constrainedElement="_C96C42EB-DC85-49DF-9FBA-201FA35845F8">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_1A276A33-333D-491F-B560-3A06F1276938.spec">
                     <language>OCL</language>
-                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | Music::Tunebook.allInstances()-&gt;any(b | b.owner = s.musician).tunes-&gt;notEmpty())</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.musician.tunebook.tunes-&gt;notEmpty())</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="precondition"></role>
@@ -217,7 +217,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_93F78291-5C63-4713-897E-5114EAAFDC97" constrainedElement="_6BA5821D-1ACE-4ED7-AF41-D5708A82BDA1">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_93F78291-5C63-4713-897E-5114EAAFDC97.spec">
                     <language>OCL</language>
-                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | Music::Tunebook.allInstances()-&gt;any(b | b.owner = s.musician).tunes-&gt;notEmpty())</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.musician.tunebook.tunes-&gt;notEmpty())</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="precondition"></role>
@@ -257,7 +257,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_1D1BA82A-5EFF-4DB5-9115-C071FA080AE3" constrainedElement="_7C30A9F4-8E54-4E6C-9A87-386B133A6A39">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_1D1BA82A-5EFF-4DB5-9115-C071FA080AE3.spec">
                     <language>OCL</language>
-                    <body>SignIn.allInstances()-&gt;exists(s | Music::Tunebook.allInstances()-&gt;any(b | b.owner = s.musician).tunes-&gt;exists(t | t.oclIsNew() and t.lastPractised.oclIsUndefined() and t.confidence.oclIsUndefined()))</body>
+                    <body>Authentication::SignIn.allInstances()-&gt;exists(s | s.musician.tunebook.tunes-&gt;exists(t | t.oclIsNew() and t.lastPractised.oclIsUndefined() and t.confidence.oclIsUndefined()))</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -645,7 +645,7 @@
             <packagedElement xmi:type="uml:Interface" xmi:id="_5EAC5A39-C8A4-418B-A903-755C8AFED5B9" name="UnitOfWork">
                 <ownedOperation xmi:type="uml:Operation" xmi:id="_115BCCAE-CACF-430F-8F30-CA1D0DDD393C" name="within"></ownedOperation>
                 <ownedComment xmi:type="uml:Comment" xmi:id="_FCD79C8D-8D61-4BA3-8700-9D27594E60AA">
-                    <body>Makes a group of changes all-or-nothing (in the code, a database transaction). Every Musician owns exactly one Tunebook from registering until deleting their account (Music::Tunebook inv: allInstances()-&gt;isUnique(b | b.owner); TunebookHoldings pre/posts). Now that the Musician and their Tunebook are separate aggregates in separate packages, the Registrant role (UC01) saves the Musician and calls AccountHoldings.provisionFor within one unit of work, and the AccountOwner role (UC12) calls AccountHoldings.releaseFor and deletes the Musician within one, so a failure part-way leaves neither a Musician without a Tunebook nor the reverse. The SignIn is created after the unit of work commits: it is not part of the invariant.</body>
+                    <body>Makes a group of changes all-or-nothing (in the code, a database transaction). Every Musician owns exactly one Tunebook from registering until deleting their account (the Tunebook–owner association: a Musician has 0..1 tunebook; TunebookHoldings pre/posts). Now that the Musician and their Tunebook are separate aggregates in separate packages, the Registrant role (UC01) saves the Musician and calls AccountHoldings.provisionFor within one unit of work, and the AccountOwner role (UC12) calls AccountHoldings.releaseFor and deletes the Musician within one, so a failure part-way leaves neither a Musician without a Tunebook nor the reverse. The SignIn is created after the unit of work commits: it is not part of the invariant.</body>
                     <annotatedElement xmi:idref="_5EAC5A39-C8A4-418B-A903-755C8AFED5B9"></annotatedElement>
                 </ownedComment>
             </packagedElement>
@@ -892,13 +892,13 @@
                     <precondition xmi:type="uml:Constraint" xmi:id="_6D98DCDB-8A32-4678-AB2E-5900A138BBCF" constrainedElement="_05BC63A4-2EBF-4874-A252-A7DE405CE243">
                         <specification xmi:type="uml:OpaqueExpression" xmi:id="_6D98DCDB-8A32-4678-AB2E-5900A138BBCF.spec">
                             <language>OCL</language>
-                            <body>not Music::Tunebook.allInstances()-&gt;exists(b | b.owner = musician)</body>
+                            <body>musician.tunebook.oclIsUndefined()</body>
                         </specification>
                     </precondition>
                     <postcondition xmi:type="uml:Constraint" xmi:id="_E9FA913A-DBF5-48FD-8E8F-D4F728B08BEF" constrainedElement="_05BC63A4-2EBF-4874-A252-A7DE405CE243">
                         <specification xmi:type="uml:OpaqueExpression" xmi:id="_E9FA913A-DBF5-48FD-8E8F-D4F728B08BEF.spec">
                             <language>OCL</language>
-                            <body>Music::Tunebook.allInstances()-&gt;one(b | b.owner = musician) and Music::Tunebook.allInstances()-&gt;any(b | b.owner = musician).tunes-&gt;isEmpty()</body>
+                            <body>not musician.tunebook.oclIsUndefined() and musician.tunebook.tunes-&gt;isEmpty()</body>
                         </specification>
                     </postcondition>
                 </ownedOperation>
@@ -907,7 +907,7 @@
                     <postcondition xmi:type="uml:Constraint" xmi:id="_0016B12B-F3E8-4B85-9596-DB81388E1C17" constrainedElement="_05BC63A4-2EBF-4874-A252-A7DE405CE243">
                         <specification xmi:type="uml:OpaqueExpression" xmi:id="_0016B12B-F3E8-4B85-9596-DB81388E1C17.spec">
                             <language>OCL</language>
-                            <body>not Music::Tunebook.allInstances()-&gt;exists(b | b.owner = musician)</body>
+                            <body>musician.tunebook.oclIsUndefined()</body>
                         </specification>
                     </postcondition>
                 </ownedOperation>
@@ -2357,7 +2357,7 @@
                         <precondition xmi:type="uml:Constraint" xmi:id="_F07E2FEE-F88A-415B-AF0F-32522036362B" constrainedElement="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2">
                             <specification xmi:type="uml:OpaqueExpression" xmi:id="_F07E2FEE-F88A-415B-AF0F-32522036362B.spec">
                                 <language>OCL</language>
-                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                                <body>self.administrator.isSignedInAdministrator</body>
                             </specification>
                         </precondition>
                         <postcondition xmi:type="uml:Constraint" xmi:id="_A7D449AE-D375-4C83-9B50-376CAF90C22D" constrainedElement="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2">
@@ -2382,7 +2382,7 @@
                         <precondition xmi:type="uml:Constraint" xmi:id="_43611959-DD2E-4E8F-B194-0104357E322A" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
                             <specification xmi:type="uml:OpaqueExpression" xmi:id="_43611959-DD2E-4E8F-B194-0104357E322A.spec">
                                 <language>OCL</language>
-                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                                <body>self.administrator.isSignedInAdministrator</body>
                             </specification>
                         </precondition>
                         <postcondition xmi:type="uml:Constraint" xmi:id="_5C3FC5A0-F438-4642-ADF4-707271B9192C" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
@@ -2400,7 +2400,7 @@
                         <precondition xmi:type="uml:Constraint" xmi:id="_E4C1F808-F410-49DC-ABDF-967C52EAE07E" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
                             <specification xmi:type="uml:OpaqueExpression" xmi:id="_E4C1F808-F410-49DC-ABDF-967C52EAE07E.spec">
                                 <language>OCL</language>
-                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                                <body>self.administrator.isSignedInAdministrator</body>
                             </specification>
                         </precondition>
                         <postcondition xmi:type="uml:Constraint" xmi:id="_7C95D8F3-3907-4066-9365-BD31900A8245" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
@@ -2422,7 +2422,7 @@
                         <precondition xmi:type="uml:Constraint" xmi:id="_178EA053-51AF-459C-A665-0E79C43D1D0B" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
                             <specification xmi:type="uml:OpaqueExpression" xmi:id="_178EA053-51AF-459C-A665-0E79C43D1D0B.spec">
                                 <language>OCL</language>
-                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                                <body>self.administrator.isSignedInAdministrator</body>
                             </specification>
                         </precondition>
                         <postcondition xmi:type="uml:Constraint" xmi:id="_16554CD4-BD0C-4DA2-9CF6-990A104AD5BE" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
@@ -2443,7 +2443,7 @@
                         <precondition xmi:type="uml:Constraint" xmi:id="_DAA3C652-44E4-4F41-9A96-5DACF8C85830" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
                             <specification xmi:type="uml:OpaqueExpression" xmi:id="_DAA3C652-44E4-4F41-9A96-5DACF8C85830.spec">
                                 <language>OCL</language>
-                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                                <body>self.administrator.isSignedInAdministrator</body>
                             </specification>
                         </precondition>
                         <postcondition xmi:type="uml:Constraint" xmi:id="_4BDAFDC5-339E-4DB1-ADD8-141EC959595A" constrainedElement="_78397C1A-FE88-4D94-B98D-B790713B416F">
@@ -2468,7 +2468,7 @@
                         <precondition xmi:type="uml:Constraint" xmi:id="_7005E3F3-C61F-4918-8964-628974F0B999" constrainedElement="_2149000A-AA83-4E23-AA25-E464E6579C92">
                             <specification xmi:type="uml:OpaqueExpression" xmi:id="_7005E3F3-C61F-4918-8964-628974F0B999.spec">
                                 <language>OCL</language>
-                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                                <body>self.administrator.isSignedInAdministrator</body>
                             </specification>
                         </precondition>
                         <postcondition xmi:type="uml:Constraint" xmi:id="_14E0659B-5DB3-4199-AC4E-37E1145E1F4A" constrainedElement="_2149000A-AA83-4E23-AA25-E464E6579C92">
@@ -2483,7 +2483,7 @@
                         <precondition xmi:type="uml:Constraint" xmi:id="_FC9869A4-3B7F-4FEB-B9F7-1688F59386DC" constrainedElement="_2149000A-AA83-4E23-AA25-E464E6579C92">
                             <specification xmi:type="uml:OpaqueExpression" xmi:id="_FC9869A4-3B7F-4FEB-B9F7-1688F59386DC.spec">
                                 <language>OCL</language>
-                                <body>self.administrator.oclAsType(Authentication::Musician).isAdministrator and self.administrator.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
+                                <body>self.administrator.isSignedInAdministrator</body>
                             </specification>
                         </precondition>
                         <postcondition xmi:type="uml:Constraint" xmi:id="_E1901725-531E-4081-8F8A-1B76C14F5FE2" constrainedElement="_2149000A-AA83-4E23-AA25-E464E6579C92">
@@ -3614,12 +3614,6 @@ Join-point nesting is request/job ⊃ context ⊃ thesession.org exchange, so a 
                 <body>if self.hits + self.misses = 0 then self.hitProportion.oclIsUndefined() else self.hitProportion = self.hits / (self.hits + self.misses) endif</body>
             </specification>
         </ownedRule>
-        <ownedRule xmi:type="uml:Constraint" xmi:id="_DF24341B-5BD5-4840-BA64-24D6A71707DC" constrainedElement="_23506871-E6CA-4AF9-839D-03697D1F7CA1">
-            <specification xmi:type="uml:OpaqueExpression" xmi:id="_DF24341B-5BD5-4840-BA64-24D6A71707DC.spec">
-                <language>OCL</language>
-                <body>Music::Tunebook.allInstances()-&gt;isUnique(b | b.owner)</body>
-            </specification>
-        </ownedRule>
         <ownedRule xmi:type="uml:Constraint" xmi:id="_BECCB602-23D0-42FB-BB67-599949B8FD9D" constrainedElement="_C588B0A7-6EB5-42F8-9C27-F2BE8FA76971">
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_BECCB602-23D0-42FB-BB67-599949B8FD9D.spec">
                 <language>OCL</language>
@@ -3633,6 +3627,15 @@ Join-point nesting is request/job ⊃ context ⊃ thesession.org exchange, so a 
             <specification xmi:type="uml:OpaqueExpression" xmi:id="_3B67B3E9-4C8A-4CAE-829A-AEFEEFA2D534.spec">
                 <language>OCL</language>
                 <body>weekStartOf(t : Integer) : Integer = t - (t - 259200).mod(604800)</body>
+            </specification>
+            <xmi:Extension extender="Axminster">
+                <role kind="def"></role>
+            </xmi:Extension>
+        </ownedRule>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_57A08060-3D48-4325-9CFA-DF00ACC0E008" constrainedElement="_0EA558DA-367F-44BC-9CAD-396E34736A8C">
+            <specification xmi:type="uml:OpaqueExpression" xmi:id="_57A08060-3D48-4325-9CFA-DF00ACC0E008.spec">
+                <language>OCL</language>
+                <body>isSignedInAdministrator : Boolean = self.oclAsType(Authentication::Musician).isAdministrator and self.oclAsType(Authentication::Musician).signIns-&gt;notEmpty()</body>
             </specification>
             <xmi:Extension extender="Axminster">
                 <role kind="def"></role>

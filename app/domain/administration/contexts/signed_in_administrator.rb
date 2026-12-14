@@ -18,8 +18,9 @@ module Administration
   module Contexts
     # The precondition every Administration use case shares (UC17, UC18, UC19): the Musician playing the
     # Administrator role is signed in, and is an Administrator.
-    #   pre: self.administrator.oclAsType(Authentication::Musician).isAdministrator and
-    #        self.administrator.oclAsType(Authentication::Musician).signIns->notEmpty()
+    #   pre: self.administrator.isSignedInAdministrator, where the Administrator role defines
+    #     isSignedInAdministrator : Boolean = self.oclAsType(Authentication::Musician).isAdministrator and
+    #                                         self.oclAsType(Authentication::Musician).signIns->notEmpty()
     # A context that includes this module has a @sign_in_repository.
     module SignedInAdministrator
       private

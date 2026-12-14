@@ -23,19 +23,19 @@ module Music
         raise NotImplementedError
       end
 
-      # The Tunebook owned by the Musician: Music::Tunebook.allInstances()->any(t | t.owner = musician).
+      # The Tunebook owned by the Musician: musician.tunebook.
       # nil when they own none.
       def find_for_owner(musician_id)
         raise NotImplementedError
       end
 
       # The Tunebook every signed-in Musician owns (Music::TunebookHoldings provisions it at UC01):
-      #   Music::Tunebook.allInstances()->one(t | t.owner = musician)
+      #   not musician.tunebook.oclIsUndefined()
       def owned_by(musician)
         tunebook = find_for_owner(musician.id)
         return tunebook if tunebook
 
-        raise ContractError, "Invariant violated: Music::Tunebook.allInstances()->one(t | t.owner = musician)"
+        raise ContractError, "Invariant violated: not musician.tunebook.oclIsUndefined()"
       end
 
       # A new, empty Tunebook owned by the Musician (UC01).

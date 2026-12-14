@@ -16,7 +16,7 @@
 
 module Practising
   class Suggestion
-    # tunebook: the Musician's own Tunebook, Music::Tunebook.allInstances()->any(t | t.owner = signIn.musician).
+    # tunebook: the Musician's own Tunebook, signIn.musician.tunebook.
     attr_reader :sign_in, :tune, :tunebook
 
     def initialize(sign_in:, tune:, tunebook:)
@@ -43,7 +43,7 @@ module Practising
     private
 
     # OCL invariant from SessionReady model (Practising::Suggestion):
-    # - inv: Music::Tunebook.allInstances()->any(t | t.owner = self.signIn.musician).tunes->includes(self.tune)
+    # - inv: self.signIn.musician.tunebook.tunes->includes(self.tune)
     def check_invariants!
       unless sign_in.is_a?(Authentication::SignIn)
         raise ContractError, "Invariant violated: Suggestion must reference an Authentication::SignIn"

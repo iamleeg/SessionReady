@@ -22,7 +22,8 @@ module Music
       @tunebook_repository = tunebook_repository
     end
 
-    #   post: Music::Tunebook.allInstances()->any(t | t.owner = musician).tunes->isEmpty()
+    #   pre:  musician.tunebook.oclIsUndefined()
+    #   post: not musician.tunebook.oclIsUndefined() and musician.tunebook.tunes->isEmpty()
     def provision_for(musician)
       tunebook = @tunebook_repository.create_for_owner(musician.id)
       unless tunebook.is_a?(Tunebook) && tunebook.owner_id == musician.id && tunebook.empty?
@@ -32,12 +33,12 @@ module Music
       tunebook
     end
 
-    #   post: Music::Tunebook.allInstances()->select(t | t.owner = musician)->isEmpty()
+    #   post: musician.tunebook.oclIsUndefined()
     def release_for(musician)
       @tunebook_repository.delete_for_owner(musician.id)
       return unless @tunebook_repository.find_for_owner(musician.id)
 
-      raise ContractError, "Postcondition violated: Tunebook.allInstances()->select(t | t.owner = musician)->isEmpty()"
+      raise ContractError, "Postcondition violated: musician.tunebook.oclIsUndefined()"
     end
   end
 end

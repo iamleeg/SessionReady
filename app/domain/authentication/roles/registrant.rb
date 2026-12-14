@@ -31,7 +31,7 @@ module Authentication
       # Enforces UC01 OCL postcondition:
       #   SignIn.allInstances()->exists(s |
       #     s.oclIsNew() and s.musician.oclIsNew() and
-      #     Music::Tunebook.allInstances()->any(t | t.owner = s.musician).tunes->isEmpty())
+      #     not s.musician.tunebook.oclIsUndefined() and s.musician.tunebook.tunes->isEmpty())
       # The empty Tunebook is the AccountHoldings' postcondition: Authentication cannot see Tunebooks.
       #   Authentication::Musician.allInstances()->forAll(m | m.oclIsNew() implies m.shortcutsEnabled)
       def register
