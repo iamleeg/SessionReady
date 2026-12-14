@@ -15,28 +15,15 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
+require "support/immediate_unit_of_work"
 
 module Authentication
   module Contexts
     class DeleteAccountContextTest < ActiveSupport::TestCase
-      class InMemoryTunebookRepository < Music::Ports::TunebookRepository
-        def initialize(tunebooks = [])
-          @records = tunebooks.index_by(&:id)
-        end
-
-        def find_by_id(id)
-          @records[id]
-        end
-
-        def delete(id)
-          @records.delete(id)
-        end
-      end
-
       class InMemoryMusicianRepository < Authentication::Ports::MusicianRepository
-        def initialize(musicians = [], tunebook_repo: nil)
+        def initialize(musicians = [])
           @records = musicians.index_by(&:id)
-          @tunebook_repo = tunebook_repo
         end
 
         def exists_with_username?(username)
@@ -48,8 +35,7 @@ module Authentication
         end
 
         def delete(musician_id)
-          musician = @records.delete(musician_id)
-          @tunebook_repo&.delete(musician.tunebook.id) if musician&.tunebook
+          @records.delete(musician_id)
         end
       end
 
@@ -73,21 +59,19 @@ module Authentication
       end
 
       setup do
-        @tunebook = Music::Tunebook.new(id: 10, tunes: [ Music::Tune.new(id: 1, title: "The Kesh Jig") ])
-        @musician = Authentication::Musician.new(
-          id: 1,
-          username: "fiddler",
-          credentials: "hashed:secret123",
-          tunebook: @tunebook
-        )
+        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hashed:secret123")
         @sign_in = Authentication::SignIn.new(id: "si-1", musician: @musician)
-        @tunebook_repo = InMemoryTunebookRepository.new([ @tunebook ])
-        @musician_repo = InMemoryMusicianRepository.new([ @musician ], tunebook_repo: @tunebook_repo)
+        @tunebook_repo = OwnedTunebookRepository.new
+        @unit_of_work = ImmediateUnitOfWork.new
+        @tunebook_repo.own(@musician, Music::Tunebook.new(id: 10, tunes: [ Music::Tune.new(id: 1, title: "The Kesh Jig") ]))
+        @account_holdings = Music::TunebookHoldings.new(tunebook_repository: @tunebook_repo)
+        @musician_repo = InMemoryMusicianRepository.new([ @musician ])
         @sign_in_repo = InMemorySignInRepository.new(@sign_in)
         @context = Authentication::Contexts::DeleteAccountContext.new(
           sign_in_repository: @sign_in_repo,
           musician_repository: @musician_repo,
-          tunebook_repository: @tunebook_repo
+          account_holdings: @account_holdings,
+          unit_of_work: @unit_of_work
         )
       end
 
@@ -98,7 +82,8 @@ module Authentication
         assert_equal 1, result.deleted_musician_id
         assert_nil @musician_repo.find_by_id(1)
         assert_not @musician_repo.exists_with_username?("fiddler")
-        assert_nil @tunebook_repo.find_by_id(10)
+        assert_nil @tunebook_repo.find_for_owner(1)
+        assert_equal 1, @unit_of_work.count, "the Musician and their Tunebook are deleted in one unit of work"
         assert_nil @sign_in_repo.current
         assert_nil @sign_in_repo.find_by_id("si-1")
       end
@@ -107,7 +92,8 @@ module Authentication
         context = Authentication::Contexts::DeleteAccountContext.new(
           sign_in_repository: InMemorySignInRepository.new(nil),
           musician_repository: @musician_repo,
-          tunebook_repository: @tunebook_repo
+          account_holdings: @account_holdings,
+          unit_of_work: @unit_of_work
         )
 
         assert_raises(Authentication::ContractError) do
@@ -120,12 +106,13 @@ module Authentication
           def delete(_musician_id)
             # intentionally does not delete
           end
-        end.new([ @musician ], tunebook_repo: @tunebook_repo)
+        end.new([ @musician ])
 
         context = Authentication::Contexts::DeleteAccountContext.new(
           sign_in_repository: @sign_in_repo,
           musician_repository: broken_musician_repo,
-          tunebook_repository: @tunebook_repo
+          account_holdings: @account_holdings,
+          unit_of_work: @unit_of_work
         )
 
         assert_raises(Authentication::ContractError) do
@@ -133,16 +120,22 @@ module Authentication
         end
       end
 
-      test "enforces postcondition when Tunebook is not deleted" do
-        broken_musician_repo = InMemoryMusicianRepository.new([ @musician ], tunebook_repo: nil)
+      test "enforces the AccountHoldings postcondition when the Tunebook is not deleted" do
+        broken_tunebooks = Class.new(OwnedTunebookRepository) do
+          def delete_for_owner(_musician_id)
+            # intentionally does not delete
+          end
+        end.new
+        broken_tunebooks.own(@musician)
 
         context = Authentication::Contexts::DeleteAccountContext.new(
           sign_in_repository: @sign_in_repo,
-          musician_repository: broken_musician_repo,
-          tunebook_repository: @tunebook_repo
+          musician_repository: @musician_repo,
+          account_holdings: Music::TunebookHoldings.new(tunebook_repository: broken_tunebooks),
+          unit_of_work: @unit_of_work
         )
 
-        assert_raises(Authentication::ContractError) do
+        assert_raises(Music::ContractError) do
           context.call
         end
       end
@@ -157,7 +150,8 @@ module Authentication
         context = Authentication::Contexts::DeleteAccountContext.new(
           sign_in_repository: broken_sign_in_repo,
           musician_repository: @musician_repo,
-          tunebook_repository: @tunebook_repo
+          account_holdings: @account_holdings,
+          unit_of_work: @unit_of_work
         )
 
         assert_raises(Authentication::ContractError) do

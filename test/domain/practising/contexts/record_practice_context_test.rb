@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Practising
   module Contexts
@@ -38,6 +39,8 @@ module Practising
       end
 
       class InMemoryTunebookRepository < Music::Ports::TunebookRepository
+        include OwnedTunebooks
+
         attr_reader :recorded
 
         def initialize(tunes = [])
@@ -79,10 +82,11 @@ module Practising
       setup do
         @tune = Music::Tune.new(id: 7, title: "The Kesh Jig", confidence: 2)
         @tunebook = Music::Tunebook.new(id: 3, tunes: [ @tune ])
-        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: @tunebook)
+        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
         @sign_in = Authentication::SignIn.new(id: 10, musician: @musician)
         @sign_in_repo = InMemorySignInRepository.new(@sign_in)
         @tunebook_repo = InMemoryTunebookRepository.new([ @tune ])
+        @tunebook = @tunebook_repo.own(@musician, @tunebook)
         @history_repo = InMemorySuggestionHistoryRepository.new(10 => [ 7 ])
         @clock = -> { Time.utc(2026, 12, 10, 9, 30, 0) }
       end

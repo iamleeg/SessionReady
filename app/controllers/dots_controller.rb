@@ -29,7 +29,7 @@ class DotsController < ApplicationController
         current_sign_in,
         history_repository: container.suggestion_history_repository
       )
-      tune = @musician.tunebook.tunes.find { |t| t.id == tune_id }
+      tune = current_tunebook.tunes.find { |t| t.id == tune_id }
       unless tune && history.suggested_tune_ids.include?(tune_id)
         redirect_to suggestion_path
         return
@@ -58,7 +58,7 @@ class DotsController < ApplicationController
   private
 
   def suggest(tune)
-    @suggestion = Practising::Suggestion.new(sign_in: current_sign_in, tune: tune)
+    @suggestion = Practising::Suggestion.new(sign_in: current_sign_in, tune: tune, tunebook: current_tunebook)
     @suggested_tune = tune
   end
 end

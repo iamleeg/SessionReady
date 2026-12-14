@@ -51,10 +51,6 @@ module Authentication
         unless sign_in.musician.is_a?(Authentication::Musician) && sign_in.musician.id == id
           raise ContractError, "Postcondition violated: SignIn must identify the authenticated Musician"
         end
-
-        unless sign_in.musician.tunebook.is_a?(Music::Tunebook)
-          raise ContractError, "Postcondition violated: authenticated Musician's Tunebook must be available"
-        end
       end
     end
   end

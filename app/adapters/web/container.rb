@@ -20,6 +20,7 @@ module Web
     # Shared by every request, so only stateless adapters belong here.
     cattr_reader :musician_repository, default: Persistence::ActiveRecordMusicianRepository.new
     cattr_reader :tunebook_repository, default: Persistence::ActiveRecordTunebookRepository.new
+    cattr_reader :unit_of_work, default: Persistence::ActiveRecordUnitOfWork.new
     cattr_reader :credential_manager, default: Credentials::BcryptCredentialManager.new
     cattr_reader :abc_parser, default: Abc::SubprocessAbcParser.new
     cattr_reader :the_session_cache_store, default: TheSession::LocalCacheStore.new
@@ -46,9 +47,14 @@ module Web
       Web::RailsSessionSuggestionHistoryRepository.new(session: @session)
     end
 
+    # Music's side of every Musician's account (dependency inversion: Authentication declares the port).
+    def account_holdings
+      Music::TunebookHoldings.new(tunebook_repository:)
+    end
+
     def register_musician
       Authentication::Contexts::RegisterMusicianContext.new(
-        musician_repository:, sign_in_repository:, credential_manager:
+        musician_repository:, sign_in_repository:, credential_manager:, account_holdings:, unit_of_work:
       )
     end
 
@@ -70,7 +76,7 @@ module Web
 
     def delete_account
       Authentication::Contexts::DeleteAccountContext.new(
-        sign_in_repository:, musician_repository:, tunebook_repository:
+        sign_in_repository:, musician_repository:, account_holdings:, unit_of_work:
       )
     end
 
@@ -119,7 +125,7 @@ module Web
     end
 
     def view_suggested_tune
-      Practising::Contexts::ViewSuggestedTuneContext.new(sign_in_repository:, suggestion_history_repository:)
+      Practising::Contexts::ViewSuggestedTuneContext.new(sign_in_repository:, tunebook_repository:, suggestion_history_repository:)
     end
 
     def record_practice
@@ -129,11 +135,11 @@ module Web
     end
 
     def skip_suggested_tune
-      Practising::Contexts::SkipSuggestedTuneContext.new(sign_in_repository:, suggestion_history_repository:)
+      Practising::Contexts::SkipSuggestedTuneContext.new(sign_in_repository:, tunebook_repository:, suggestion_history_repository:)
     end
 
     def disclose_dots
-      Practising::Contexts::DiscloseDotsContext.new(sign_in_repository:, suggestion_history_repository:)
+      Practising::Contexts::DiscloseDotsContext.new(sign_in_repository:, tunebook_repository:, suggestion_history_repository:)
     end
 
     private

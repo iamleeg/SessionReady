@@ -31,7 +31,7 @@ Given("a Musician with username {string} and password {string} exists with a Tun
   )
   assert result.success?, "Failed to create Musician '#{username}': #{result.error_message}"
 
-  Web::Container.tunebook_repository.add_tune(result.musician.tunebook.id, Music::Tune.new(title: tune_title))
+  Web::Container.tunebook_repository.add_tune(Web::Container.tunebook_repository.owned_by(result.musician).id, Music::Tune.new(title: tune_title))
 end
 
 When("I ask to sign in") do

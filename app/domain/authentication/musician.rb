@@ -16,14 +16,13 @@
 
 module Authentication
   class Musician
-    attr_reader :id, :username, :credentials, :tunebook, :dots_display_mode
+    attr_reader :id, :username, :credentials, :dots_display_mode
 
     # administrator is read-only within SessionReady: it is decided outside the app (README: Administrator).
-    def initialize(username:, credentials:, tunebook: Music::Tunebook.new, dots_display_mode: DotsDisplayMode::DEFAULT, shortcuts_enabled: true, administrator: false, id: nil)
+    def initialize(username:, credentials:, dots_display_mode: DotsDisplayMode::DEFAULT, shortcuts_enabled: true, administrator: false, id: nil)
       @id = id
       @username = username
       @credentials = credentials
-      @tunebook = tunebook
       @dots_display_mode = dots_display_mode
       @shortcuts_enabled = shortcuts_enabled
       @administrator = administrator
@@ -35,7 +34,6 @@ module Authentication
         id: id,
         username: username,
         credentials: new_credentials,
-        tunebook: tunebook,
         dots_display_mode: dots_display_mode,
         shortcuts_enabled: shortcuts_enabled?,
         administrator: administrator?
@@ -55,7 +53,8 @@ module Authentication
     # OCL invariants from SessionReady model (Authentication::Musician):
     # - inv: self.username.size() > 0
     # - inv: self.credentials.size() > 0
-    # - structural 1..1 composition with Music::Tunebook
+    # A Musician does not know their Tunebook: Music::Tunebook.owner refers to the Musician (Music depends on
+    # Authentication). Music::TunebookHoldings provisions and releases it (Authentication::Ports::AccountHoldings).
     def check_invariants!
       unless username.is_a?(String) && username.strip.size > 0
         raise ContractError, "Invariant violated: Musician.username.size() > 0"
@@ -63,10 +62,6 @@ module Authentication
 
       unless credentials.is_a?(String) && credentials.size > 0
         raise ContractError, "Invariant violated: Musician.credentials.size() > 0"
-      end
-
-      unless tunebook.is_a?(Music::Tunebook)
-        raise ContractError, "Invariant violated: Musician must own a Music::Tunebook"
       end
 
       unless DotsDisplayMode.valid?(dots_display_mode)

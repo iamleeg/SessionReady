@@ -18,7 +18,7 @@ Given("my Tunebook contains a Tune titled {string} with Confidence {int}") do |t
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   assert_not_nil musician, "Expected Musician 'fiddler' to exist"
   Web::Container.tunebook_repository.add_tune(
-    musician.tunebook.id,
+    Web::Container.tunebook_repository.owned_by(musician).id,
     Music::Tune.new(title: title, confidence: confidence)
   )
 end
@@ -26,7 +26,7 @@ end
 When("I record practice complete without a Confidence") do
   @last_practised_title = find("[data-testid='suggested-tune-title']").text.strip
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  @previous_confidence = musician.tunebook.tunes.find { |t| t.title == @last_practised_title }&.confidence
+  @previous_confidence = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == @last_practised_title }&.confidence
   click_button "Record Practice Complete"
 end
 
@@ -37,7 +37,7 @@ end
 
 Then("the previously suggested Tune should have Last Practised recorded and Confidence unchanged") do
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  tune = musician.tunebook.tunes.find { |t| t.title == @last_practised_title }
+  tune = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == @last_practised_title }
   assert_not_nil tune, "Expected Tune '#{@last_practised_title}' in Tunebook"
   assert_not_nil tune.last_practised, "Expected Last Practised to be recorded for '#{@last_practised_title}'"
   if @previous_confidence.nil?
@@ -49,7 +49,7 @@ end
 
 Then("the previously suggested Tune should have Last Practised recorded and Confidence {int}") do |confidence|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  tune = musician.tunebook.tunes.find { |t| t.title == @last_practised_title }
+  tune = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == @last_practised_title }
   assert_not_nil tune, "Expected Tune '#{@last_practised_title}' in Tunebook"
   assert_not_nil tune.last_practised, "Expected Last Practised to be recorded for '#{@last_practised_title}'"
   assert_equal confidence, tune.confidence, "Expected Confidence to be #{confidence}"
@@ -57,7 +57,7 @@ end
 
 Then("{string} should have Last Practised recorded and Confidence {int}") do |title, confidence|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  tune = musician.tunebook.tunes.find { |t| t.title == title }
+  tune = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == title }
   assert_not_nil tune, "Expected Tune '#{title}' in Tunebook"
   assert_not_nil tune.last_practised, "Expected Last Practised to be recorded for '#{title}'"
   assert_equal confidence, tune.confidence, "Expected Confidence to be #{confidence}"

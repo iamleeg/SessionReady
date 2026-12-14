@@ -33,21 +33,22 @@ module Practising
         end
       end
 
-      def initialize(sign_in_repository:, suggestion_history_repository:)
+      def initialize(sign_in_repository:, tunebook_repository:, suggestion_history_repository:)
         @sign_in_repository = sign_in_repository
+        @tunebook_repository = tunebook_repository
         @suggestion_history_repository = suggestion_history_repository
       end
 
       # Enforces UC07 OCL preconditions:
       # - pre: Practising::Suggestion.allInstances()->notEmpty()
-      #        and s.signIn.musician.tunebook.tunes->size() > 1
+      #        and Music::Tunebook.allInstances()->any(t | t.owner = s.signIn.musician).tunes->size() > 1
       def call(tune_id:)
         current_sign_in = @sign_in_repository.current
         unless current_sign_in.is_a?(Authentication::SignIn) && !current_sign_in.id.nil?
           raise ContractError, "Precondition violated: Musician must be signed in"
         end
 
-        tunebook = current_sign_in.musician.tunebook
+        tunebook = @tunebook_repository.owned_by(current_sign_in.musician)
         unless tunebook.tunes.size > 1
           raise ContractError, "Precondition violated: Tunebook must contain more than one Tune to skip"
         end

@@ -69,14 +69,12 @@ module Authentication
         @musician_with_tunes = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hashed:secret123",
-          tunebook: Music::Tunebook.new(id: 1, tunes: [ Music::Tune.new(id: 1, title: "The Kesh Jig") ])
+          credentials: "hashed:secret123"
         )
         @musician_empty_tunebook = Authentication::Musician.new(
           id: 2,
           username: "piper",
-          credentials: "hashed:secret456",
-          tunebook: Music::Tunebook.new(id: 2, tunes: [])
+          credentials: "hashed:secret456"
         )
         @musician_repo = InMemoryMusicianRepository.new([ @musician_with_tunes, @musician_empty_tunebook ])
         @sign_in_repo = InMemorySignInRepository.new
@@ -88,25 +86,16 @@ module Authentication
         )
       end
 
-      test "basic flow signs in Musician with Tunes, creates SignIn, and directs to Suggestion" do
+      # Where the Musician goes next depends on their Tunebook, which Authentication cannot see: see
+      # SignInLandingTest for the basic flow's Suggestion and A2's Tunebook.
+      test "basic flow signs in the Musician and creates a SignIn" do
         result = @context.call(username: "fiddler", credentials: "secret123")
 
         assert result.success?
         assert_nil result.error_code
-        assert_equal :show_suggestion, result.next_action
         assert_instance_of Authentication::SignIn, result.sign_in
         assert_not_nil result.sign_in.id
         assert_equal "fiddler", result.musician.username
-        assert_equal 1, @sign_in_repo.count
-      end
-
-      test "alternative flow A2 signs in Musician with empty Tunebook and directs to Tunebook" do
-        result = @context.call(username: "piper", credentials: "secret456")
-
-        assert result.success?
-        assert_equal :show_tunebook, result.next_action
-        assert_equal "piper", result.musician.username
-        assert result.musician.tunebook.empty?
         assert_equal 1, @sign_in_repo.count
       end
 
@@ -123,7 +112,6 @@ module Authentication
           assert_not result.success?, "Expected failure for username=#{username.inspect}"
           assert_equal :invalid_credentials, result.error_code
           assert_nil result.sign_in
-          assert_nil result.next_action
         end
 
         assert_equal 0, @sign_in_repo.count

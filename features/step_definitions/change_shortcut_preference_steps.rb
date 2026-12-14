@@ -100,7 +100,7 @@ Then("pressing any of the keys {string}, {string}, {string}, {string}, {string} 
   end
 
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  assert musician.tunebook.tunes.none?(&:last_practised), "Expected no practice to have been recorded"
+  assert Web::Container.tunebook_repository.owned_by(musician).tunes.none?(&:last_practised), "Expected no practice to have been recorded"
 end
 
 Then("pressing the key {string} should skip the suggested Tune") do |key|

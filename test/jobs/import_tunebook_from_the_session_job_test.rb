@@ -21,6 +21,7 @@ class ImportTunebookFromTheSessionJobTest < ActiveJob::TestCase
     musician = Web::Container.musician_repository.save(
       Authentication::Musician.new(username: "jobber", credentials: "digest")
     )
+    Music::TunebookHoldings.new(tunebook_repository: Web::Container.tunebook_repository).provision_for(musician)
     Web::Container.the_session_cache_store.upsert_tune(
       tune_id: 10935,
       name: "The Kesh Jig",
@@ -46,6 +47,6 @@ class ImportTunebookFromTheSessionJobTest < ActiveJob::TestCase
     perform_enqueued_jobs
 
     reloaded = Web::Container.musician_repository.find_by_id(musician.id)
-    assert_equal [ "The Kesh Jig" ], reloaded.tunebook.tunes.map(&:title)
+    assert_equal [ "The Kesh Jig" ], Web::Container.tunebook_repository.owned_by(reloaded).tunes.map(&:title)
   end
 end

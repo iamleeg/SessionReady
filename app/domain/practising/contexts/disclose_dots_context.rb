@@ -32,8 +32,9 @@ module Practising
         end
       end
 
-      def initialize(sign_in_repository:, suggestion_history_repository:)
+      def initialize(sign_in_repository:, tunebook_repository:, suggestion_history_repository:)
         @sign_in_repository = sign_in_repository
+        @tunebook_repository = tunebook_repository
         @suggestion_history_repository = suggestion_history_repository
       end
 
@@ -53,7 +54,7 @@ module Practising
           raise ContractError, "Precondition violated: Tune must be currently suggested in the active SignIn"
         end
 
-        tune = current_sign_in.musician.tunebook.tunes.find { |t| t.id == tune_id }
+        tune = @tunebook_repository.owned_by(current_sign_in.musician).tunes.find { |t| t.id == tune_id }
         unless tune
           raise ContractError, "Precondition violated: suggested Tune must belong to the Musician's Tunebook"
         end

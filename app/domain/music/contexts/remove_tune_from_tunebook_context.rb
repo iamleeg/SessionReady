@@ -46,7 +46,7 @@ module Music
           raise ContractError, "Precondition violated: Musician must be signed in"
         end
 
-        tunebook = current_sign_in.musician.tunebook
+        tunebook = @tunebook_repository.owned_by(current_sign_in.musician)
         tune = tunebook.tunes.find { |t| t.id == tune_id }
         unless tune
           raise ContractError, "Precondition violated: Tunebook must contain the Tune to be removed"

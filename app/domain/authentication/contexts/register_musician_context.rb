@@ -40,10 +40,12 @@ module Authentication
         end
       end
 
-      def initialize(musician_repository:, sign_in_repository:, credential_manager:)
+      def initialize(musician_repository:, sign_in_repository:, credential_manager:, account_holdings:, unit_of_work:)
         @musician_repository = musician_repository
         @sign_in_repository = sign_in_repository
         @credential_manager = credential_manager
+        @account_holdings = account_holdings
+        @unit_of_work = unit_of_work
       end
 
       def call(username:, credentials:, credentials_confirmation:)
@@ -75,14 +77,15 @@ module Authentication
         credential_digest = @credential_manager.hash_credentials(raw_credentials)
         musician = Authentication::Musician.new(
           username: normalized_username,
-          credentials: credential_digest,
-          tunebook: Music::Tunebook.new
+          credentials: credential_digest
         )
 
         registrant = Authentication::Roles::Registrant.new(
           musician,
           musician_repository: @musician_repository,
-          sign_in_repository: @sign_in_repository
+          sign_in_repository: @sign_in_repository,
+          account_holdings: @account_holdings,
+          unit_of_work: @unit_of_work
         )
 
         saved_sign_in = registrant.register

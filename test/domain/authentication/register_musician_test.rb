@@ -15,6 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
+require "support/immediate_unit_of_work"
 
 module Authentication
   module Contexts
@@ -43,8 +45,7 @@ module Authentication
           saved = Authentication::Musician.new(
             id: id,
             username: musician.username,
-            credentials: musician.credentials,
-            tunebook: Music::Tunebook.new(id: id, tunes: musician.tunebook.tunes.dup)
+            credentials: musician.credentials
           )
           @records[id] = saved
         end
@@ -98,10 +99,14 @@ module Authentication
         @musician_repo = InMemoryMusicianRepository.new
         @sign_in_repo = InMemorySignInRepository.new
         @credential_manager = FakeCredentialManager.new
+        @tunebooks = OwnedTunebookRepository.new
+        @unit_of_work = ImmediateUnitOfWork.new
         @context = Authentication::Contexts::RegisterMusicianContext.new(
           musician_repository: @musician_repo,
           sign_in_repository: @sign_in_repo,
-          credential_manager: @credential_manager
+          credential_manager: @credential_manager,
+          account_holdings: Music::TunebookHoldings.new(tunebook_repository: @tunebooks),
+          unit_of_work: @unit_of_work
         )
       end
 
@@ -114,7 +119,8 @@ module Authentication
         assert_not_nil result.sign_in.id
         assert_equal "fiddler", result.musician.username
         assert_equal "hashed:secret123", result.musician.credentials
-        assert result.musician.tunebook.empty?
+        assert @tunebooks.find_for_owner(result.musician.id).empty?
+        assert_equal 1, @unit_of_work.count, "the Musician and their Tunebook are created in one unit of work"
         assert_equal 1, @musician_repo.count
         assert_equal 1, @sign_in_repo.count
       end
@@ -178,7 +184,9 @@ module Authentication
         context = Authentication::Contexts::RegisterMusicianContext.new(
           musician_repository: broken_musician_repo,
           sign_in_repository: @sign_in_repo,
-          credential_manager: @credential_manager
+          credential_manager: @credential_manager,
+          account_holdings: Music::TunebookHoldings.new(tunebook_repository: @tunebooks),
+          unit_of_work: @unit_of_work
         )
 
         assert_raises(Authentication::ContractError) do
@@ -186,25 +194,22 @@ module Authentication
         end
       end
 
-      test "enforces OCL postcondition contract when a broken repository returns a non-empty Tunebook" do
-        broken_musician_repo = Class.new(InMemoryMusicianRepository) do
-          def save(musician)
-            Authentication::Musician.new(
-              id: 99,
-              username: musician.username,
-              credentials: musician.credentials,
-              tunebook: Music::Tunebook.new(tunes: [ Music::Tune.new(title: "Cooley's") ])
-            )
+      test "enforces the AccountHoldings postcondition when a broken Tunebook repository provisions a non-empty Tunebook" do
+        broken_tunebooks = Class.new(OwnedTunebookRepository) do
+          def create_for_owner(musician_id)
+            own(Struct.new(:id).new(musician_id), Music::Tunebook.new(tunes: [ Music::Tune.new(title: "Cooley's") ]))
           end
         end.new
 
         context = Authentication::Contexts::RegisterMusicianContext.new(
-          musician_repository: broken_musician_repo,
+          musician_repository: @musician_repo,
           sign_in_repository: @sign_in_repo,
-          credential_manager: @credential_manager
+          credential_manager: @credential_manager,
+          account_holdings: Music::TunebookHoldings.new(tunebook_repository: broken_tunebooks),
+          unit_of_work: @unit_of_work
         )
 
-        assert_raises(Authentication::ContractError) do
+        assert_raises(Music::ContractError) do
           context.call(username: "fiddler", credentials: "secret123", credentials_confirmation: "secret123")
         end
       end

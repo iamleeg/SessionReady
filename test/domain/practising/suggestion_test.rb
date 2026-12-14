@@ -15,37 +15,46 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Practising
   class SuggestionTest < ActiveSupport::TestCase
     setup do
       @tune_in_tunebook = Music::Tune.new(id: 1, title: "The Kesh Jig")
       @other_tune = Music::Tune.new(id: 2, title: "Cooley's")
-      @tunebook = Music::Tunebook.new(id: 10, tunes: [ @tune_in_tunebook ])
-      @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: @tunebook)
+      @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
+      @tunebook = Music::Tunebook.new(id: 10, owner_id: @musician.id, tunes: [ @tune_in_tunebook ])
       @sign_in = Authentication::SignIn.new(id: 100, musician: @musician)
     end
 
     test "constructs a valid Suggestion for a Tune in the signed-in Musician's Tunebook" do
-      suggestion = Practising::Suggestion.new(sign_in: @sign_in, tune: @tune_in_tunebook)
+      suggestion = Practising::Suggestion.new(sign_in: @sign_in, tune: @tune_in_tunebook, tunebook: @tunebook)
 
       assert_equal @sign_in, suggestion.sign_in
       assert_equal @tune_in_tunebook, suggestion.tune
     end
 
-    test "enforces OCL invariant self.signIn.musician.tunebook.tunes->includes(self.tune)" do
+    test "enforces OCL invariant: the signed-in Musician's own Tunebook includes the Tune" do
       assert_raises(Practising::ContractError) do
-        Practising::Suggestion.new(sign_in: @sign_in, tune: @other_tune)
+        Practising::Suggestion.new(sign_in: @sign_in, tune: @other_tune, tunebook: @tunebook)
+      end
+    end
+
+    test "the Tunebook must be the signed-in Musician's own" do
+      someone_elses = Music::Tunebook.new(id: 11, owner_id: 2, tunes: [ @tune_in_tunebook ])
+
+      assert_raises(Practising::ContractError) do
+        Practising::Suggestion.new(sign_in: @sign_in, tune: @tune_in_tunebook, tunebook: someone_elses)
       end
     end
 
     test "enforces type invariants on sign_in and tune" do
       assert_raises(Practising::ContractError) do
-        Practising::Suggestion.new(sign_in: nil, tune: @tune_in_tunebook)
+        Practising::Suggestion.new(sign_in: nil, tune: @tune_in_tunebook, tunebook: @tunebook)
       end
 
       assert_raises(Practising::ContractError) do
-        Practising::Suggestion.new(sign_in: @sign_in, tune: nil)
+        Practising::Suggestion.new(sign_in: @sign_in, tune: nil, tunebook: @tunebook)
       end
     end
 
@@ -82,11 +91,10 @@ module Practising
     def suggest(dots: nil, others: [], shortcuts_enabled: true)
       tune = Music::Tune.new(id: 1, title: "The Kesh Jig", dots: dots)
       musician = Authentication::Musician.new(
-        id: 1, username: "fiddler", credentials: "hash",
-        tunebook: Music::Tunebook.new(id: 10, tunes: [ tune, *others ]),
-        shortcuts_enabled: shortcuts_enabled
+        id: 1, username: "fiddler", credentials: "hash", shortcuts_enabled: shortcuts_enabled
       )
-      Practising::Suggestion.new(sign_in: Authentication::SignIn.new(id: 100, musician: musician), tune: tune)
+      tunebook = Music::Tunebook.new(id: 10, owner_id: musician.id, tunes: [ tune, *others ])
+      Practising::Suggestion.new(sign_in: Authentication::SignIn.new(id: 100, musician: musician), tune:, tunebook:)
     end
   end
 end

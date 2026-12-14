@@ -16,11 +16,13 @@
 
 module Practising
   class Suggestion
-    attr_reader :sign_in, :tune
+    # tunebook: the Musician's own Tunebook, Music::Tunebook.allInstances()->any(t | t.owner = signIn.musician).
+    attr_reader :sign_in, :tune, :tunebook
 
-    def initialize(sign_in:, tune:)
+    def initialize(sign_in:, tune:, tunebook:)
       @sign_in = sign_in
       @tune = tune
+      @tunebook = tunebook
       check_invariants!
     end
 
@@ -28,7 +30,7 @@ module Practising
     def on_screen_controls
       controls = [ SuggestionAction::RECORD_PRACTICE, SuggestionAction::RECORD_CONFIDENCE ]
       controls << SuggestionAction::DISCLOSE_DOTS if tune.dots.present?
-      controls << SuggestionAction::SKIP if sign_in.musician.tunebook.tunes.size > 1
+      controls << SuggestionAction::SKIP if tunebook.tunes.size > 1
       controls
     end
 
@@ -41,7 +43,7 @@ module Practising
     private
 
     # OCL invariant from SessionReady model (Practising::Suggestion):
-    # - inv: self.signIn.musician.tunebook.tunes->includes(self.tune)
+    # - inv: Music::Tunebook.allInstances()->any(t | t.owner = self.signIn.musician).tunes->includes(self.tune)
     def check_invariants!
       unless sign_in.is_a?(Authentication::SignIn)
         raise ContractError, "Invariant violated: Suggestion must reference an Authentication::SignIn"
@@ -51,10 +53,14 @@ module Practising
         raise ContractError, "Invariant violated: Suggestion must reference a Music::Tune"
       end
 
-      tunebook_tunes = sign_in.musician.tunebook.tunes
+      unless tunebook.is_a?(Music::Tunebook) && tunebook.owner_id == sign_in.musician.id
+        raise ContractError, "Invariant violated: Suggestion.tunebook is the signed-in Musician's own Tunebook"
+      end
+
+      tunebook_tunes = tunebook.tunes
       included = tunebook_tunes.any? { |t| (!t.id.nil? && t.id == tune.id) || t.title == tune.title }
       unless included
-        raise ContractError, "Invariant violated: self.signIn.musician.tunebook.tunes->includes(self.tune)"
+        raise ContractError, "Invariant violated: the Musician's Tunebook includes self.tune"
       end
     end
   end

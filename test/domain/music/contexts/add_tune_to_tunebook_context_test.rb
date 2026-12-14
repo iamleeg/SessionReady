@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Music
   module Contexts
@@ -30,6 +31,8 @@ module Music
       end
 
       class InMemoryTunebookRepository < Music::Ports::TunebookRepository
+        include OwnedTunebooks
+
         def initialize
           @tunes_by_tunebook = Hash.new { |h, k| h[k] = [] }
           @next_id = 1
@@ -65,12 +68,12 @@ module Music
         @musician = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hashed:secret123",
-          tunebook: @tunebook
+          credentials: "hashed:secret123"
         )
         @sign_in = Authentication::SignIn.new(id: "si-1", musician: @musician)
         @sign_in_repo = InMemorySignInRepository.new(@sign_in)
         @tunebook_repo = InMemoryTunebookRepository.new
+        @tunebook_repo.own(@musician, @tunebook)
         @context = Music::Contexts::AddTuneToTunebookContext.new(
           sign_in_repository: @sign_in_repo,
           tunebook_repository: @tunebook_repo
@@ -127,7 +130,8 @@ module Music
       test "alternative flow A3 rejects a duplicate Title in the Tunebook" do
         existing = Music::Tune.new(id: 1, title: "The Kesh Jig")
         tunebook = Music::Tunebook.new(id: 10, tunes: [ existing ])
-        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hashed:secret123", tunebook: tunebook)
+        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hashed:secret123")
+        @tunebook_repo.own(musician, tunebook)
         sign_in = Authentication::SignIn.new(id: "si-1", musician: musician)
         context = Music::Contexts::AddTuneToTunebookContext.new(
           sign_in_repository: InMemorySignInRepository.new(sign_in),
@@ -166,6 +170,7 @@ module Music
             Music::Tune.new(id: 99, title: tune.title, last_practised: "2026-12-09", confidence: 2)
           end
         end.new
+        broken_repo.own(@musician, @tunebook)
 
         context = Music::Contexts::AddTuneToTunebookContext.new(
           sign_in_repository: @sign_in_repo,

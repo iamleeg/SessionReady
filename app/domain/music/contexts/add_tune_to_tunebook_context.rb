@@ -143,7 +143,7 @@ module Music
         end
 
         tunebook_collection = Music::Roles::TunebookCollection.new(
-          current_sign_in.musician.tunebook,
+          @tunebook_repository.owned_by(current_sign_in.musician),
           tunebook_repository: @tunebook_repository
         )
 

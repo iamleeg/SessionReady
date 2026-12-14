@@ -121,7 +121,7 @@ module Music
             tb_result.tune_ids
           end
 
-        tunebook = musician.tunebook
+        tunebook = @tunebook_repository.owned_by(musician)
         existing_by_title = tunebook.tunes.each_with_object({}) { |t, h| h[t.title] = t }
 
         imported_count = 0
@@ -161,7 +161,7 @@ module Music
               dots: derived[:dots]
             )
             collection = Music::Roles::TunebookCollection.new(
-              Music::Tunebook.new(id: tunebook.id, tunes: existing_by_title.values),
+              Music::Tunebook.new(id: tunebook.id, owner_id: tunebook.owner_id, tunes: existing_by_title.values),
               tunebook_repository: @tunebook_repository
             )
             saved = collection.add_tune(new_tune)
@@ -182,7 +182,7 @@ module Music
               confidence: existing.confidence
             )
             collection = Music::Roles::TunebookCollection.new(
-              Music::Tunebook.new(id: tunebook.id, tunes: existing_by_title.values),
+              Music::Tunebook.new(id: tunebook.id, owner_id: tunebook.owner_id, tunes: existing_by_title.values),
               tunebook_repository: @tunebook_repository
             )
             saved = collection.update_tune(existing, enriched_tune)

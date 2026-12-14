@@ -66,7 +66,7 @@ class OpenGraphTest < ActionDispatch::IntegrationTest
   test "titles are escaped exactly once" do
     post registrations_path, params: { username: "fiddler", password: "secret123", password_confirmation: "secret123" }
     musician = Web::Container.musician_repository.find_by_username("fiddler")
-    Web::Container.tunebook_repository.add_tune(musician.tunebook.id, Music::Tune.new(title: %(Cooley's "Jig" & Reel)))
+    Web::Container.tunebook_repository.add_tune(Web::Container.tunebook_repository.owned_by(musician).id, Music::Tune.new(title: %(Cooley's "Jig" & Reel)))
 
     get suggestion_path
 

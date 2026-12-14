@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Practising
   module Contexts
@@ -56,11 +57,13 @@ module Practising
       end
 
       setup do
+        @tunebook_repo = OwnedTunebookRepository.new
         @dots = "G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|ABA ABd|edd gdB|AGF G3|"
         @tune = Music::Tune.new(id: 7, title: "The Kesh Jig", key_tonic: "G", key_mode: "major", beats_per_bar: 6, beat_unit: 8, dots: @dots)
         @no_dots_tune = Music::Tune.new(id: 8, title: "Mystery Reel")
         @tunebook = Music::Tunebook.new(id: 3, tunes: [ @tune, @no_dots_tune ])
-        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: @tunebook)
+        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
+        @tunebook_repo.own(@musician, @tunebook)
         @sign_in = Authentication::SignIn.new(id: 10, musician: @musician)
         @sign_in_repo = InMemorySignInRepository.new(@sign_in)
         @history_repo = InMemorySuggestionHistoryRepository.new(10 => [ 7, 8 ])
@@ -69,6 +72,7 @@ module Practising
       test "enforces signed-in precondition" do
         context = DiscloseDotsContext.new(
           sign_in_repository: InMemorySignInRepository.new(nil),
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo
         )
 
@@ -78,6 +82,7 @@ module Practising
       test "enforces precondition that Tune must be currently suggested" do
         context = DiscloseDotsContext.new(
           sign_in_repository: @sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: InMemorySuggestionHistoryRepository.new
         )
 
@@ -87,6 +92,7 @@ module Practising
       test "enforces precondition that Tune must have ABC Notation" do
         context = DiscloseDotsContext.new(
           sign_in_repository: @sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo
         )
 
@@ -96,6 +102,7 @@ module Practising
       test "discloses first four bars for preview scope and full score for full scope" do
         context = DiscloseDotsContext.new(
           sign_in_repository: @sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo
         )
 

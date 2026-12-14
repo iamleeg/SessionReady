@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Music
   module Contexts
@@ -38,6 +39,8 @@ module Music
       end
 
       class InMemoryTunebookRepository < Music::Ports::TunebookRepository
+        include OwnedTunebooks
+
         attr_reader :last_query
 
         def initialize(tunes = [])
@@ -70,11 +73,11 @@ module Music
       end
 
       test "enforces OCL precondition page >= 1 and perPage > 0" do
-        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: Music::Tunebook.new(id: 1, tunes: []))
+        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
         sign_in = Authentication::SignIn.new(id: 10, musician: musician)
         context = ViewTunebookContext.new(
           sign_in_repository: InMemorySignInRepository.new(sign_in),
-          tunebook_repository: InMemoryTunebookRepository.new
+          tunebook_repository: InMemoryTunebookRepository.new.tap { |r| r.own(musician) }
         )
 
         assert_raises(Music::ContractError) { context.call(page: 0) }
@@ -82,11 +85,11 @@ module Music
       end
 
       test "returns empty_tunebook for alternative flow A1 when Tunebook has no Tunes" do
-        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: Music::Tunebook.new(id: 1, tunes: []))
+        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
         sign_in = Authentication::SignIn.new(id: 10, musician: musician)
         context = ViewTunebookContext.new(
           sign_in_repository: InMemorySignInRepository.new(sign_in),
-          tunebook_repository: InMemoryTunebookRepository.new([])
+          tunebook_repository: InMemoryTunebookRepository.new([]).tap { |r| r.own(musician) }
         )
 
         result = context.call
@@ -101,9 +104,10 @@ module Music
 
       test "defaults to sorting by last_practised asc with 100 per page and falls back on invalid sort params" do
         tunes = [ Music::Tune.new(id: 1, title: "The Kesh Jig") ]
-        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: Music::Tunebook.new(id: 5, tunes: tunes))
+        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
         sign_in = Authentication::SignIn.new(id: 10, musician: musician)
         repo = InMemoryTunebookRepository.new(tunes)
+        repo.own(musician, Music::Tunebook.new(id: 5, tunes: tunes))
         context = ViewTunebookContext.new(
           sign_in_repository: InMemorySignInRepository.new(sign_in),
           tunebook_repository: repo

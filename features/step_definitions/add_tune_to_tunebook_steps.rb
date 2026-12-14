@@ -17,7 +17,7 @@
 Given("my Tunebook already contains a Tune titled {string}") do |title|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   assert_not_nil musician, "Expected Musician 'fiddler' to exist"
-  Web::Container.tunebook_repository.add_tune(musician.tunebook.id, Music::Tune.new(title: title))
+  Web::Container.tunebook_repository.add_tune(Web::Container.tunebook_repository.owned_by(musician).id, Music::Tune.new(title: title))
   visit tunebook_path
 end
 
@@ -66,7 +66,7 @@ end
 
 Then("{string} should have key {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, and no Last Practised or Confidence") do |title, tonic, mode, tune_type, beats, unit, length|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  tune = musician.tunebook.tunes.find { |t| t.title == title }
+  tune = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == title }
   assert_not_nil tune, "Expected Tune '#{title}' in Tunebook"
   assert_equal tonic, tune.key_tonic
   assert_equal mode, tune.key_mode

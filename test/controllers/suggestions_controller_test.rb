@@ -30,7 +30,7 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
     }
     musician = Web::Container.musician_repository.find_by_username(username)
     Web::Container.tunebook_repository.add_tune(
-      musician.tunebook.id,
+      Web::Container.tunebook_repository.owned_by(musician).id,
       Music::Tune.new(title: title, last_practised: last_practised, confidence: confidence)
     )
   end
@@ -53,7 +53,7 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
   test "renders Skip button with 's' shortcut when Tunebook has more than one Tune" do
     sign_up_and_add_tune(username: "skipper", title: "The Kesh Jig")
     musician = Web::Container.musician_repository.find_by_username("skipper")
-    Web::Container.tunebook_repository.add_tune(musician.tunebook.id, Music::Tune.new(title: "Cooley's"))
+    Web::Container.tunebook_repository.add_tune(Web::Container.tunebook_repository.owned_by(musician).id, Music::Tune.new(title: "Cooley's"))
 
     get suggestion_path
     assert_response :success

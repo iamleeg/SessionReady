@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Music
   module Contexts
@@ -30,6 +31,8 @@ module Music
       end
 
       class InMemoryTunebookRepository < Music::Ports::TunebookRepository
+        include OwnedTunebooks
+
         def initialize
           @tunes = []
           @next_id = 1
@@ -71,10 +74,11 @@ module Music
 
       setup do
         @tunebook = Music::Tunebook.new(id: 10, tunes: [])
-        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hashed:pw", tunebook: @tunebook)
+        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hashed:pw")
         @sign_in = Authentication::SignIn.new(id: "si-1", musician: @musician)
         @sign_in_repo = InMemorySignInRepository.new(@sign_in)
         @tunebook_repo = InMemoryTunebookRepository.new
+        @tunebook = @tunebook_repo.own(@musician, @tunebook)
         @abc_parser = FakeAbcParser.new
       end
 
@@ -141,9 +145,9 @@ module Music
           id: 2,
           username: "piper",
           credentials: "hashed:pw",
-          tunebook: @tunebook,
           dots_display_mode: "abc"
         )
+        @tunebook_repo.own(abc_musician, @tunebook)
         sign_in = Authentication::SignIn.new(id: "si-2", musician: abc_musician)
         entry = Music::Ports::TheSessionCatalog::TuneEntry.new(
           tune_id: 1,

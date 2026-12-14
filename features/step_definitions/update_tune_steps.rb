@@ -51,7 +51,7 @@ end
 
 Then("{string} should have key {string} {string}, type {string}, time signature {int}\\/{int}, length {int}, Last Practised {string}, and Confidence {int}") do |title, tonic, mode, tune_type, beats, unit, length, last_practised, confidence|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  tune = musician.tunebook.tunes.find { |t| t.title == title }
+  tune = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == title }
   assert_not_nil tune, "Expected Tune '#{title}' in Tunebook"
   assert_equal tonic, tune.key_tonic
   assert_equal mode, tune.key_mode
@@ -65,7 +65,7 @@ end
 
 Then("{string} should have no Dots") do |title|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  tune = musician.tunebook.tunes.find { |t| t.title == title }
+  tune = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == title }
   assert_not_nil tune, "Expected Tune '#{title}' in Tunebook"
   assert_nil tune.dots
 end

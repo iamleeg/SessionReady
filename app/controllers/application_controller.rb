@@ -27,7 +27,7 @@ class ApplicationController < ActionController::Base
 
   before_action :require_sign_in
 
-  helper_method :current_sign_in, :current_musician
+  helper_method :current_sign_in, :current_musician, :current_tunebook
 
   # Every action requires a signed-in Musician unless its controller opts out.
   def self.allow_signed_out(**options)
@@ -52,5 +52,18 @@ class ApplicationController < ActionController::Base
 
   def current_musician
     current_sign_in&.musician
+  end
+
+  # The signed-in Musician's own Tunebook (Music::Tunebook.owner = the Musician).
+  def current_tunebook
+    return nil unless current_musician
+
+    @current_tunebook ||= container.tunebook_repository.owned_by(current_musician)
+  end
+
+  # Where a signed-in Musician starts (UC02 step 4): their Tunebook while it is empty, otherwise a
+  # Suggested Tune. Decided here because it depends on both Authentication and Music.
+  def landing_path(musician = current_musician)
+    container.tunebook_repository.owned_by(musician).empty? ? tunebook_path : suggestion_path
   end
 end

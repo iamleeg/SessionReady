@@ -23,6 +23,19 @@ module Persistence
       to_domain(record)
     end
 
+    def find_for_owner(musician_id)
+      record = TunebookRecord.includes(:tunes).find_by(musician_id:)
+      record && to_domain(record)
+    end
+
+    def create_for_owner(musician_id)
+      to_domain(TunebookRecord.create!(musician_id:))
+    end
+
+    def delete_for_owner(musician_id)
+      TunebookRecord.find_by(musician_id:)&.destroy!
+    end
+
     def add_tune(tunebook_id, tune)
       raise Music::ContractError, "Expected a Music::Tune" unless tune.is_a?(Music::Tune)
 
@@ -115,7 +128,7 @@ module Persistence
 
     def to_domain(record)
       tunes = record.tunes.map { |t| tune_to_domain(t) }
-      Music::Tunebook.new(id: record.id, tunes: tunes)
+      Music::Tunebook.new(id: record.id, owner_id: record.musician_id, tunes: tunes)
     end
 
     def tune_to_domain(t)

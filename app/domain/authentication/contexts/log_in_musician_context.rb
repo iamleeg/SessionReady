@@ -22,7 +22,7 @@ module Authentication
       # «useCaseRealization»: Errors escaping this context are counted against UC02 (UC18 R2).
       USE_CASE = "UC02"
 
-      Result = Data.define(:success, :sign_in, :next_action, :error_code, :error_message) do
+      Result = Data.define(:success, :sign_in, :error_code, :error_message) do
         def success?
           success
         end
@@ -31,12 +31,12 @@ module Authentication
           sign_in&.musician
         end
 
-        def self.success(sign_in:, next_action:)
-          new(success: true, sign_in: sign_in, next_action: next_action, error_code: nil, error_message: nil)
+        def self.success(sign_in:)
+          new(success: true, sign_in: sign_in, error_code: nil, error_message: nil)
         end
 
         def self.failure(error_code:, error_message:)
-          new(success: false, sign_in: nil, next_action: nil, error_code: error_code, error_message: error_message)
+          new(success: false, sign_in: nil, error_code: error_code, error_message: error_message)
         end
       end
 
@@ -72,8 +72,9 @@ module Authentication
         end
 
         saved_sign_in = authenticating_musician.establish_sign_in
-        next_action = saved_sign_in.musician.tunebook.empty? ? :show_tunebook : :show_suggestion
-        Result.success(sign_in: saved_sign_in, next_action: next_action)
+        # Where the Musician goes next (their Tunebook or a Suggested Tune) depends on their Tunebook, which
+        # Authentication cannot see: the web layer decides (ApplicationController#landing_path).
+        Result.success(sign_in: saved_sign_in)
       end
     end
   end

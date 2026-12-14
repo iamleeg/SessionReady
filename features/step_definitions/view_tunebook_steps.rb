@@ -18,7 +18,7 @@ Given("my Tunebook contains a full Tune {string} in {string} {string}, type {str
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   assert_not_nil musician, "Expected Musician 'fiddler' to exist"
   Web::Container.tunebook_repository.add_tune(
-    musician.tunebook.id,
+    Web::Container.tunebook_repository.owned_by(musician).id,
     Music::Tune.new(
       title: title,
       key_tonic: tonic,
@@ -68,7 +68,7 @@ Given("my Tunebook contains {int} Tunes") do |count|
   assert_not_nil musician, "Expected Musician 'fiddler' to exist"
   now = Time.current
   rows = (1..count).map do |i|
-    { tunebook_id: musician.tunebook.id, title: format("Tune %03d", i), created_at: now, updated_at: now }
+    { tunebook_id: Web::Container.tunebook_repository.owned_by(musician).id, title: format("Tune %03d", i), created_at: now, updated_at: now }
   end
   Persistence::TuneRecord.insert_all!(rows)
 end

@@ -66,8 +66,7 @@ module Authentication
         @musician = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hashed:oldsecret123",
-          tunebook: Music::Tunebook.new(id: 1, tunes: [])
+          credentials: "hashed:oldsecret123"
         )
         @sign_in = Authentication::SignIn.new(id: "si-1", musician: @musician)
         @musician_repo = InMemoryMusicianRepository.new([ @musician ])

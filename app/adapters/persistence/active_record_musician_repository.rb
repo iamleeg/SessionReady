@@ -21,30 +21,26 @@ module Persistence
     end
 
     def find_by_username(username)
-      record = MusicianRecord.includes(tunebook: :tunes).find_by(username: username)
+      record = MusicianRecord.find_by(username: username)
       record ? to_domain(record) : nil
     end
 
     def find_by_id(id)
-      record = MusicianRecord.includes(tunebook: :tunes).find_by(id: id)
+      record = MusicianRecord.find_by(id: id)
       record ? to_domain(record) : nil
     end
 
     def save(musician)
       raise Authentication::ContractError, "Expected an Authentication::Musician" unless musician.is_a?(Authentication::Musician)
 
-      record = ActiveRecord::Base.transaction do
-        # Never stores whether the Musician is an Administrator: that is decided outside SessionReady,
-        # so every newly registered Musician is not one (UC01 postcondition).
-        m = MusicianRecord.create!(
-          username: musician.username,
-          credential_digest: musician.credentials,
-          dots_display_mode: musician.dots_display_mode,
-          shortcuts_enabled: musician.shortcuts_enabled?
-        )
-        m.create_tunebook!
-        m
-      end
+      # Never stores whether the Musician is an Administrator: that is decided outside SessionReady,
+      # so every newly registered Musician is not one (UC01 postcondition).
+      record = MusicianRecord.create!(
+        username: musician.username,
+        credential_digest: musician.credentials,
+        dots_display_mode: musician.dots_display_mode,
+        shortcuts_enabled: musician.shortcuts_enabled?
+      )
 
       to_domain(record)
     rescue ActiveRecord::RecordNotUnique
@@ -56,7 +52,7 @@ module Persistence
         raise Authentication::ContractError, "Invariant violated: Musician.credentials.size() > 0"
       end
 
-      record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
+      record = MusicianRecord.find(musician_id)
       record.update!(credential_digest: new_credentials)
       to_domain(record)
     end
@@ -66,7 +62,7 @@ module Persistence
         raise Authentication::ContractError, "Invariant violated: Musician.dotsDisplayMode must be a valid DotsDisplayMode"
       end
 
-      record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
+      record = MusicianRecord.find(musician_id)
       record.update!(dots_display_mode: mode)
       to_domain(record)
     end
@@ -76,7 +72,7 @@ module Persistence
         raise Authentication::ContractError, "Invariant violated: Musician.shortcutsEnabled must be a Boolean"
       end
 
-      record = MusicianRecord.includes(tunebook: :tunes).find(musician_id)
+      record = MusicianRecord.find(musician_id)
       record.update!(shortcuts_enabled: enabled)
       to_domain(record)
     end
@@ -93,27 +89,10 @@ module Persistence
     private
 
     def to_domain(record)
-      tunes = (record.tunebook&.tunes || []).map do |t|
-        Music::Tune.new(
-          id: t.id,
-          title: t.title,
-          key_tonic: t.key_tonic,
-          key_mode: t.key_mode,
-          tune_type: t.tune_type,
-          beats_per_bar: t.beats_per_bar,
-          beat_unit: t.beat_unit,
-          length: t.length,
-          dots: t.dots,
-          last_practised: t.last_practised,
-          confidence: t.confidence
-        )
-      end
-      tunebook = Music::Tunebook.new(id: record.tunebook&.id, tunes: tunes)
       Authentication::Musician.new(
         id: record.id,
         username: record.username,
         credentials: record.credential_digest,
-        tunebook: tunebook,
         dots_display_mode: record.dots_display_mode,
         shortcuts_enabled: record.shortcuts_enabled,
         administrator: record.administrator

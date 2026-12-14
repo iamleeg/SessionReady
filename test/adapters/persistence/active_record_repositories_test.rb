@@ -21,22 +21,26 @@ module Persistence
     setup do
       @musician_repo = Persistence::ActiveRecordMusicianRepository.new
       @sign_in_repo = Persistence::ActiveRecordSignInRepository.new(musician_repository: @musician_repo)
+      @tunebooks = Persistence::ActiveRecordTunebookRepository.new
     end
 
-    test "saves and retrieves a Musician with an empty Tunebook" do
+    # The Musician's own Tunebook, which registration (Music::TunebookHoldings) would have provisioned.
+    def tunebook_for(musician)
+      @tunebooks.find_for_owner(musician.id) || @tunebooks.create_for_owner(musician.id)
+    end
+
+    test "saves and retrieves a Musician" do
       musician = Authentication::Musician.new(username: "fiddler", credentials: "bcrypt-digest")
       saved = @musician_repo.save(musician)
 
       assert_not_nil saved.id
       assert_equal "fiddler", saved.username
       assert_equal "bcrypt-digest", saved.credentials
-      assert saved.tunebook.empty?
       assert @musician_repo.exists_with_username?("fiddler")
       assert_not @musician_repo.exists_with_username?("piper")
 
       found = @musician_repo.find_by_username("fiddler")
       assert_equal saved.id, found.id
-      assert found.tunebook.empty?
     end
 
     test "enforces uniqueness invariant on username at persistence layer" do
@@ -113,7 +117,6 @@ module Persistence
       found = @sign_in_repo.find_by_id(saved_sign_in.id)
       assert_equal saved_sign_in.id, found.id
       assert_equal "piper", found.musician.username
-      assert found.musician.tunebook.empty?
 
       @sign_in_repo.delete(saved_sign_in.id)
       assert_nil @sign_in_repo.find_by_id(saved_sign_in.id)
@@ -132,12 +135,12 @@ module Persistence
       assert_not_nil @sign_in_repo.find_by_id(unrelated.id)
     end
 
-    test "adds tunes to a Tunebook and loads them when fetching the Musician" do
+    test "adds tunes to a Tunebook and loads them when finding the Musician's Tunebook" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved_musician = @musician_repo.save(Authentication::Musician.new(username: "fluter", credentials: "digest"))
 
       saved_tune = tunebook_repo.add_tune(
-        saved_musician.tunebook.id,
+        tunebook_for(saved_musician).id,
         Music::Tune.new(
           title: "The Kesh Jig",
           key_tonic: "G",
@@ -158,12 +161,12 @@ module Persistence
       assert_equal 8, saved_tune.beat_unit
       assert_equal 32, saved_tune.length
 
-      reloaded = @musician_repo.find_by_username("fluter")
-      assert_not reloaded.tunebook.empty?
-      assert_equal [ "The Kesh Jig" ], reloaded.tunebook.tunes.map(&:title)
+      reloaded = @tunebooks.find_for_owner(saved_musician.id)
+      assert_not reloaded.empty?
+      assert_equal [ "The Kesh Jig" ], reloaded.tunes.map(&:title)
 
       assert_raises(Music::ContractError) do
-        tunebook_repo.add_tune(saved_musician.tunebook.id, Music::Tune.new(title: "The Kesh Jig"))
+        tunebook_repo.add_tune(tunebook_for(saved_musician).id, Music::Tune.new(title: "The Kesh Jig"))
       end
     end
 
@@ -179,25 +182,43 @@ module Persistence
       end
     end
 
+    test "provisions, finds and discards each Musician's own Tunebook" do
+      fiddler = @musician_repo.save(Authentication::Musician.new(username: "fiddler", credentials: "digest"))
+      piper = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+      assert_nil @tunebooks.find_for_owner(fiddler.id)
+
+      created = @tunebooks.create_for_owner(fiddler.id)
+      assert created.empty?
+      assert_equal fiddler.id, created.owner_id
+      assert_equal created.id, @tunebooks.owned_by(fiddler).id
+      assert_raises(Music::ContractError) { @tunebooks.owned_by(piper) }
+
+      @tunebooks.add_tune(created.id, Music::Tune.new(title: "The Kesh Jig"))
+      @tunebooks.delete_for_owner(fiddler.id)
+      assert_nil @tunebooks.find_for_owner(fiddler.id)
+      assert_equal 0, Persistence::TuneRecord.count
+    end
+
     test "deletes a Musician along with their Tunebook and Tunes" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "bodhran", credentials: "digest"))
-      tunebook_repo.add_tune(saved.tunebook.id, Music::Tune.new(title: "The Morrison's Jig"))
+      tunebook_id = tunebook_for(saved).id
+      tunebook_repo.add_tune(tunebook_id, Music::Tune.new(title: "The Morrison's Jig"))
 
       @musician_repo.delete(saved.id)
 
       assert_nil @musician_repo.find_by_id(saved.id)
       assert_not @musician_repo.exists_with_username?("bodhran")
-      assert_nil tunebook_repo.find_by_id(saved.tunebook.id)
+      assert_nil tunebook_repo.find_by_id(tunebook_id)
     end
 
     test "records Last Practised and Confidence for a Tune in a Tunebook" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
-      tune = tunebook_repo.add_tune(saved.tunebook.id, Music::Tune.new(title: "The Kesh Jig"))
+      tune = tunebook_repo.add_tune(tunebook_for(saved).id, Music::Tune.new(title: "The Kesh Jig"))
 
       updated = tunebook_repo.record_practice(
-        saved.tunebook.id,
+        tunebook_for(saved).id,
         tune.id,
         last_practised: "2026-12-10T09:30:00Z",
         confidence: 3
@@ -206,7 +227,7 @@ module Persistence
       assert_equal "2026-12-10T09:30:00Z", updated.last_practised
       assert_equal 3, updated.confidence
 
-      reloaded = tunebook_repo.find_by_id(saved.tunebook.id).tunes.first
+      reloaded = tunebook_repo.find_by_id(tunebook_for(saved).id).tunes.first
       assert_equal "2026-12-10T09:30:00Z", reloaded.last_practised
       assert_equal 3, reloaded.confidence
     end
@@ -214,7 +235,7 @@ module Persistence
     test "sorts Tunebook Tunes by last_practised, title, length, and confidence and paginates at 100 per page" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "sorter", credentials: "digest"))
-      tb_id = saved.tunebook.id
+      tb_id = tunebook_for(saved).id
 
       tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Zebra Reel", length: 64, last_practised: "2026-12-09T10:00:00Z", confidence: 3))
       tunebook_repo.add_tune(tb_id, Music::Tune.new(title: "Apple Jig", length: 32, last_practised: "2026-12-01T10:00:00Z", confidence: 1))
@@ -254,25 +275,25 @@ module Persistence
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       m1 = @musician_repo.save(Authentication::Musician.new(username: "owner", credentials: "digest"))
       m2 = @musician_repo.save(Authentication::Musician.new(username: "other", credentials: "digest"))
-      tune = tunebook_repo.add_tune(m1.tunebook.id, Music::Tune.new(title: "The Kesh Jig", confidence: 2))
+      tune = tunebook_repo.add_tune(tunebook_for(m1).id, Music::Tune.new(title: "The Kesh Jig", confidence: 2))
 
-      refute tunebook_repo.remove_tune(m2.tunebook.id, tune.id)
-      assert_equal [ "The Kesh Jig" ], tunebook_repo.find_by_id(m1.tunebook.id).tunes.map(&:title)
+      refute tunebook_repo.remove_tune(tunebook_for(m2).id, tune.id)
+      assert_equal [ "The Kesh Jig" ], tunebook_repo.find_by_id(tunebook_for(m1).id).tunes.map(&:title)
 
-      assert tunebook_repo.remove_tune(m1.tunebook.id, tune.id)
-      assert_equal [], tunebook_repo.find_by_id(m1.tunebook.id).tunes
+      assert tunebook_repo.remove_tune(tunebook_for(m1).id, tune.id)
+      assert_equal [], tunebook_repo.find_by_id(tunebook_for(m1).id).tunes
     end
 
     test "updates a Tune's metadata and Dots while preserving Last Practised and Confidence" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "editor", credentials: "digest"))
       tune = tunebook_repo.add_tune(
-        saved.tunebook.id,
+        tunebook_for(saved).id,
         Music::Tune.new(title: "Old Title", last_practised: "2026-12-01T10:00:00Z", confidence: 2)
       )
 
       updated = tunebook_repo.update_tune(
-        saved.tunebook.id,
+        tunebook_for(saved).id,
         Music::Tune.new(
           id: tune.id,
           title: "New Title",

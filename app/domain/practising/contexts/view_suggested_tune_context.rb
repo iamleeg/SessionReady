@@ -44,8 +44,9 @@ module Practising
         end
       end
 
-      def initialize(sign_in_repository:, suggestion_history_repository:, rng: Random.new, clock: -> { Time.now })
+      def initialize(sign_in_repository:, tunebook_repository:, suggestion_history_repository:, rng: Random.new, clock: -> { Time.now })
         @sign_in_repository = sign_in_repository
+        @tunebook_repository = tunebook_repository
         @suggestion_history_repository = suggestion_history_repository
         @rng = rng
         @clock = clock
@@ -60,7 +61,7 @@ module Practising
           raise ContractError, "Precondition violated: SignIn.allInstances()->notEmpty() (Musician must be signed in)"
         end
 
-        tunebook = current_sign_in.musician.tunebook
+        tunebook = @tunebook_repository.owned_by(current_sign_in.musician)
         return Result.empty_tunebook if tunebook.empty?
 
         history = Practising::Roles::SuggestionHistory.new(
@@ -77,7 +78,7 @@ module Practising
         history.reset! if reset_needed
         history.record(selected_tune.id) unless selected_tune.id.nil?
 
-        suggestion = Practising::Suggestion.new(sign_in: current_sign_in, tune: selected_tune)
+        suggestion = Practising::Suggestion.new(sign_in: current_sign_in, tune: selected_tune, tunebook:)
         Result.success(suggestion: suggestion)
       end
     end

@@ -83,7 +83,7 @@ module Music
         effective_sort = TunebookSortField.valid?(sort_by) ? sort_by : TunebookSortField::DEFAULT
         effective_direction = SortDirection.valid?(direction) ? direction : SortDirection::DEFAULT
 
-        tunebook = current_sign_in.musician.tunebook
+        tunebook = @tunebook_repository.owned_by(current_sign_in.musician)
         page_result = @tunebook_repository.list_tunes(
           tunebook.id,
           sort_by: effective_sort,

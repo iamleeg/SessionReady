@@ -16,12 +16,15 @@
 
 module Music
   class Tunebook
-    attr_reader :id
+    # owner_id: the Authentication::Musician who owns this Tunebook (Tunebook.owner). Music depends on
+    # Authentication, never the reverse, so a Musician does not know their Tunebook.
+    attr_reader :id, :owner_id
 
-    def initialize(tunes: [], id: nil)
+    def initialize(tunes: [], id: nil, owner_id: nil)
       raise ContractError, "tunes must be an Array" unless tunes.is_a?(Array)
 
       @id = id
+      @owner_id = owner_id
       @tunes = tunes.dup.freeze
       check_invariants!
     end

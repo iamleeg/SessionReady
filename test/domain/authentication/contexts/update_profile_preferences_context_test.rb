@@ -47,7 +47,6 @@ module Authentication
             id: @musician.id,
             username: @musician.username,
             credentials: @musician.credentials,
-            tunebook: @musician.tunebook,
             dots_display_mode: mode
           )
         end

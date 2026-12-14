@@ -45,7 +45,6 @@ module Authentication
             id: @musician.id,
             username: @musician.username,
             credentials: @musician.credentials,
-            tunebook: @musician.tunebook,
             dots_display_mode: @musician.dots_display_mode,
             shortcuts_enabled: @musician.shortcuts_enabled?,
             **changes

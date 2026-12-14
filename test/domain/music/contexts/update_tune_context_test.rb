@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Music
   module Contexts
@@ -38,6 +39,8 @@ module Music
       end
 
       class InMemoryTunebookRepository < Music::Ports::TunebookRepository
+        include OwnedTunebooks
+
         attr_reader :updated
 
         def update_tune(tunebook_id, tune)
@@ -72,10 +75,11 @@ module Music
         )
         @tune_b = Music::Tune.new(id: 2, title: "Cooley's")
         @tunebook = Music::Tunebook.new(id: 5, tunes: [ @tune_a, @tune_b ])
-        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: @tunebook)
+        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
         @sign_in = Authentication::SignIn.new(id: 10, musician: @musician)
         @sign_in_repo = InMemorySignInRepository.new(@sign_in)
         @tunebook_repo = InMemoryTunebookRepository.new
+        @tunebook = @tunebook_repo.own(@musician, @tunebook)
         @noop_parser = FakeAbcParser.new(Music::Ports::AbcParser::ParseResult.failure(error_code: "unused", error_message: "unused"))
       end
 

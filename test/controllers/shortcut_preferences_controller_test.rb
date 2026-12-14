@@ -106,7 +106,7 @@ class ShortcutPreferencesControllerTest < ActionDispatch::IntegrationTest
   def add_tunes
     [ "The Kesh Jig", "Cooley's" ].map do |title|
       Web::Container.tunebook_repository.add_tune(
-        musician.tunebook.id, Music::Tune.new(title: title, dots: "G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|")
+        Web::Container.tunebook_repository.owned_by(musician).id, Music::Tune.new(title: title, dots: "G3 GAB|ABA ABd|edd gdd|edB dBA|G3 GAB|")
       )
     end
   end

@@ -32,10 +32,11 @@ module Authentication
         end
       end
 
-      def initialize(sign_in_repository:, musician_repository:, tunebook_repository: nil)
+      def initialize(sign_in_repository:, musician_repository:, account_holdings:, unit_of_work:)
         @sign_in_repository = sign_in_repository
         @musician_repository = musician_repository
-        @tunebook_repository = tunebook_repository
+        @account_holdings = account_holdings
+        @unit_of_work = unit_of_work
       end
 
       def call
@@ -47,7 +48,8 @@ module Authentication
         account_owner = Authentication::Roles::AccountOwner.new(
           current_sign_in.musician,
           musician_repository: @musician_repository,
-          tunebook_repository: @tunebook_repository
+          account_holdings: @account_holdings,
+          unit_of_work: @unit_of_work
         )
         active_sign_in = Authentication::Roles::ActiveSignIn.new(
           current_sign_in,

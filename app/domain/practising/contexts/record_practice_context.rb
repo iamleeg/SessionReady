@@ -56,7 +56,7 @@ module Practising
           raise ContractError, "Precondition violated: Practising::Suggestion.allInstances()->notEmpty() (Tune must be currently suggested)"
         end
 
-        tunebook = current_sign_in.musician.tunebook
+        tunebook = @tunebook_repository.owned_by(current_sign_in.musician)
         tune = tunebook.tunes.find { |t| t.id == tune_id }
         unless tune
           raise ContractError, "Precondition violated: suggested Tune must belong to the Musician's Tunebook"

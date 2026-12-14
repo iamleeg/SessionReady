@@ -30,7 +30,7 @@ class ProfilesAndDotsControllerTest < ActionDispatch::IntegrationTest
     }
     musician = Web::Container.musician_repository.find_by_username(username)
     tune = Web::Container.tunebook_repository.add_tune(
-      musician.tunebook.id,
+      Web::Container.tunebook_repository.owned_by(musician).id,
       Music::Tune.new(
         title: "The Kesh Jig",
         key_tonic: "G",

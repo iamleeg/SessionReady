@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Practising
   module Contexts
@@ -56,10 +57,12 @@ module Practising
       end
 
       setup do
+        @tunebook_repo = OwnedTunebookRepository.new
         @tune_a = Music::Tune.new(id: 1, title: "The Kesh Jig", last_practised: "2026-12-01T10:00:00Z", confidence: 2)
         @tune_b = Music::Tune.new(id: 2, title: "Cooley's")
         @tunebook = Music::Tunebook.new(id: 3, tunes: [ @tune_a, @tune_b ])
-        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: @tunebook)
+        @musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
+        @tunebook_repo.own(@musician, @tunebook)
         @sign_in = Authentication::SignIn.new(id: 10, musician: @musician)
         @sign_in_repo = InMemorySignInRepository.new(@sign_in)
         @history_repo = InMemorySuggestionHistoryRepository.new(10 => [ 1 ])
@@ -68,6 +71,7 @@ module Practising
       test "enforces precondition that Musician must be signed in" do
         context = SkipSuggestedTuneContext.new(
           sign_in_repository: InMemorySignInRepository.new(nil),
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo
         )
 
@@ -76,10 +80,12 @@ module Practising
 
       test "enforces UC07 OCL precondition that Tunebook must contain more than one Tune" do
         single_tunebook = Music::Tunebook.new(id: 3, tunes: [ @tune_a ])
-        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash", tunebook: single_tunebook)
+        musician = Authentication::Musician.new(id: 1, username: "fiddler", credentials: "hash")
+        @tunebook_repo.own(musician, single_tunebook)
         sign_in_repo = InMemorySignInRepository.new(Authentication::SignIn.new(id: 10, musician: musician))
         context = SkipSuggestedTuneContext.new(
           sign_in_repository: sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo
         )
 
@@ -89,6 +95,7 @@ module Practising
       test "enforces UC07 OCL precondition that Tune must have been suggested in the current SignIn" do
         context = SkipSuggestedTuneContext.new(
           sign_in_repository: @sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: InMemorySuggestionHistoryRepository.new
         )
 
@@ -98,6 +105,7 @@ module Practising
       test "basic flow succeeds without modifying the skipped Tune and keeps it in SuggestionHistory" do
         context = SkipSuggestedTuneContext.new(
           sign_in_repository: @sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo
         )
 

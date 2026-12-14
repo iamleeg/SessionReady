@@ -48,5 +48,5 @@ Then("my Tunebook should not include {string}") do |title|
   assert_not page.has_selector?("[data-testid='tunebook-tune']", text: title),
              "Expected Tunebook NOT to include '#{title}'"
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  assert_not_includes musician.tunebook.tunes.map(&:title), title
+  assert_not_includes Web::Container.tunebook_repository.owned_by(musician).tunes.map(&:title), title
 end

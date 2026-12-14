@@ -20,18 +20,25 @@ module Authentication
   module Roles
     # DCI Role played by Authentication::Musician during UC01 (Register).
     class Registrant < SimpleDelegator
-      def initialize(musician, musician_repository:, sign_in_repository:)
+      def initialize(musician, musician_repository:, sign_in_repository:, account_holdings:, unit_of_work:)
         super(musician)
         @musician_repository = musician_repository
         @sign_in_repository = sign_in_repository
+        @account_holdings = account_holdings
+        @unit_of_work = unit_of_work
       end
 
       # Enforces UC01 OCL postcondition:
       #   SignIn.allInstances()->exists(s |
-      #     s.oclIsNew() and s.musician.oclIsNew() and s.musician.tunebook.tunes->isEmpty())
+      #     s.oclIsNew() and s.musician.oclIsNew() and
+      #     Music::Tunebook.allInstances()->any(t | t.owner = s.musician).tunes->isEmpty())
+      # The empty Tunebook is the AccountHoldings' postcondition: Authentication cannot see Tunebooks.
       #   Authentication::Musician.allInstances()->forAll(m | m.oclIsNew() implies m.shortcutsEnabled)
       def register
-        saved_musician = @musician_repository.save(__getobj__)
+        # The new Musician and their Tunebook exist together or not at all.
+        saved_musician = @unit_of_work.within do
+          @musician_repository.save(__getobj__).tap { |musician| @account_holdings.provision_for(musician) }
+        end
         sign_in = Authentication::SignIn.new(musician: saved_musician)
         saved_sign_in = @sign_in_repository.save(sign_in)
 
@@ -49,10 +56,6 @@ module Authentication
         musician = sign_in.musician
         unless musician.is_a?(Authentication::Musician) && !musician.id.nil? && musician.username == expected_username
           raise ContractError, "Postcondition violated: SignIn must reference the newly created Musician"
-        end
-
-        unless musician.tunebook.is_a?(Music::Tunebook) && musician.tunebook.empty?
-          raise ContractError, "Postcondition violated: newly created Musician must have an empty Tunebook"
         end
 
         unless musician.shortcuts_enabled?

@@ -18,7 +18,7 @@ Given("my Tunebook contains {string} in {string} {string}, type {string}, time s
   musician = Web::Container.musician_repository.find_by_username("fiddler")
   assert_not_nil musician, "Expected Musician 'fiddler' to exist"
   Web::Container.tunebook_repository.add_tune(
-    musician.tunebook.id,
+    Web::Container.tunebook_repository.owned_by(musician).id,
     Music::Tune.new(
       title: title,
       key_tonic: tonic,

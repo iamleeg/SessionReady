@@ -160,7 +160,7 @@ end
 
 Then("{string} should still have Dots {string}") do |title, expected_dots|
   musician = Web::Container.musician_repository.find_by_username("fiddler")
-  tune = musician.tunebook.tunes.find { |t| t.title == title }
+  tune = Web::Container.tunebook_repository.owned_by(musician).tunes.find { |t| t.title == title }
   assert_not_nil tune
   assert_equal expected_dots, tune.dots
 end

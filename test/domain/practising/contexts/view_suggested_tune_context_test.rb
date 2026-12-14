@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 require "test_helper"
+require "support/owned_tunebooks"
 
 module Practising
   module Contexts
@@ -58,6 +59,7 @@ module Practising
       end
 
       setup do
+        @tunebook_repo = OwnedTunebookRepository.new
         @history_repo = InMemorySuggestionHistoryRepository.new
         @clock = -> { Time.utc(2026, 12, 9, 12, 0, 0) }
       end
@@ -66,6 +68,7 @@ module Practising
         sign_in_repo = InMemorySignInRepository.new(nil)
         context = ViewSuggestedTuneContext.new(
           sign_in_repository: sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo,
           clock: @clock
         )
@@ -77,12 +80,13 @@ module Practising
         musician = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hash",
-          tunebook: Music::Tunebook.new(id: 1, tunes: [])
+          credentials: "hash"
         )
+        @tunebook_repo.own(musician, Music::Tunebook.new(id: 1, tunes: []))
         sign_in_repo = InMemorySignInRepository.new(Authentication::SignIn.new(id: 10, musician: musician))
         context = ViewSuggestedTuneContext.new(
           sign_in_repository: sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo,
           clock: @clock
         )
@@ -100,13 +104,14 @@ module Practising
         musician = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hash",
-          tunebook: Music::Tunebook.new(id: 1, tunes: [ tune ])
+          credentials: "hash"
         )
+        @tunebook_repo.own(musician, Music::Tunebook.new(id: 1, tunes: [ tune ]))
         sign_in = Authentication::SignIn.new(id: 10, musician: musician)
         sign_in_repo = InMemorySignInRepository.new(sign_in)
         context = ViewSuggestedTuneContext.new(
           sign_in_repository: sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo,
           rng: Random.new(1),
           clock: @clock
@@ -129,12 +134,13 @@ module Practising
         musician = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hash",
-          tunebook: Music::Tunebook.new(id: 1, tunes: tunes)
+          credentials: "hash"
         )
+        @tunebook_repo.own(musician, Music::Tunebook.new(id: 1, tunes: tunes))
         sign_in_repo = InMemorySignInRepository.new(Authentication::SignIn.new(id: 10, musician: musician))
         context = ViewSuggestedTuneContext.new(
           sign_in_repository: sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo,
           rng: Random.new(99),
           clock: @clock
@@ -157,12 +163,13 @@ module Practising
         musician = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hash",
-          tunebook: Music::Tunebook.new(id: 1, tunes: tunes)
+          credentials: "hash"
         )
+        @tunebook_repo.own(musician, Music::Tunebook.new(id: 1, tunes: tunes))
         sign_in_repo = InMemorySignInRepository.new(Authentication::SignIn.new(id: 10, musician: musician))
         context = ViewSuggestedTuneContext.new(
           sign_in_repository: sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo,
           rng: Random.new(42),
           clock: @clock
@@ -179,12 +186,13 @@ module Practising
         musician = Authentication::Musician.new(
           id: 1,
           username: "fiddler",
-          credentials: "hash",
-          tunebook: Music::Tunebook.new(id: 1, tunes: [ only_tune ])
+          credentials: "hash"
         )
+        @tunebook_repo.own(musician, Music::Tunebook.new(id: 1, tunes: [ only_tune ]))
         sign_in_repo = InMemorySignInRepository.new(Authentication::SignIn.new(id: 10, musician: musician))
         context = ViewSuggestedTuneContext.new(
           sign_in_repository: sign_in_repo,
+          tunebook_repository: @tunebook_repo,
           suggestion_history_repository: @history_repo,
           rng: Random.new(42),
           clock: @clock

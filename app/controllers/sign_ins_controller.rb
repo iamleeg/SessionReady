@@ -39,11 +39,7 @@ class SignInsController < ApplicationController
     )
 
     if result.success?
-      if result.next_action == :show_suggestion
-        redirect_to suggestion_path
-      else
-        redirect_to tunebook_path
-      end
+      redirect_to landing_path(result.musician)
     else
       @username = params[:username]
       @error_message = result.error_message

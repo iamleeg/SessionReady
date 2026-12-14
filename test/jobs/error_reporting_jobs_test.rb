@@ -28,6 +28,7 @@ class ErrorReportingJobsTest < ActiveJob::TestCase
     musician = Web::Container.musician_repository.save(
       Authentication::Musician.new(username: "jobber", credentials: "digest")
     )
+    Music::TunebookHoldings.new(tunebook_repository: Web::Container.tunebook_repository).provision_for(musician)
 
     error = failing(Web::Container.the_session_cache_store, :find_tune, Boom.new("cache unreadable")) do
       assert_raises(Boom) do

@@ -41,7 +41,7 @@ class TunesController < ApplicationController
 
   def edit
     tune_id = Integer(params[:id], 10)
-    @tune = current_musician.tunebook.tunes.find { |t| t.id == tune_id }
+    @tune = current_tunebook.tunes.find { |t| t.id == tune_id }
     unless @tune
       redirect_to tunebook_path
       return
@@ -54,7 +54,7 @@ class TunesController < ApplicationController
 
   def update
     tune_id = Integer(params[:id], 10)
-    @tune = current_musician.tunebook.tunes.find { |t| t.id == tune_id }
+    @tune = current_tunebook.tunes.find { |t| t.id == tune_id }
     unless @tune
       redirect_to tunebook_path
       return
