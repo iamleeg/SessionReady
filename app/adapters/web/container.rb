@@ -25,6 +25,7 @@ module Web
     cattr_reader :abc_parser, default: Abc::SubprocessAbcParser.new
     cattr_reader :the_session_cache_store, default: TheSession::LocalCacheStore.new
     cattr_reader :error_log, default: Persistence::ActiveRecordErrorLog.new
+    cattr_reader :cache_lookup_log, default: Persistence::ActiveRecordCacheLookupLog.new
     # Counts recent sign-in attempts from each source (UC02 R1). Must be shared by every web process,
     # so it is the Rails cache unless the environment names a store of its own.
     cattr_reader :sign_in_attempt_store,
@@ -90,6 +91,10 @@ module Web
 
     def view_error_reports
       Administration::Contexts::ViewErrorReportsContext.new(sign_in_repository:, error_log:)
+    end
+
+    def view_thesession_cache_performance
+      Administration::Contexts::ViewTheSessionCachePerformanceContext.new(sign_in_repository:, cache_lookup_log:)
     end
 
     def view_musician_count

@@ -39,6 +39,7 @@ module Administration
       uc16_change_shortcut_preference
       uc17_view_musician_count
       uc18_view_error_reports
+      uc19_view_thesession_cache_performance
       unattributed
     ].freeze
 

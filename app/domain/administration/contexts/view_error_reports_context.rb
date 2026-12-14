@@ -22,6 +22,8 @@ module Administration
       # «useCaseRealization»: Errors escaping this context are counted against UC18 (UC18 R2).
       USE_CASE = "UC18"
 
+      include SignedInAdministrator
+
       def initialize(sign_in_repository:, error_log:)
         @sign_in_repository = sign_in_repository
         @error_log = error_log
@@ -29,19 +31,19 @@ module Administration
 
       #   post: result = self.errorLog.weeklyHistogram(now)
       def overview(now:)
-        require_administrator!
+        signed_in_administrator
         @error_log.weekly_histogram(now:)
       end
 
       #   post: result = self.errorLog.summaries()
       def use_case_summaries
-        require_administrator!
+        signed_in_administrator
         @error_log.summaries
       end
 
       #   post: result = self.errorLog.recentReports(origin, now)
       def recent_reports(origin:, now:)
-        require_administrator!
+        signed_in_administrator
         raise ContractError, "Precondition violated: origin is an ErrorOrigin" unless ErrorOrigin.valid?(origin)
 
         @error_log.recent_reports(origin:, now:)
@@ -49,22 +51,8 @@ module Administration
 
       #   post: result = self.errorLog.reportNumbered(number)
       def report(number:)
-        require_administrator!
+        signed_in_administrator
         @error_log.report_numbered(number)
-      end
-
-      private
-
-      # pre: self.administrator.oclAsType(Authentication::Musician).isAdministrator and
-      #      self.administrator.oclAsType(Authentication::Musician).signIns->notEmpty()
-      def require_administrator!
-        current_sign_in = @sign_in_repository.current
-        unless current_sign_in.is_a?(Authentication::SignIn) && !current_sign_in.id.nil?
-          raise ContractError, "Precondition violated: administrator.signIns->notEmpty() (Administrator must be signed in)"
-        end
-        return if current_sign_in.musician.administrator?
-
-        raise ContractError, "Precondition violated: administrator.isAdministrator"
       end
     end
   end

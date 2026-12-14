@@ -18,7 +18,8 @@ avoidable load on thesession.org.
 2. The system shows a histogram of lookups, with one bar for each week (Sunday
    to Saturday), oldest week first and ending with the current week. Each bar
    shows the number of Cache Hits and Cache Misses in that week, and the
-   proportion of that week's lookups that were Cache Hits.
+   proportion of that week's lookups that were Cache Hits, as a whole
+   percentage.
 3. The system shows the totals of Cache Hits and Cache Misses over the same
    weeks, and the overall proportion of lookups that were Cache Hits.
 
@@ -26,7 +27,7 @@ avoidable load on thesession.org.
 - **A1 — No lookups** (at step 2): if the system has never looked up a Tune
   from thesession.org, it shows a histogram with a single empty bar for the
   current week, tells the Administrator that there are no lookups to report,
-  and shows no proportion.
+  and shows no proportion. The use case ends: there are no totals to show.
 - **A2 — No lookups in a week** (at step 2): a week in which the system looked
   up no Tune shows zero Cache Hits and zero Cache Misses, and no proportion.
 
@@ -48,6 +49,9 @@ avoidable load on thesession.org.
 - **R6** — The histogram has a bar for every week from the week of the first
   recorded lookup to the current week, including weeks with no lookups.
 - **R7** — Looking at cache performance does not itself change the counts.
+- **R8** — If the system cannot count a lookup, the lookup itself still
+  succeeds or fails as it would have; that lookup goes uncounted, and it is not
+  an Error (UC18).
 
 ## Postconditions
 - The Administrator knows, for each week, how often lookups of thesession.org

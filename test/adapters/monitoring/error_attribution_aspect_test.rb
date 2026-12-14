@@ -124,7 +124,7 @@ module Monitoring
         assert context.instance_variable_defined?(ErrorAttributionAspect::WOVEN), "#{context} was not woven"
         assert Administration::ErrorOrigin.for_use_case(context::USE_CASE)
       end
-      assert_equal 18, realizing.map { |c| c::USE_CASE }.uniq.size
+      assert_equal 19, realizing.map { |c| c::USE_CASE }.uniq.size
     end
 
     test "a real context tags an Error that escapes it" do

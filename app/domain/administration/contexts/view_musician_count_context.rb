@@ -22,6 +22,8 @@ module Administration
       # «useCaseRealization»: Errors escaping this context are counted against UC17 (UC18 R2).
       USE_CASE = "UC17"
 
+      include SignedInAdministrator
+
       Result = Data.define(:musician_count)
 
       def initialize(sign_in_repository:, musician_repository:)
@@ -29,21 +31,9 @@ module Administration
         @musician_repository = musician_repository
       end
 
-      # Enforces the OCL precondition of ViewMusicianCountContext::call:
-      #   self.administrator.oclAsType(Authentication::Musician).isAdministrator and
-      #   self.administrator.oclAsType(Authentication::Musician).signIns->notEmpty()
+      # pre: as SignedInAdministrator
       def call
-        current_sign_in = @sign_in_repository.current
-        unless current_sign_in.is_a?(Authentication::SignIn) && !current_sign_in.id.nil?
-          raise ContractError, "Precondition violated: administrator.signIns->notEmpty() (Administrator must be signed in)"
-        end
-
-        musician = current_sign_in.musician
-        unless musician.administrator?
-          raise ContractError, "Precondition violated: administrator.isAdministrator"
-        end
-
-        administrator = Roles::Administrator.new(musician, musician_repository: @musician_repository)
+        administrator = Roles::Administrator.new(signed_in_administrator, musician_repository: @musician_repository)
         Result.new(musician_count: administrator.registered_musician_count)
       end
     end

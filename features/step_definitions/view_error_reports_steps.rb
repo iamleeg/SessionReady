@@ -41,13 +41,16 @@ end
 
 MUSICIAN_PASSWORD = "secret123"
 
+# Each Musician has their own browser session, and signs in the first time they act in a scenario.
 def as_musician(username)
-  Capybara.using_session(:musician) do
+  Capybara.using_session("musician #{username}") do
     visit root_path
-    click_link "Log In"
-    fill_in "Username", with: username
-    fill_in "Password", with: MUSICIAN_PASSWORD
-    click_button "Log In"
+    if page.has_link?("Log In", wait: 0)
+      click_link "Log In"
+      fill_in "Username", with: username
+      fill_in "Password", with: MUSICIAN_PASSWORD
+      click_button "Log In"
+    end
     yield
   end
 end
@@ -170,7 +173,7 @@ end
 
 # --- The Administrator -------------------------------------------------------------------------------
 
-ALL_ORIGINS = (1..18).map { |n| format("UC%02d", n) } + [ "Unattributed" ]
+ALL_ORIGINS = (1..19).map { |n| format("UC%02d", n) } + [ "Unattributed" ]
 
 def use_case_row(use_case)
   find("[data-testid='use-case-errors'][data-use-case='#{use_case}']")

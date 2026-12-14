@@ -63,20 +63,15 @@ module Administration
       #   post: result->isUnique(w | w.weekStart) and
       #         result->forAll(w | w.weekStart = self.weekStartOf(now) or result->exists(v | v.weekStart = w.weekStart + 604800))
       def weekly_histogram(now:)
-        current_week = Week.start_of(now)
         all_tallies = tallies
-        if all_tallies.any? { |t| t.week_start > current_week }
+        if all_tallies.any? { |t| t.week_start > Week.start_of(now) }
           raise ContractError, "Precondition violated: self.tallies->forAll(t | t.weekStart <= self.weekStartOf(now))"
         end
 
         counts = all_tallies.group_by(&:week_start).transform_values { |ts| ts.sum(&:count) }
-        week = all_tallies.map(&:week_start).min || current_week
-        histogram = []
-        while week <= current_week
-          histogram << WeeklyErrorCount.new(week_start: week, error_count: counts.fetch(week, 0))
-          week += Week::LENGTH
+        Week.through(now, all_tallies.map(&:week_start)).map do |week|
+          WeeklyErrorCount.new(week_start: week, error_count: counts.fetch(week, 0))
         end
-        histogram
       end
 
       # One summary for every ErrorOrigin, in the order of the use cases.

@@ -10,7 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_180000) do
+  create_table "cache_lookup_tallies", force: :cascade do |t|
+    t.datetime "week_start", null: false
+    t.integer "hits", default: 0, null: false
+    t.integer "misses", default: 0, null: false
+    t.index ["week_start"], name: "index_cache_lookup_tallies_on_week_start", unique: true
+  end
+
   create_table "error_reports", force: :cascade do |t|
     t.string "origin", null: false
     t.string "step_use_case"

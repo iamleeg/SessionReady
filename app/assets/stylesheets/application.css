@@ -247,3 +247,11 @@ html:has(.dock) { scroll-padding-bottom: 8rem; }
   html:has(.dock) { scroll-padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tune-dots-popover { transition: none; } }
+
+/* UC19: thesession.org cache performance */
+.lookup-histogram { width: 100%; border-collapse: collapse; }
+.lookup-histogram th, .lookup-histogram td { padding: 0.25rem 0.5rem; text-align: left; }
+.lookup-histogram meter { width: 60%; height: 1.25rem; vertical-align: middle; }
+.lookup-count { font-variant-numeric: tabular-nums; }
+.lookup-totals { display: grid; grid-template-columns: max-content max-content; gap: 0.25rem 1rem; }
+.lookup-totals dd { margin: 0; font-variant-numeric: tabular-nums; }

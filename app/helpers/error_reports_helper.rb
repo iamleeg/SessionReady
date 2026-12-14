@@ -34,7 +34,8 @@ module ErrorReportsHelper
     "UC15" => "Log Out",
     "UC16" => "Change Shortcut Preference",
     "UC17" => "View Musician Count",
-    "UC18" => "View Error Reports"
+    "UC18" => "View Error Reports",
+    "UC19" => "View thesession.org Cache Performance"
   }.freeze
   UNATTRIBUTED_PARAM = "Unattributed"
 

@@ -45,5 +45,7 @@ Rails.application.routes.draw do
     # UC18: :id is the use case, as "UC09" or "Unattributed"; an Error Report is found by its number.
     resources :errors, only: %i[index show], controller: "error_overviews"
     resources :error_reports, only: %i[show]
+    # UC19.
+    resource :cache_performance, only: %i[show]
   end
 end

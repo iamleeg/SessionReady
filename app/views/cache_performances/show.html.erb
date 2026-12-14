@@ -1,0 +1,71 @@
+<%#
+  SessionReady: keep up regular practice on the tunes you play in sessions.
+  Copyright (C) 2026 Graham Lee
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU Affero General Public License for more details.
+
+  You should have received a copy of the GNU Affero General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+%>
+<% content_for :title, "thesession.org Cache" %>
+<% content_for :description, "How often Tunes come from SessionReady's copy of thesession.org's data." %>
+
+<h1>thesession.org Cache</h1>
+<p>A Cache Hit is a Tune found in SessionReady's local copy of thesession.org's data; a Cache Miss is a Tune that had to be fetched from thesession.org itself.</p>
+
+<section aria-labelledby="histogram-heading">
+  <h2 id="histogram-heading">Lookups each week</h2>
+  <p class="muted">Weeks start at 00:00 UTC on Sunday. The last week is the current one, so far.</p>
+  <% if @no_lookups %>
+    <p data-testid="no-lookups">There are no lookups to report.</p>
+  <% end %>
+  <% busiest = [ @histogram.map { |week| week.hits + week.misses }.max, 1 ].max %>
+  <table class="lookup-histogram" data-testid="lookup-histogram">
+    <thead>
+      <tr>
+        <th scope="col">Week of</th>
+        <th scope="col">Cache Hits</th>
+        <th scope="col">Cache Misses</th>
+        <th scope="col">Hits</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @histogram.each do |week| %>
+        <% label = error_week(week.week_start) %>
+        <tr data-testid="lookup-week" data-week-start="<%= label %>">
+          <th scope="row"><%= label %></th>
+          <td>
+            <meter min="0" max="<%= busiest %>" value="<%= week.hits %>" aria-label="Cache Hits in the week of <%= label %>"></meter>
+            <span class="lookup-count" data-testid="lookup-week-hits"><%= week.hits %></span>
+          </td>
+          <td>
+            <meter min="0" max="<%= busiest %>" value="<%= week.misses %>" aria-label="Cache Misses in the week of <%= label %>"></meter>
+            <span class="lookup-count" data-testid="lookup-week-misses"><%= week.misses %></span>
+          </td>
+          <td class="lookup-count" data-testid="lookup-week-hit-proportion"><%= hit_percentage(week.hit_proportion) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
+
+<% unless @no_lookups %>
+  <section aria-labelledby="totals-heading" data-testid="lookup-totals">
+    <h2 id="totals-heading">In total</h2>
+    <dl class="lookup-totals">
+      <dt>Cache Hits</dt><dd data-testid="lookup-total-hits"><%= @totals.hits %></dd>
+      <dt>Cache Misses</dt><dd data-testid="lookup-total-misses"><%= @totals.misses %></dd>
+      <dt>Hits</dt><dd data-testid="lookup-total-hit-proportion"><%= hit_percentage(@totals.hit_proportion) %></dd>
+    </dl>
+  </section>
+<% end %>
+
+<p><%= link_to "Back to Administration", administration_path %></p>
