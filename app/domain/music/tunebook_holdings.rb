@@ -25,6 +25,10 @@ module Music
     #   pre:  musician.tunebook.oclIsUndefined()
     #   post: not musician.tunebook.oclIsUndefined() and musician.tunebook.tunes->isEmpty()
     def provision_for(musician)
+      if @tunebook_repository.find_for_owner(musician.id)
+        raise ContractError, "Precondition violated: musician.tunebook.oclIsUndefined()"
+      end
+
       tunebook = @tunebook_repository.create_for_owner(musician.id)
       unless tunebook.is_a?(Tunebook) && tunebook.owner_id == musician.id && tunebook.empty?
         raise ContractError, "Postcondition violated: the newly registered Musician owns an empty Tunebook"

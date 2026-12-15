@@ -50,12 +50,8 @@ module Persistence
       Authentication::SignIn.new(id: record.id, musician: musician)
     end
 
-    def delete(id = nil)
-      if id.nil?
-        SignInRecord.delete_all
-      else
-        SignInRecord.where(id: id).delete_all
-      end
+    def delete(id)
+      SignInRecord.where(id: id).delete_all
     end
 
     def delete_others(sign_in)

@@ -34,6 +34,7 @@ module Authentication
       #     not s.musician.tunebook.oclIsUndefined() and s.musician.tunebook.tunes->isEmpty())
       # The empty Tunebook is the AccountHoldings' postcondition: Authentication cannot see Tunebooks.
       #   Authentication::Musician.allInstances()->forAll(m | m.oclIsNew() implies m.shortcutsEnabled)
+      #   Authentication::Musician.allInstances()->forAll(m | m.oclIsNew() implies not m.isAdministrator)
       def register
         # The new Musician and their Tunebook exist together or not at all.
         saved_musician = @unit_of_work.within do
@@ -60,6 +61,10 @@ module Authentication
 
         unless musician.shortcuts_enabled?
           raise ContractError, "Postcondition violated: newly created Musician must have Shortcuts enabled"
+        end
+
+        if musician.administrator?
+          raise ContractError, "Postcondition violated: newly created Musician must not be an Administrator"
         end
       end
     end

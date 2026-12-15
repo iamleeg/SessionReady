@@ -30,13 +30,16 @@ module Authentication
       # Collaborates with ActiveSignIn role and enforces Musician::deleteAccount OCL postconditions:
       #   Authentication::Musician.allInstances()->excludes(self) and
       #   SignIn.allInstances()->forAll(s | s.musician <> self)
+      # That includes their SignIns on other devices. The current one ends last, once the account has gone,
+      # so that a failure part-way leaves the Musician signed in.
       # Discarding the Musician's Tunebook is the AccountHoldings' postcondition (UC12).
       def delete_own_account(active_sign_in:)
         musician_id = id
         owner_username = username
 
-        # The Musician and their Tunebook go together or not at all.
+        # The Musician, their other SignIns and their Tunebook go together or not at all.
         @unit_of_work.within do
+          active_sign_in.terminate_others
           @account_holdings.release_for(__getobj__)
           @musician_repository.delete(musician_id)
         end

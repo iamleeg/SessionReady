@@ -76,8 +76,8 @@ module Authentication
           @records.values.last
         end
 
-        def delete(id = nil)
-          id.nil? ? @records.clear : @records.delete(id)
+        def delete(id)
+          @records.delete(id)
         end
 
         def count
@@ -192,6 +192,29 @@ module Authentication
         assert_raises(Authentication::ContractError) do
           context.call(username: "fiddler", credentials: "secret123", credentials_confirmation: "secret123")
         end
+      end
+
+      test "enforces OCL postcondition contract when a broken repository makes a new Musician an Administrator" do
+        broken_musician_repo = Class.new(InMemoryMusicianRepository) do
+          def save(musician)
+            Authentication::Musician.new(
+              id: 99, username: musician.username, credentials: musician.credentials, administrator: true
+            )
+          end
+        end.new
+
+        context = Authentication::Contexts::RegisterMusicianContext.new(
+          musician_repository: broken_musician_repo,
+          sign_in_repository: @sign_in_repo,
+          credential_manager: @credential_manager,
+          account_holdings: Music::TunebookHoldings.new(tunebook_repository: @tunebooks),
+          unit_of_work: @unit_of_work
+        )
+
+        error = assert_raises(Authentication::ContractError) do
+          context.call(username: "fiddler", credentials: "secret123", credentials_confirmation: "secret123")
+        end
+        assert_match(/Administrator/, error.message)
       end
 
       test "enforces the AccountHoldings postcondition when a broken Tunebook repository provisions a non-empty Tunebook" do

@@ -24,19 +24,11 @@ class AccountUnitOfWorkTest < ActiveSupport::TestCase
 
   class Boom < StandardError; end
 
-  class SignIns < Authentication::Ports::SignInRepository
-    attr_reader :current
-
-    def save(sign_in) = @current = Authentication::SignIn.new(id: 1, musician: sign_in.musician)
-    def delete(_id = nil) = @current = nil
-    def find_by_id(_id) = @current
-  end
-
   setup do
     @tunebooks = Web::Container.tunebook_repository
     @musicians = Web::Container.musician_repository
     @holdings = Music::TunebookHoldings.new(tunebook_repository: @tunebooks)
-    @sign_ins = SignIns.new
+    @sign_ins = Web::Container.new(session: {}).sign_in_repository
   end
 
   def register
@@ -45,6 +37,17 @@ class AccountUnitOfWorkTest < ActiveSupport::TestCase
       credential_manager: Web::Container.credential_manager, account_holdings: @holdings,
       unit_of_work: Web::Container.unit_of_work
     ).call(username: "fiddler", credentials: "secret123", credentials_confirmation: "secret123")
+  end
+
+  def delete_account
+    Authentication::Contexts::DeleteAccountContext.new(
+      sign_in_repository: @sign_ins, musician_repository: @musicians, account_holdings: @holdings,
+      unit_of_work: Web::Container.unit_of_work
+    ).call
+  end
+
+  def sign_in_elsewhere(musician)
+    Web::Container.new(session: {}).sign_in_repository.save(Authentication::SignIn.new(musician:))
   end
 
   test "registering creates the Musician and their empty Tunebook together" do
@@ -62,19 +65,32 @@ class AccountUnitOfWorkTest < ActiveSupport::TestCase
     assert_equal 0, Persistence::TunebookRecord.count
   end
 
-  test "if the Musician cannot be deleted, their Tunebook is kept" do
+  test "deleting an account ends the Musician's SignIns on every device, and nobody else's" do
     musician = register.musician
+    sign_in_elsewhere(musician)
+    piper = @musicians.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+    unrelated = sign_in_elsewhere(piper)
+
+    delete_account
+
+    assert_equal [ unrelated.id ], Persistence::SignInRecord.pluck(:id)
+    assert_nil @sign_ins.current
+    assert_not @musicians.exists_with_username?("fiddler")
+    assert_equal 0, Persistence::TunebookRecord.count
+  end
+
+  test "if the Musician cannot be deleted, their Tunebook and every SignIn are kept" do
+    musician = register.musician
+    sign_in_elsewhere(musician)
     @tunebooks.add_tune(@tunebooks.owned_by(musician).id, Music::Tune.new(title: "The Kesh Jig"))
-    delete = Authentication::Contexts::DeleteAccountContext.new(
-      sign_in_repository: @sign_ins, musician_repository: @musicians, account_holdings: @holdings,
-      unit_of_work: Web::Container.unit_of_work
-    )
 
     failing(@musicians, :delete, Boom.new("musician store unwritable")) do
-      assert_raises(Boom) { delete.call }
+      assert_raises(Boom) { delete_account }
     end
 
     assert_equal [ "The Kesh Jig" ], @tunebooks.owned_by(musician).tunes.map(&:title)
     assert @musicians.exists_with_username?("fiddler")
+    assert_equal 2, Persistence::SignInRecord.count
+    assert_not_nil @sign_ins.current
   end
 end

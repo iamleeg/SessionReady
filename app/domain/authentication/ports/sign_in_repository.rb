@@ -29,7 +29,8 @@ module Authentication
         raise NotImplementedError
       end
 
-      def delete(id = nil)
+      # Deletes the SignIn with this id, and no other (UC15).
+      def delete(id)
         raise NotImplementedError
       end
 

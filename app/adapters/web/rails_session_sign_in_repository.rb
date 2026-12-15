@@ -51,9 +51,9 @@ module Web
       active && active.id == id ? active : nil
     end
 
-    def delete(id = nil)
+    def delete(id)
       active_id = current&.id
-      return unless id.nil? || active_id.nil? || active_id == id
+      return unless active_id.nil? || active_id == id
 
       @sign_in_records.delete(active_id) if active_id
       @session.delete(SESSION_KEY)

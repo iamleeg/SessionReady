@@ -33,8 +33,8 @@ module Authentication
           @records.values.last
         end
 
-        def delete(id = nil)
-          id.nil? ? @records.clear : @records.delete(id)
+        def delete(id)
+          @records.delete(id)
         end
       end
 
@@ -70,7 +70,7 @@ module Authentication
 
       test "enforces SignIn::end OCL postcondition when a broken repository fails to remove the SignIn" do
         broken_repo = Class.new(InMemorySignInRepository) do
-          def delete(_id = nil)
+          def delete(_id)
             # intentionally does not delete
           end
         end.new(@sign_in)

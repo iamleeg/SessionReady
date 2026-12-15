@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmlns:AOP="http://axminster.local/profiles/AOP" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.omg.org/spec/UML/20161101" xmi:version="2.5.1">
-    <xmi:Documentation exporter="Axminster" exporterVersion="1.4"></xmi:Documentation>
+    <xmi:Documentation exporter="Axminster" exporterVersion="1.5"></xmi:Documentation>
     <uml:Model xmi:id="_1F7B0B65-AF01-42F7-BE03-329E20557354" name="SessionReady" xmi:type="uml:Model">
         <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_159ED446-785D-44D3-891D-3291B96127DA">
             <appliedProfile xmi:idref="_BD0B2751-D50A-4F43-839B-7B0A86A94AAA"></appliedProfile>
@@ -237,7 +237,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_10499E19-8AB7-4CA7-BFB0-88FEB5029A5B" constrainedElement="_FDB583A3-C680-4FD6-A641-28CDA4AA0B48">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_10499E19-8AB7-4CA7-BFB0-88FEB5029A5B.spec">
                     <language>OCL</language>
-                    <body>not Authentication::Musician.allInstances()-&gt;exists(m | m.oclIsNew()) and not SignIn.allInstances()-&gt;exists(s | s.oclIsNew())</body>
+                    <body>Authentication::Musician.allInstances@pre()-&gt;exists(m | Authentication::Musician.allInstances() = Authentication::Musician.allInstances@pre()-&gt;excluding(m) and Authentication::SignIn.allInstances()-&gt;forAll(s | s.musician &lt;&gt; m) and Music::Tunebook.allInstances()-&gt;forAll(b | b.owner &lt;&gt; m))</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -926,7 +926,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_8D3717F8-6BD5-4947-924F-DD0CB0E70770" constrainedElement="_BF823D55-7770-488F-AAC2-E67BEE880300">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_8D3717F8-6BD5-4947-924F-DD0CB0E70770.spec">
                     <language>OCL</language>
-                    <body>not SignIn.allInstances()-&gt;exists(s | s.oclIsNew())</body>
+                    <body>Authentication::SignIn.allInstances@pre()-&gt;exists(s | Authentication::SignIn.allInstances() = Authentication::SignIn.allInstances@pre()-&gt;excluding(s))</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -959,8 +959,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_745F2088-2551-44B7-8977-694A9B3DD11D" source="_43536B0B-8069-4D60-BD24-B69E27F3602C" target="_9F6543D5-0D53-4845-A24A-C43E25562564"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_782DCD17-DE0D-4EB3-9249-D8A793340791" source="_9F6543D5-0D53-4845-A24A-C43E25562564" target="_135E564A-B825-4C0C-A24B-DF5536C944BD"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_45B8C027-2C39-4F4A-931C-BF98B34BEA88" source="_135E564A-B825-4C0C-A24B-DF5536C944BD" target="_AECC5C3B-F95F-483C-8748-D56193B38010">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_45B8C027-2C39-4F4A-931C-BF98B34BEA88.guard">
-                    <body>cancelled</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician cancels</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_F296AEE3-A133-48B3-86FF-F03EBE8CB534" source="_AECC5C3B-F95F-483C-8748-D56193B38010" target="_2497A65B-64D2-4FEB-A118-D22824D2A11F"></edge>
@@ -972,8 +973,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_23671A74-F1DB-4ECD-9FFF-EE6D0EE09ED4" source="_EE0DF068-C5DC-417E-8B83-3F739E76D7C2" target="_434B3CE4-F712-4330-910A-CD6073FF4970"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_E1C20EF9-FE20-4750-A840-4A2FA3CE9725" source="_434B3CE4-F712-4330-910A-CD6073FF4970" target="_B036337A-1422-4E48-A847-33571EB901DD"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_0BCE0DC7-8A05-492E-9D00-3D2AAEEF7AEB" source="_B036337A-1422-4E48-A847-33571EB901DD" target="_D50B580D-824B-4B93-9011-5EB4A216408A">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_0BCE0DC7-8A05-492E-9D00-3D2AAEEF7AEB.guard">
-                    <body>not currentCredentialsValid</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the current password is not valid</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_BDE64190-97EE-4AF9-BA02-A3C0DE5A5A83" source="_D50B580D-824B-4B93-9011-5EB4A216408A" target="_9F6543D5-0D53-4845-A24A-C43E25562564"></edge>
@@ -1035,8 +1037,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_1E20FE8D-20C4-4009-A052-8C1A48D10875" source="_046FFBE1-240C-4848-A0A2-5970A9A67DC1" target="_99169660-7B44-463B-AAA2-F2EC1F20708D"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_5B873B7B-B146-4242-9F70-CEF24DB2706B" source="_99169660-7B44-463B-AAA2-F2EC1F20708D" target="_BF75AAA0-947C-494F-BE66-E93F27602825"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_7DDF9D6C-D710-44EB-94EF-F13CAB9DAF98" source="_BF75AAA0-947C-494F-BE66-E93F27602825" target="_177EB86B-E50D-465A-B286-933216707FEA">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_7DDF9D6C-D710-44EB-94EF-F13CAB9DAF98.guard">
+                <guard xmi:type="uml:OpaqueExpression">
                     <body>more than 10 sign-in attempts from this source in the last 3 minutes</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_EA282528-3E86-4D46-86D0-93DF4EB82B10" source="_177EB86B-E50D-465A-B286-933216707FEA" target="_4BA89582-B492-4AD3-BE50-D061948D86CC"></edge>
@@ -1124,8 +1127,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_478CF674-EFBA-4213-90A5-F44303C00B4A" source="_A2D95DB0-21FE-4710-9F8A-B96DAA87104B" target="_FCEE2A19-724A-4BC2-9131-71DFD4267763"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_DE679DDA-67F8-4023-AF01-72B78B985D57" source="_FCEE2A19-724A-4BC2-9131-71DFD4267763" target="_CC03F7FA-7868-4B48-9B97-C82EA5EFF860"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_065EE89F-222F-48AD-A132-A7DC44AF5E8F" source="_CC03F7FA-7868-4B48-9B97-C82EA5EFF860" target="_946DC9C5-7346-40B6-9C3B-A949B59BACC4">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_065EE89F-222F-48AD-A132-A7DC44AF5E8F.guard">
-                    <body>not confirmed</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician does not confirm</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_4693B8F0-F9EA-4354-9EBC-1FC91E5A3228" source="_946DC9C5-7346-40B6-9C3B-A949B59BACC4" target="_643E2DCA-FE90-4632-8A59-0F7A11F298E3"></edge>
@@ -1216,29 +1220,33 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_2A08A125-96D0-440C-94BE-4F64FBF59649" source="_BBBEF02A-F355-4BC5-BA98-74717D43D9B8" target="_6DCEC826-6940-465F-B44B-8F962AACFCD2"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_891B6876-E9BC-4792-81FB-2E3F42166782" source="_6DCEC826-6940-465F-B44B-8F962AACFCD2" target="_9CA56875-4680-4A94-9A01-2BA695C90668"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_7D7AA9EF-0F01-4230-A2F2-3232EA454F74" source="_9CA56875-4680-4A94-9A01-2BA695C90668" target="_C021D201-FABD-4460-8137-16DDD6752CE5">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_7D7AA9EF-0F01-4230-A2F2-3232EA454F74.guard">
-                    <body>cancelled</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician cancels</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_31E1462A-9597-46F8-8602-C55C7E35C781" source="_C021D201-FABD-4460-8137-16DDD6752CE5" target="_70CE47DB-73C8-4A73-8A58-312663E93D8E"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_234DBD30-4999-4847-9DEA-239DA67BE796" source="_70CE47DB-73C8-4A73-8A58-312663E93D8E" target="_5BAC55F8-1D15-460E-8855-8C0430888F2F"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_BCBE128C-3096-4841-A194-A939A3DCB121" source="_9CA56875-4680-4A94-9A01-2BA695C90668" target="_3F35D8C3-78B4-44FE-AD06-CB43CA235A5F">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_BCBE128C-3096-4841-A194-A939A3DCB121.guard">
-                    <body>method = 'url'</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician chooses a thesession.org URL</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_4B6A1502-021E-41D6-A081-207D1A69EB3D" source="_3F35D8C3-78B4-44FE-AD06-CB43CA235A5F" target="_6004781A-CCAA-4299-A6C1-86DA8138FB69"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_E3995477-6CEF-4152-B0B7-936D1D9BAD91" source="_6004781A-CCAA-4299-A6C1-86DA8138FB69" target="_5BAC55F8-1D15-460E-8855-8C0430888F2F"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_B3805D20-CBE5-4D76-80A8-9AE316514C57" source="_9CA56875-4680-4A94-9A01-2BA695C90668" target="_2B0ECB8A-9B01-4704-98D7-1AB491C6D937">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_B3805D20-CBE5-4D76-80A8-9AE316514C57.guard">
-                    <body>method = 'abc'</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician chooses ABC Notation</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_DAA12C1D-E709-48A6-944A-863380381145" source="_2B0ECB8A-9B01-4704-98D7-1AB491C6D937" target="_C253021E-F684-4203-BB4D-FE0725DFA023"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_A7AA80B8-A0C3-4C3A-81E0-94E82926FFC4" source="_C253021E-F684-4203-BB4D-FE0725DFA023" target="_EC3ECBE2-D25F-4045-8EE9-929CE142BBD4"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_7C556C0C-9744-46B9-9ECE-EA4F1CE422E8" source="_EC3ECBE2-D25F-4045-8EE9-929CE142BBD4" target="_16F751D3-DF92-487E-8B1C-48B5820C2F4A">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_7C556C0C-9744-46B9-9ECE-EA4F1CE422E8.guard">
-                    <body>not abcValid</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the ABC Notation cannot be parsed</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_DA95F455-EDDA-460A-B27C-B5D7F73AD8A6" source="_16F751D3-DF92-487E-8B1C-48B5820C2F4A" target="_FDEB215A-6C9A-4E9B-B3D2-6657DA38901B"></edge>
@@ -1254,8 +1262,9 @@
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_AA89E692-ACED-4937-BFBB-C0F4A625D1D5" source="_FDEB215A-6C9A-4E9B-B3D2-6657DA38901B" target="_072B3A40-13A6-48C5-AA7E-5049F0AABF45"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_18636E9D-AE3A-4701-9AB2-C8CEDB318DB2" source="_072B3A40-13A6-48C5-AA7E-5049F0AABF45" target="_C021D201-FABD-4460-8137-16DDD6752CE5">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_18636E9D-AE3A-4701-9AB2-C8CEDB318DB2.guard">
-                    <body>cancelled</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician cancels</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_CDA9FE05-CE38-4B98-9BEB-E162AC40DA3D" source="_072B3A40-13A6-48C5-AA7E-5049F0AABF45" target="_41344F99-8E22-409C-8055-D582CF010DA6">
@@ -1342,8 +1351,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_041966DF-7191-4C70-9B37-ABAD4459C6E8" source="_811E34BF-92C5-4AD6-8144-CF91283722BC" target="_CD86D7CD-6375-48C4-8315-20061ABF34C7"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_DDB477D3-67C8-4F5E-A566-BB27D15FB188" source="_CD86D7CD-6375-48C4-8315-20061ABF34C7" target="_B48F3679-BAFF-4603-A532-EA2ED0A21BB7"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_B6089EA3-5993-48D2-8F9E-64D7BED139A1" source="_B48F3679-BAFF-4603-A532-EA2ED0A21BB7" target="_4BC73D84-5481-449C-83AF-4A647D77A57D">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_B6089EA3-5993-48D2-8F9E-64D7BED139A1.guard">
-                    <body>not validTheSessionUrl</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the URL does not point to thesession.org</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_E15A049B-D609-4EF7-9310-083F8E554EB5" source="_4BC73D84-5481-449C-83AF-4A647D77A57D" target="_3DB6DA54-6894-4942-A6FD-DCF387F88EC9"></edge>
@@ -1354,8 +1364,9 @@
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_6DDBBF0A-92F2-41C3-8F9C-3292F31DCD2A" source="_75925A3C-EC02-4258-95DB-1B7720114791" target="_5146EA31-F46C-4B98-AE35-F6CB74D6A615"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_D71D642C-2EEF-4873-B51D-5D81620D8FC5" source="_5146EA31-F46C-4B98-AE35-F6CB74D6A615" target="_5FDB90BC-AA92-4E4D-9858-DCBC7DD30F25">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_D71D642C-2EEF-4873-B51D-5D81620D8FC5.guard">
-                    <body>inLocalCache</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Tune is in the local cache</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_A2C9C7AE-5351-439A-B1D8-7A786C0DBC51" source="_5146EA31-F46C-4B98-AE35-F6CB74D6A615" target="_BDE02B7C-EE3F-4070-8673-878A3193C70C">
@@ -1365,8 +1376,9 @@
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_0E6666B2-4794-48B2-B56D-FED666C2A057" source="_BDE02B7C-EE3F-4070-8673-878A3193C70C" target="_9C8E6B06-3312-41E9-AAC9-2C2461049857"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_5F90B518-713D-4AE0-96CF-FF8D47D81D6D" source="_9C8E6B06-3312-41E9-AAC9-2C2461049857" target="_9C18B14E-8AE2-4092-8409-FD6B660F305C">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_5F90B518-713D-4AE0-96CF-FF8D47D81D6D.guard">
-                    <body>not fetchSucceeded</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Tune cannot be fetched</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_55AE32ED-87FB-4019-9269-3A89D1D85CB4" source="_9C18B14E-8AE2-4092-8409-FD6B660F305C" target="_3DB6DA54-6894-4942-A6FD-DCF387F88EC9"></edge>
@@ -1386,8 +1398,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_07062D14-9FA9-4AAF-8FAE-EF2DB111D1ED" source="_974D6E19-FE92-4B4A-AE8E-D9B6DC41B582" target="_0EFBB788-E6F4-48CC-A1CB-30F4FCD75D1C"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_5F74F139-08C5-458D-8644-D9373AEEFDB3" source="_0EFBB788-E6F4-48CC-A1CB-30F4FCD75D1C" target="_8F6F995F-58B9-4D31-BED4-FC0B253CB328"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_C2A4D5BB-1760-465D-A6A3-31991CF06BD5" source="_8F6F995F-58B9-4D31-BED4-FC0B253CB328" target="_663174BB-8D06-4D1C-9660-AA272DEEEAED">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_C2A4D5BB-1760-465D-A6A3-31991CF06BD5.guard">
-                    <body>not abcValid</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the ABC Notation cannot be parsed</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_04913B43-8251-4A9B-BB00-2129D7B8BAD1" source="_663174BB-8D06-4D1C-9660-AA272DEEEAED" target="_1A759C49-A25D-452D-A299-950FD03DC012"></edge>
@@ -1766,8 +1779,9 @@
             <node xmi:type="uml:OpaqueAction" xmi:id="_503F92B6-6E9B-4575-88BC-EB60991C8C2E" name="Select and display next Suggested Tune (UC05)"></node>
             <node xmi:type="uml:ActivityFinalNode" xmi:id="_09B63024-E5EA-419C-BFE1-F186ABDCF5CB"></node>
             <edge xmi:type="uml:ControlFlow" xmi:id="_EC311AD1-DC4C-484D-B3C4-2BE2FBA1727A" source="_5908C57B-3ED9-4D3D-A5C3-2ABB819D6A86" target="_CB9485E8-7AFB-41B1-8754-BA7E78C3E4C5">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_EC311AD1-DC4C-484D-B3C4-2BE2FBA1727A.guard">
-                    <body>Music::Tune.allInstances()-&gt;exists(t | not t.confidence.oclIsUndefined())</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician gives a Confidence</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_EBA962EF-46EC-4E3B-83D1-21635F5DD821" source="_5908C57B-3ED9-4D3D-A5C3-2ABB819D6A86" target="_C5E0CD39-8138-4072-AA61-BE00BD56C4D3">
@@ -1872,8 +1886,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_6AFB7D10-4899-40A4-8046-3CEA1BA80B52" source="_C1A8B22A-1F71-4B87-B433-A768260FE7BB" target="_8312E785-3E40-4338-9D82-EAFED46E933F"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_94F6AE5E-93D7-4775-81E2-4E1100D3FB2E" source="_8312E785-3E40-4338-9D82-EAFED46E933F" target="_967C9DB7-2755-480E-99C2-FC9DA945026C"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_0996B629-1601-4AE4-9FBB-DA5634A69311" source="_967C9DB7-2755-480E-99C2-FC9DA945026C" target="_7D48F27D-7BEC-42F8-A813-DE49A57E34E5">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_0996B629-1601-4AE4-9FBB-DA5634A69311.guard">
-                    <body>Practising::Suggestion.allInstances()-&gt;notEmpty()</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician wants to see the rest</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_BFB1F2D0-DA2A-4826-B05F-C9D8D22A7253" source="_967C9DB7-2755-480E-99C2-FC9DA945026C" target="_FA722C96-A089-46BA-9671-D3CA5D5D8242">
@@ -1928,7 +1943,7 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_8E79BE0B-F750-4283-8CC5-474C0F305C5D" source="_A2756543-7B51-46A9-8A71-22F3D5837C17" target="_2E076FC2-A5D4-4380-A86C-283428B98835"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_3904BDDB-C4A1-4C5C-9330-B82FCE3C733D" source="_2E076FC2-A5D4-4380-A86C-283428B98835" target="_8983C753-EB3D-43D0-B930-9AE045A2FBA2">
                 <guard xmi:type="uml:OpaqueExpression" xmi:id="_3904BDDB-C4A1-4C5C-9330-B82FCE3C733D.guard">
-                    <body>Music::Tunebook.allInstances()-&gt;exists(tb | tb.tunes-&gt;isEmpty())</body>
+                    <body>signIn.musician.tunebook.tunes-&gt;isEmpty()</body>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_12FA024D-5B6A-4557-9936-B3CECDCA9A3E" source="_2E076FC2-A5D4-4380-A86C-283428B98835" target="_AF3D555B-CEC4-4AD4-B55B-343CD1F2078E">
@@ -1973,8 +1988,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_E252F10B-0B9F-416E-9BA8-EDD5E61E3D4D" source="_932DE50D-6203-49BF-B1F0-FF6D1AE0CD82" target="_D4C345BC-6A8D-48DC-98B8-2DBA1B2FC91A"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_0F42CFBD-1C08-443F-90E2-B5E4F683FB4C" source="_D4C345BC-6A8D-48DC-98B8-2DBA1B2FC91A" target="_631B508A-128D-47EA-9FC7-4CF9550CD9A2"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_0403A278-82CC-4B48-8224-7F86BC2F15C2" source="_631B508A-128D-47EA-9FC7-4CF9550CD9A2" target="_878BA4D2-1526-47C1-82F5-55468D56ECCA">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_0403A278-82CC-4B48-8224-7F86BC2F15C2.guard">
-                    <body>Authentication::SignIn.allInstances()-&gt;notEmpty()</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician confirms</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_6025B01A-E6A2-4BE5-A267-63E39AFBD6A5" source="_631B508A-128D-47EA-9FC7-4CF9550CD9A2" target="_55803F10-9862-42DA-A4F0-BC0E86E941C1">
@@ -2027,8 +2043,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_639A0D1E-4CBF-4448-BBA8-1D167B918307" source="_1ABA8BAB-7D99-48DD-A8BB-9922681A038A" target="_6D19F16A-8731-46EE-A7DC-DCC3213251A7"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_4FC0F15A-4EE8-4F1E-8C6D-AA2347B881AD" source="_6D19F16A-8731-46EE-A7DC-DCC3213251A7" target="_C8EE4FFB-60BB-4733-8115-CE049D0410C6"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_32315E32-A056-47CC-B99F-7D967E08410E" source="_C8EE4FFB-60BB-4733-8115-CE049D0410C6" target="_C94DD4EA-901E-4852-A380-6BB4FEF51497">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_32315E32-A056-47CC-B99F-7D967E08410E.guard">
-                    <body>Authentication::SignIn.allInstances()-&gt;notEmpty()</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician goes ahead with the update</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_ED7A2281-9992-458B-9897-2B358A2067EE" source="_C8EE4FFB-60BB-4733-8115-CE049D0410C6" target="_67D4B19D-F858-41F3-A845-38106E3AFEA8">
@@ -2039,8 +2056,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_9A20052F-9917-4D93-9F3D-469F39D34BA9" source="_C94DD4EA-901E-4852-A380-6BB4FEF51497" target="_A17EE578-BEA8-40A6-827C-6E939895CF43"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_D7630514-5A1F-4178-AB68-4810536D74A5" source="_A17EE578-BEA8-40A6-827C-6E939895CF43" target="_EA794E9B-E681-4C7C-B49D-1650054E1D61"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_7B3690D7-DD61-4EE3-9379-7B5103D813FF" source="_EA794E9B-E681-4C7C-B49D-1650054E1D61" target="_F6DBF670-1461-4D12-A22F-2C7347C013D9">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_7B3690D7-DD61-4EE3-9379-7B5103D813FF.guard">
-                    <body>Music::Tunebook.allInstances()-&gt;forAll(tb | tb.tunes-&gt;isUnique(t | t.title))</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>any ABC Notation can be parsed, and the Title is non-empty and unique in the Tunebook</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_0B8E7F11-BA18-4F5A-86B9-A76DBB8F5DDE" source="_EA794E9B-E681-4C7C-B49D-1650054E1D61" target="_3F085D8E-AAD4-418F-97EF-900BDFEEF369">
@@ -2104,8 +2122,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_D60C77C5-8B8D-4B24-A1BC-7378CA7CB7EF" source="_940BEC9D-0404-406C-951E-C575032A8CBB" target="_7369D77A-003D-44EE-937C-4224F72385B2"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_91D0C5DA-CD19-4F77-92A1-D75739820686" source="_7369D77A-003D-44EE-937C-4224F72385B2" target="_EA4A8D82-4319-4070-97E8-877607BF4651"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_98CE94A1-E7A4-4F0B-B765-F8E33019C9AC" source="_EA4A8D82-4319-4070-97E8-877607BF4651" target="_C8AE6273-76FB-4F4D-BE21-5ED4FE74345D">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_98CE94A1-E7A4-4F0B-B765-F8E33019C9AC.guard">
-                    <body>Authentication::SignIn.allInstances()-&gt;notEmpty()</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Tunebook list was fetched</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_A4862549-EFC1-4F67-838F-62A8D7039147" source="_EA4A8D82-4319-4070-97E8-877607BF4651" target="_89B0A7AD-4152-4F61-83F7-9B000B49B6A0">
@@ -2116,8 +2135,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_8EFB7BF5-741F-4A3A-8ECC-FFB91D08659B" source="_89B0A7AD-4152-4F61-83F7-9B000B49B6A0" target="_FEC8CE92-A48B-479D-BE22-6EEE8D1A731D"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_1D241488-9F70-4DBB-A7FB-3DE19F2DBF59" source="_C8AE6273-76FB-4F4D-BE21-5ED4FE74345D" target="_314F7541-5500-4D3B-BDA0-A159EA4C65AF"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_17A2F6E9-E35F-487B-A34E-B43A64E0F767" source="_314F7541-5500-4D3B-BDA0-A159EA4C65AF" target="_123CE799-7C33-4998-97ED-0305DDF74802">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_17A2F6E9-E35F-487B-A34E-B43A64E0F767.guard">
-                    <body>Authentication::SignIn.allInstances()-&gt;notEmpty()</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician confirms</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_3482A364-F43A-4367-9D0E-BAB5BFDC4654" source="_314F7541-5500-4D3B-BDA0-A159EA4C65AF" target="_FD116308-BBCE-4FED-A507-3ACE2491760E">
@@ -2209,8 +2229,9 @@
             <edge xmi:type="uml:ControlFlow" xmi:id="_D331AB09-FAD2-432D-9ADE-1150FBC6635E" source="_1C954A8C-BC17-4131-932C-99F0D7B0F35A" target="_EA87F5AC-F972-476E-B443-9CF401A0D16F"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_C97C663E-D304-461E-A9DF-AF145B3815EC" source="_EA87F5AC-F972-476E-B443-9CF401A0D16F" target="_D2DBD73B-98F5-491E-BF54-70D3493B45D5"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_E693AA57-FBAA-47E1-ACD5-CB153C31E729" source="_D2DBD73B-98F5-491E-BF54-70D3493B45D5" target="_ADA8A04D-F834-4CDF-831C-A77C263E5685">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_E693AA57-FBAA-47E1-ACD5-CB153C31E729.guard">
-                    <body>cancelled</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Musician cancels</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_F56F6ABF-3EED-4595-B983-E55B5991D9CF" source="_ADA8A04D-F834-4CDF-831C-A77C263E5685" target="_E0E9144E-A599-4D53-9E81-65EE723D4FE4"></edge>
@@ -2282,7 +2303,7 @@
             <ownedRule xmi:type="uml:Constraint" xmi:id="_F630377C-AF06-44C7-9025-950A74B6D5D8" constrainedElement="_31E673B2-AB72-4E4E-9453-9BA85FF114B8">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_F630377C-AF06-44C7-9025-950A74B6D5D8.spec">
                     <language>OCL</language>
-                    <body>Authentication::Musician.allInstances()-&gt;forAll(m | not m.oclIsNew()) and Authentication::SignIn.allInstances()-&gt;forAll(s | not s.oclIsNew())</body>
+                    <body>Authentication::Musician.allInstances() = Authentication::Musician.allInstances@pre() and Authentication::SignIn.allInstances() = Authentication::SignIn.allInstances@pre()</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -2887,9 +2908,7 @@
             </packagedElement>
             <packagedElement xmi:type="uml:Stereotype" xmi:id="_C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" name="advice">
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_3F762439-4964-4293-9122-F7754189AABA" name="kind" type="_A5B537E7-2FF9-4968-AD03-EA20154D666A"></ownedAttribute>
-                <ownedAttribute xmi:type="uml:Property" xmi:id="_B057004A-583A-47A3-9A91-7EA3902E11A2" name="pointcut">
-                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
-                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_B057004A-583A-47A3-9A91-7EA3902E11A2" name="pointcut" type="Operation"></ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_919AE6F6-8E93-47D6-8FB4-54B92D663300_base" name="base_Operation" association="_919AE6F6-8E93-47D6-8FB4-54B92D663300">
                     <type href="http://www.omg.org/spec/UML/20161101/UML.xmi#Operation"></type>
                 </ownedAttribute>
@@ -2900,9 +2919,7 @@
                 <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_919AE6F6-8E93-47D6-8FB4-54B92D663300_end" name="extension_advice" type="_C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" aggregation="composite"></ownedEnd>
             </packagedElement>
             <packagedElement xmi:type="uml:Stereotype" xmi:id="_DB99999F-F82A-4A50-B720-7B526ABF109C" name="useCaseRealization">
-                <ownedAttribute xmi:type="uml:Property" xmi:id="_EC9AEAEF-B45E-474E-B278-5B7DD687DAA8" name="useCase">
-                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
-                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_EC9AEAEF-B45E-474E-B278-5B7DD687DAA8" name="useCase" type="UseCase"></ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_DDAE8949-2827-489B-A109-B1C69A1B75B7_base" name="base_Class" association="_DDAE8949-2827-489B-A109-B1C69A1B75B7">
                     <type href="http://www.omg.org/spec/UML/20161101/UML.xmi#Class"></type>
                 </ownedAttribute>
@@ -2920,9 +2937,7 @@
                 <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="_7A4D3678-84B2-42BD-B06F-B7C9B5B0579B" name="afterReturning"></ownedLiteral>
             </packagedElement>
             <packagedElement xmi:type="uml:Stereotype" xmi:id="_0EB40D43-46C1-4AEF-83D1-DE8B120C8694" name="useCaseStep">
-                <ownedAttribute xmi:type="uml:Property" xmi:id="_29FE4BA8-8B64-4894-A358-0D1E335E5677" name="useCase">
-                    <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String"></type>
-                </ownedAttribute>
+                <ownedAttribute xmi:type="uml:Property" xmi:id="_29FE4BA8-8B64-4894-A358-0D1E335E5677" name="useCase" type="UseCase"></ownedAttribute>
                 <ownedAttribute xmi:type="uml:Property" xmi:id="_6FD8BE89-21F4-42EB-9C14-057AF9523EEA" name="step">
                     <type href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer"></type>
                 </ownedAttribute>
@@ -3236,23 +3251,27 @@ Join-point nesting is request/job ⊃ context ⊃ thesession.org exchange, so a 
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_47A5FF68-CB05-4B56-80D8-62BB2A134A9E" source="_7FA822B4-2E04-478B-B52D-9A3BC3346728" target="_C5D56526-46DE-48D1-96BA-7E97A7A5F444">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_47A5FF68-CB05-4B56-80D8-62BB2A134A9E.guard">
-                    <body>reportChosen</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Administrator chooses an Error Report</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_7C724D22-E5AA-43F4-AD7A-F71D8B148481" source="_7FA822B4-2E04-478B-B52D-9A3BC3346728" target="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_7C724D22-E5AA-43F4-AD7A-F71D8B148481.guard">
-                    <body>backToUseCases</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Administrator goes back to the use cases</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_5DA0F262-1D54-463A-97CB-2954FD31F1D2" source="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD" target="_F5FB0188-B4D6-40D2-B5EA-88EC6E3D926A">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_5DA0F262-1D54-463A-97CB-2954FD31F1D2.guard">
-                    <body>backToErrorReports</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Administrator goes back to the Error Reports</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_5F1371D3-BB05-4BBE-9EBA-5774F807FECE" source="_4ABA4C17-A5D3-45CF-BA95-CF944889AACD" target="_E6614CF2-5701-439C-97A3-B1FDB3FCAC3B">
-                <guard xmi:type="uml:OpaqueExpression" xmi:id="_5F1371D3-BB05-4BBE-9EBA-5774F807FECE.guard">
-                    <body>backToUseCases</body>
+                <guard xmi:type="uml:OpaqueExpression">
+                    <body>the Administrator goes back to the use cases</body>
+                    <language>natural</language>
                 </guard>
             </edge>
             <group xmi:type="uml:ActivityPartition" xmi:id="_BA28DFC9-CE2E-45FF-8AE1-1A5D1F7470D1" name="Administrator" represents="_FDF1CA2A-3A43-4644-9DF9-B60030965330">
@@ -3290,7 +3309,7 @@ Join-point nesting is request/job ⊃ context ⊃ thesession.org exchange, so a 
             <ownedRule xmi:type="uml:Constraint" xmi:id="_7864C629-80C6-4761-B39C-1F6BC53B447F" constrainedElement="_2E5ECBA8-352B-4BDF-81E3-D93749A5CD44">
                 <specification xmi:type="uml:OpaqueExpression" xmi:id="_7864C629-80C6-4761-B39C-1F6BC53B447F.spec">
                     <language>OCL</language>
-                    <body>Administration::CacheLookupTally.allInstances()-&gt;forAll(t | t.hits = t.hits@pre and t.misses = t.misses@pre)</body>
+                    <body>Administration::CacheLookupTally.allInstances() = Administration::CacheLookupTally.allInstances@pre() and Administration::CacheLookupTally.allInstances()-&gt;forAll(t | t.hits = t.hits@pre and t.misses = t.misses@pre)</body>
                 </specification>
                 <xmi:Extension extender="Axminster">
                     <role kind="postcondition"></role>
@@ -3344,7 +3363,7 @@ Join-point nesting is request/job ⊃ context ⊃ thesession.org exchange, so a 
             <edge xmi:type="uml:ControlFlow" xmi:id="_C0F670DF-4B2C-476A-918D-4603EA598622" source="_1FE5E3D0-D96C-4FC3-BFDE-839B9E3E494A" target="_0B19F556-4F93-484E-83A4-57617B6F9775"></edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_E44B40C3-AF45-4DD6-BC2C-8E2CB50592D9" source="_0B19F556-4F93-484E-83A4-57617B6F9775" target="_6C77AE82-B3DB-4FB3-85D1-65EC9028E779">
                 <guard xmi:type="uml:OpaqueExpression" xmi:id="_E44B40C3-AF45-4DD6-BC2C-8E2CB50592D9.guard">
-                    <body>noLookups</body>
+                    <body>Administration::CacheLookupTally.allInstances()-&gt;isEmpty()</body>
                 </guard>
             </edge>
             <edge xmi:type="uml:ControlFlow" xmi:id="_3EDBE0D0-B94B-4039-851B-9A76DD187A7B" source="_0B19F556-4F93-484E-83A4-57617B6F9775" target="_FC39EE7B-5B72-42A3-8813-54BB56EC0FD6">
@@ -3847,31 +3866,75 @@ Join-point nesting is request/job ⊃ context ⊃ thesession.org exchange, so a 
             </diagram>
         </xmi:Extension>
     </uml:Model>
-    <AOP:useCaseRealization xmi:id="_4D427125-F5C6-4484-8A29-CF1A0C301EF0_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_4D427125-F5C6-4484-8A29-CF1A0C301EF0" useCase="UC01"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_13506004-2FD6-4ECF-B3DA-A71CA13AF94B_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_13506004-2FD6-4ECF-B3DA-A71CA13AF94B" useCase="UC02"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_930B46EE-073F-4E58-8F21-C1711509F506_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_930B46EE-073F-4E58-8F21-C1711509F506" useCase="UC15"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_BCCA4977-A2C4-419B-B0BD-643BA8F988FB_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_BCCA4977-A2C4-419B-B0BD-643BA8F988FB" useCase="UC14"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_1F269F2B-0620-4749-A77A-0419FC77F816_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_1F269F2B-0620-4749-A77A-0419FC77F816" useCase="UC12"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_AB340B5A-63A2-414A-AF9F-35FB228105F1_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_AB340B5A-63A2-414A-AF9F-35FB228105F1" useCase="UC16"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_165F8B4E-FACD-451E-8D1D-33EEA7ECBAE1_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_165F8B4E-FACD-451E-8D1D-33EEA7ECBAE1" useCase="UC03"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_44791F15-8B67-46F3-9501-D0D9AA838E39_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_44791F15-8B67-46F3-9501-D0D9AA838E39" useCase="UC13"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_AB611875-9506-4476-9D15-6795E82C9060_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_AB611875-9506-4476-9D15-6795E82C9060" useCase="UC09"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_A7089D7B-93FE-442A-AB3C-996523430E5E_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_A7089D7B-93FE-442A-AB3C-996523430E5E" useCase="UC11"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_90CE2A40-9D9A-49FC-B2B2-3E9911F0428F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_90CE2A40-9D9A-49FC-B2B2-3E9911F0428F" useCase="UC10"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_228F560D-EDBB-4695-B4F1-EFA558445D73_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_228F560D-EDBB-4695-B4F1-EFA558445D73" useCase="UC04"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_80EAC5C6-2106-4403-A8EB-4433E20AB54A_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_80EAC5C6-2106-4403-A8EB-4433E20AB54A" useCase="UC05"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_F60E58BD-9C3E-42E1-9119-C03436A204FE_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_F60E58BD-9C3E-42E1-9119-C03436A204FE" useCase="UC06"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_18754B91-9BD5-416B-B85B-30C80F054A1F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_18754B91-9BD5-416B-B85B-30C80F054A1F" useCase="UC07"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_617D8457-3C83-4045-B6F7-CE72CE033488_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_617D8457-3C83-4045-B6F7-CE72CE033488" useCase="UC08"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2" useCase="UC17"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_78397C1A-FE88-4D94-B98D-B790713B416F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_78397C1A-FE88-4D94-B98D-B790713B416F" useCase="UC18"></AOP:useCaseRealization>
-    <AOP:useCaseRealization xmi:id="_2149000A-AA83-4E23-AA25-E464E6579C92_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_2149000A-AA83-4E23-AA25-E464E6579C92" useCase="UC19"></AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_4D427125-F5C6-4484-8A29-CF1A0C301EF0_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_4D427125-F5C6-4484-8A29-CF1A0C301EF0">
+        <useCase xmi:idref="_C352A8C7-A256-4454-AA0F-CF6E0C8759D4"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_13506004-2FD6-4ECF-B3DA-A71CA13AF94B_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_13506004-2FD6-4ECF-B3DA-A71CA13AF94B">
+        <useCase xmi:idref="_797CAE76-C4D0-4130-AC50-D6AB6D2878DE"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_930B46EE-073F-4E58-8F21-C1711509F506_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_930B46EE-073F-4E58-8F21-C1711509F506">
+        <useCase xmi:idref="_BF823D55-7770-488F-AAC2-E67BEE880300"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_BCCA4977-A2C4-419B-B0BD-643BA8F988FB_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_BCCA4977-A2C4-419B-B0BD-643BA8F988FB">
+        <useCase xmi:idref="_DA175EFE-4F64-40D2-9303-30CC5F00D57C"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_1F269F2B-0620-4749-A77A-0419FC77F816_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_1F269F2B-0620-4749-A77A-0419FC77F816">
+        <useCase xmi:idref="_FDB583A3-C680-4FD6-A641-28CDA4AA0B48"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_AB340B5A-63A2-414A-AF9F-35FB228105F1_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_AB340B5A-63A2-414A-AF9F-35FB228105F1">
+        <useCase xmi:idref="_119F885E-648A-46E6-A37F-646015399E02"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_165F8B4E-FACD-451E-8D1D-33EEA7ECBAE1_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_165F8B4E-FACD-451E-8D1D-33EEA7ECBAE1">
+        <useCase xmi:idref="_2EF9DA6E-B1F8-4C34-8322-6AF104E90B7A"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_44791F15-8B67-46F3-9501-D0D9AA838E39_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_44791F15-8B67-46F3-9501-D0D9AA838E39">
+        <useCase xmi:idref="_7C30A9F4-8E54-4E6C-9A87-386B133A6A39"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_AB611875-9506-4476-9D15-6795E82C9060_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_AB611875-9506-4476-9D15-6795E82C9060">
+        <useCase xmi:idref="_57FE2F89-8952-4288-ACA6-CAE4827F84A6"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_A7089D7B-93FE-442A-AB3C-996523430E5E_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_A7089D7B-93FE-442A-AB3C-996523430E5E">
+        <useCase xmi:idref="_6BA5821D-1ACE-4ED7-AF41-D5708A82BDA1"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_90CE2A40-9D9A-49FC-B2B2-3E9911F0428F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_90CE2A40-9D9A-49FC-B2B2-3E9911F0428F">
+        <useCase xmi:idref="_C96C42EB-DC85-49DF-9FBA-201FA35845F8"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_228F560D-EDBB-4695-B4F1-EFA558445D73_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_228F560D-EDBB-4695-B4F1-EFA558445D73">
+        <useCase xmi:idref="_2F07AECE-DE14-4053-A339-4DB45DB3C4D3"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_80EAC5C6-2106-4403-A8EB-4433E20AB54A_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_80EAC5C6-2106-4403-A8EB-4433E20AB54A">
+        <useCase xmi:idref="_E884EC46-6BCE-4718-8896-7C2154D64B4D"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_F60E58BD-9C3E-42E1-9119-C03436A204FE_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_F60E58BD-9C3E-42E1-9119-C03436A204FE">
+        <useCase xmi:idref="_63D3ABE5-8D2D-43DA-8A46-9AD594BEC80F"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_18754B91-9BD5-416B-B85B-30C80F054A1F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_18754B91-9BD5-416B-B85B-30C80F054A1F">
+        <useCase xmi:idref="_078D9784-83CD-446C-AB96-6CCA02EF6274"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_617D8457-3C83-4045-B6F7-CE72CE033488_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_617D8457-3C83-4045-B6F7-CE72CE033488">
+        <useCase xmi:idref="_097C123F-6D13-4286-855F-D5CB6FD7C7BA"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_897AB7B3-8AEE-4810-85DE-CC0B58A23BF2">
+        <useCase xmi:idref="_31E673B2-AB72-4E4E-9453-9BA85FF114B8"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_78397C1A-FE88-4D94-B98D-B790713B416F_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_78397C1A-FE88-4D94-B98D-B790713B416F">
+        <useCase xmi:idref="_CB8C046D-537C-48DD-B503-C1E47F546BA9"></useCase>
+    </AOP:useCaseRealization>
+    <AOP:useCaseRealization xmi:id="_2149000A-AA83-4E23-AA25-E464E6579C92_stereo__DB99999F-F82A-4A50-B720-7B526ABF109C" base_Class="_2149000A-AA83-4E23-AA25-E464E6579C92">
+        <useCase xmi:idref="_2E5ECBA8-352B-4BDF-81E3-D93749A5CD44"></useCase>
+    </AOP:useCaseRealization>
     <AOP:aspect xmi:id="_E72D0A6E-4826-4F34-A00C-CD2C95C71588_stereo__3368A7A8-A626-4431-92FF-D5AE442A5D05" base_Class="_E72D0A6E-4826-4F34-A00C-CD2C95C71588"></AOP:aspect>
     <AOP:pointcut xmi:id="_B998640F-F962-4541-8626-F60183D04AF9_stereo__E08831AE-D39F-4E35-850E-84E83DF62277" base_Operation="_B998640F-F962-4541-8626-F60183D04AF9" expression="execution(public * *::Contexts::*.*(..)) &amp;&amp; @useCaseRealization(target)"></AOP:pointcut>
-    <AOP:advice xmi:id="_512E81E5-7DFA-4059-AE14-EABFAB8DF875_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_512E81E5-7DFA-4059-AE14-EABFAB8DF875" kind="afterThrowing" pointcut="contextOperations"></AOP:advice>
+    <AOP:advice xmi:id="_512E81E5-7DFA-4059-AE14-EABFAB8DF875_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_512E81E5-7DFA-4059-AE14-EABFAB8DF875" kind="afterThrowing">
+        <pointcut xmi:idref="_B998640F-F962-4541-8626-F60183D04AF9"></pointcut>
+    </AOP:advice>
     <AOP:pointcut xmi:id="_11A33DFE-A81C-4782-9F3A-36BC32225777_stereo__E08831AE-D39F-4E35-850E-84E83DF62277" base_Operation="_11A33DFE-A81C-4782-9F3A-36BC32225777" expression="(execution(* *Controller.*(..)) || execution(* *Job.perform(..)) || execution(* TheSession::*.*(..))) &amp;&amp; @useCaseStep(target)"></AOP:pointcut>
-    <AOP:advice xmi:id="_91CBBE1B-52AE-434F-B80D-39EDC044923A_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_91CBBE1B-52AE-434F-B80D-39EDC044923A" kind="afterThrowing" pointcut="interactionSteps"></AOP:advice>
+    <AOP:advice xmi:id="_91CBBE1B-52AE-434F-B80D-39EDC044923A_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_91CBBE1B-52AE-434F-B80D-39EDC044923A" kind="afterThrowing">
+        <pointcut xmi:idref="_11A33DFE-A81C-4782-9F3A-36BC32225777"></pointcut>
+    </AOP:advice>
     <AOP:aspect xmi:id="_D4B96650-AAFF-4C93-A87C-692FFC236102_stereo__3368A7A8-A626-4431-92FF-D5AE442A5D05" base_Class="_D4B96650-AAFF-4C93-A87C-692FFC236102"></AOP:aspect>
     <AOP:pointcut xmi:id="_7769E85E-01E8-432B-9F21-AFABC25D40E3_stereo__E08831AE-D39F-4E35-850E-84E83DF62277" base_Operation="_7769E85E-01E8-432B-9F21-AFABC25D40E3" expression="execution(* TheSession::LocalCacheStore.findTune(..))"></AOP:pointcut>
-    <AOP:advice xmi:id="_BF60F46A-D82D-4E12-A39A-EA4C9A757E18_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_BF60F46A-D82D-4E12-A39A-EA4C9A757E18" kind="afterReturning" pointcut="cacheLookups"></AOP:advice>
+    <AOP:advice xmi:id="_BF60F46A-D82D-4E12-A39A-EA4C9A757E18_stereo__C0FFEA18-D6AD-4667-AF52-7C96109D2D3A" base_Operation="_BF60F46A-D82D-4E12-A39A-EA4C9A757E18" kind="afterReturning">
+        <pointcut xmi:idref="_7769E85E-01E8-432B-9F21-AFABC25D40E3"></pointcut>
+    </AOP:advice>
 </xmi:XMI>

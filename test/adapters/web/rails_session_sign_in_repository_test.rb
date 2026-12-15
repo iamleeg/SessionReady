@@ -81,9 +81,21 @@ module Web
       elsewhere = save_sign_in_for("fiddler")
       signed_out = Web::RailsSessionSignInRepository.new(session: {}, sign_in_records: @records)
 
-      signed_out.delete
+      signed_out.delete(elsewhere.id)
 
       assert_not_nil @records.find_by_id(elsewhere.id)
+    end
+
+    test "logging out ends one SignIn, and leaves the Musician's other devices and other Musicians signed in (UC15)" do
+      here = save_sign_in_for("fiddler")
+      phone = @records.save(Authentication::SignIn.new(musician: here.musician))
+      piper = @musician_repo.save(Authentication::Musician.new(username: "piper", credentials: "digest"))
+      unrelated = @records.save(Authentication::SignIn.new(musician: piper))
+
+      Authentication::Contexts::LogOutMusicianContext.new(sign_in_repository: @sign_in_repo).call
+
+      assert_nil @sign_in_repo.current
+      assert_equal [ phone.id, unrelated.id ], Persistence::SignInRecord.order(:id).pluck(:id)
     end
 
     test "enforces contracts on save" do

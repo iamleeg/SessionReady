@@ -40,9 +40,8 @@ module Authentication
       end
 
       class InMemorySignInRepository < Authentication::Ports::SignInRepository
-        def initialize(sign_in = nil)
-          @records = {}
-          @records[sign_in.id] = sign_in if sign_in
+        def initialize(*sign_ins)
+          @records = sign_ins.compact.index_by(&:id)
         end
 
         def current
@@ -53,8 +52,12 @@ module Authentication
           @records[id]
         end
 
-        def delete(id = nil)
-          id.nil? ? @records.clear : @records.delete(id)
+        def delete(id)
+          @records.delete(id)
+        end
+
+        def delete_others(sign_in)
+          @records.reject! { |id, other| id != sign_in.id && other.musician.id == sign_in.musician.id }
         end
       end
 
@@ -86,6 +89,21 @@ module Authentication
         assert_equal 1, @unit_of_work.count, "the Musician and their Tunebook are deleted in one unit of work"
         assert_nil @sign_in_repo.current
         assert_nil @sign_in_repo.find_by_id("si-1")
+      end
+
+      test "ends the Musician's SignIns on other devices too" do
+        elsewhere = Authentication::SignIn.new(id: "si-0", musician: @musician)
+        sign_ins = InMemorySignInRepository.new(elsewhere, @sign_in)
+
+        Authentication::Contexts::DeleteAccountContext.new(
+          sign_in_repository: sign_ins,
+          musician_repository: @musician_repo,
+          account_holdings: @account_holdings,
+          unit_of_work: @unit_of_work
+        ).call
+
+        assert_nil sign_ins.find_by_id("si-0")
+        assert_nil sign_ins.find_by_id("si-1")
       end
 
       test "enforces UC12 OCL precondition when no SignIn exists" do
@@ -142,7 +160,7 @@ module Authentication
 
       test "enforces postcondition when SignIn is not removed" do
         broken_sign_in_repo = Class.new(InMemorySignInRepository) do
-          def delete(_id = nil)
+          def delete(_id)
             # intentionally does not delete
           end
         end.new(@sign_in)

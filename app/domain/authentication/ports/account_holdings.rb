@@ -23,6 +23,7 @@ module Authentication
     # (Music::TunebookHoldings), so Authentication does not depend on Music.
     class AccountHoldings
       # Gives a newly registered Musician what every Musician owns, and nothing in it.
+      #   pre:  musician.tunebook.oclIsUndefined()
       #   post: not musician.tunebook.oclIsUndefined() and musician.tunebook.tunes->isEmpty()
       def provision_for(musician)
         raise NotImplementedError

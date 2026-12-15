@@ -199,17 +199,16 @@ module Persistence
       assert_equal 0, Persistence::TuneRecord.count
     end
 
-    test "deletes a Musician along with their Tunebook and Tunes" do
+    test "refuses to delete a Musician who still owns a Tunebook" do
       tunebook_repo = Persistence::ActiveRecordTunebookRepository.new
       saved = @musician_repo.save(Authentication::Musician.new(username: "bodhran", credentials: "digest"))
       tunebook_id = tunebook_for(saved).id
       tunebook_repo.add_tune(tunebook_id, Music::Tune.new(title: "The Morrison's Jig"))
 
-      @musician_repo.delete(saved.id)
+      assert_raises(ActiveRecord::InvalidForeignKey) { @musician_repo.delete(saved.id) }
 
-      assert_nil @musician_repo.find_by_id(saved.id)
-      assert_not @musician_repo.exists_with_username?("bodhran")
-      assert_nil tunebook_repo.find_by_id(tunebook_id)
+      assert_not_nil @musician_repo.find_by_id(saved.id)
+      assert_equal [ "The Morrison's Jig" ], tunebook_repo.find_by_id(tunebook_id).tunes.map(&:title)
     end
 
     test "records Last Practised and Confidence for a Tune in a Tunebook" do

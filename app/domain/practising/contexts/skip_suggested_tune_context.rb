@@ -40,8 +40,8 @@ module Practising
       end
 
       # Enforces UC07 OCL preconditions:
-      # - pre: Practising::Suggestion.allInstances()->notEmpty()
-      #        and s.signIn.musician.tunebook.tunes->size() > 1
+      # - pre: Practising::Suggestion.allInstances()->notEmpty() and
+      #        Practising::Suggestion.allInstances()->exists(s | s.tunebook.tunes->size() > 1)
       def call(tune_id:)
         current_sign_in = @sign_in_repository.current
         unless current_sign_in.is_a?(Authentication::SignIn) && !current_sign_in.id.nil?
