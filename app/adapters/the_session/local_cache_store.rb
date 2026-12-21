@@ -62,12 +62,18 @@ module TheSession
       end
     end
 
+    IMPORT_BATCH_SIZE = 500
+
     # Bulk-populates the cache from the weekly adactio/TheSession-data tunes.json dump.
     # Each row in tunes.json is a setting: { tune_id, setting_id, name, type, meter, mode, abc }.
-    def bulk_import_dump(rows)
+    # Accepts any Enumerable (including a lazy streaming Enumerator) and flushes in bounded
+    # batches so memory usage stays constant regardless of dump size.
+    def bulk_import_dump(rows, batch_size: IMPORT_BATCH_SIZE)
       now = Time.current
-      tunes_by_id = {}
-      setting_rows = []
+      seen_tune_ids = {}
+      tune_batch = []
+      setting_batch = []
+      settings_count = 0
 
       rows.each do |row|
         tune_id = (row["tune_id"] || row[:tune_id]).to_i
@@ -76,15 +82,18 @@ module TheSession
         abc = (row["abc"] || row[:abc]).to_s.strip
         next if tune_id <= 0 || setting_id <= 0 || name.empty? || abc.empty?
 
-        tunes_by_id[tune_id] ||= {
-          tune_id: tune_id,
-          name: name,
-          tune_type: (row["type"] || row[:type]).to_s.strip.presence,
-          created_at: now,
-          updated_at: now
-        }
+        unless seen_tune_ids.key?(tune_id)
+          seen_tune_ids[tune_id] = true
+          tune_batch << {
+            tune_id: tune_id,
+            name: name,
+            tune_type: (row["type"] || row[:type]).to_s.strip.presence,
+            created_at: now,
+            updated_at: now
+          }
+        end
 
-        setting_rows << {
+        setting_batch << {
           setting_id: setting_id,
           tune_id: tune_id,
           key: (row["mode"] || row[:mode] || row["key"] || row[:key]).to_s.strip.presence,
@@ -93,18 +102,28 @@ module TheSession
           created_at: now,
           updated_at: now
         }
+        settings_count += 1
+
+        flush_import_batch(tune_batch, setting_batch) if setting_batch.size >= batch_size
       end
+
+      flush_import_batch(tune_batch, setting_batch)
+
+      { tunes: seen_tune_ids.size, settings: settings_count }
+    end
+
+    private
+
+    def flush_import_batch(tune_batch, setting_batch)
+      return if tune_batch.empty? && setting_batch.empty?
 
       ActiveRecord::Base.transaction do
-        tunes_by_id.values.each_slice(1000) do |batch|
-          TheSessionTuneRecord.upsert_all(batch, unique_by: :tune_id)
-        end
-        setting_rows.each_slice(1000) do |batch|
-          TheSessionSettingRecord.upsert_all(batch, unique_by: :setting_id)
-        end
+        TheSessionTuneRecord.upsert_all(tune_batch, unique_by: :tune_id) unless tune_batch.empty?
+        TheSessionSettingRecord.upsert_all(setting_batch, unique_by: :setting_id) unless setting_batch.empty?
       end
 
-      { tunes: tunes_by_id.size, settings: setting_rows.size }
+      tune_batch.clear
+      setting_batch.clear
     end
   end
 end
